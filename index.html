@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <!-- Inter & JetBrains Mono Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <!-- Optional Shared Bridge (Safe if missing) -->
+  <script src="../ims-bridge.js" onerror="void 0"></script>
 
   <style>
     :root {
@@ -84,6 +86,13 @@
       margin-top: 2px;
     }
 
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .status-badge {
       display: inline-flex;
       align-items: center;
@@ -101,6 +110,19 @@
       background: #ecfdf5;
       color: #065f46;
       border-color: #a7f3d0;
+    }
+
+    .perm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: #f8fafc;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
     }
 
     /* Centered Full-Width Workspace */
@@ -220,6 +242,12 @@
       min-width: 0;
     }
 
+    .input-group input[readonly] {
+      background-color: #f8fafc;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
     .input-group input::placeholder {
       color: #94a3b8;
       font-family: 'Inter', sans-serif;
@@ -251,6 +279,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .meta-info {
@@ -265,6 +294,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .btn {
@@ -340,12 +370,46 @@
       color: #1e40af;
     }
 
+    /* Access Denied Panel */
+    .access-denied-box {
+      display: none;
+      background: #ffffff;
+      border: 1px solid #fecaca;
+      border-top: 4px solid #dc2626;
+      border-radius: 4px;
+      padding: 48px 24px;
+      text-align: center;
+    }
+
+    .access-denied-box i {
+      font-size: 42px;
+      color: #dc2626;
+      margin-bottom: 12px;
+    }
+
+    .access-denied-box h2 {
+      font-size: 18px;
+      color: #991b1b;
+      margin-bottom: 6px;
+    }
+
+    .access-denied-box p {
+      font-size: 13px;
+      color: #475569;
+    }
+
     @media (max-width: 820px) {
       .topbar { padding: 14px 18px; }
       .content { padding: 20px 18px 40px; }
       .form-grid { grid-template-columns: 1fr; }
       .form-actions { flex-direction: column; align-items: stretch; }
       .btn-group { flex-direction: column; align-items: stretch; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .btn-group, .input-action-btn, .alert-banner, .perm-badge { display: none !important; }
+      .panel-section { break-inside: avoid; }
     }
   </style>
 </head>
@@ -361,13 +425,25 @@
         <p>Single-record system configuration for storage API credentials and directory paths.</p>
       </div>
     </div>
-    <div id="statusBadge" class="status-badge">
-      <i class="fa-solid fa-spinner fa-spin"></i> Checking Configuration...
+    <div class="topbar-right">
+      <div id="permBadge" class="perm-badge">
+        <i class="fa-solid fa-shield-halved"></i> Checking Rights...
+      </div>
+      <div id="statusBadge" class="status-badge">
+        <i class="fa-solid fa-spinner fa-spin"></i> Checking Configuration...
+      </div>
     </div>
   </header>
 
   <main class="content">
     <div id="alertBox" class="alert-banner"></div>
+
+    <!-- Access Denied View (Shown when canView = false) -->
+    <div id="accessDeniedBox" class="access-denied-box">
+      <i class="fa-solid fa-lock"></i>
+      <h2>Access Denied</h2>
+      <p>You do not have <b>View</b> permission to access Cloud Storage Configuration.</p>
+    </div>
 
     <form id="storageConfigForm">
 
@@ -565,11 +641,14 @@
         </div>
 
         <div class="btn-group">
-          <button type="button" id="reloadBtn" class="btn btn-secondary" onclick="loadExistingConfig()">
+          <button type="button" id="reloadBtn" class="btn btn-secondary" onclick="loadExistingConfig(true)">
             <i class="fa-solid fa-arrows-rotate"></i> Reload Record
           </button>
           <button type="button" id="testBtn" class="btn btn-secondary" onclick="testConnection()">
             <i class="fa-solid fa-plug-circle-check"></i> Test Connection
+          </button>
+          <button type="button" id="printBtn" data-perm="print" class="btn btn-secondary btn-print" onclick="printConfiguration()">
+            <i class="fa-solid fa-print"></i> Print Config
           </button>
           <button type="submit" id="saveBtn" class="btn btn-primary">
             <i class="fa-solid fa-floppy-disk"></i> Save Configuration
@@ -581,7 +660,118 @@
   </main>
 
   <script>
-    // Default bootstrap connection for initial auto-load (falls back to saved local settings if changed)
+    // ========================================================
+    // PERMISSIONS ENGINE (Add / Edit / View / Delete / Print)
+    // ========================================================
+    let formPerms = readInitialPermissions();
+
+    function readInitialPermissions() {
+      const qs = new URLSearchParams(window.location.search);
+      let shared = {};
+      try {
+        shared = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || '{}');
+      } catch (_) {}
+
+      const hasQs = qs.has('canView') || qs.has('canAdd') || qs.has('canEdit') || qs.has('canDelete') || qs.has('canPrint');
+      if (hasQs) {
+        return {
+          canView: qs.get('canView') !== '0',
+          canAdd: qs.get('canAdd') !== '0',
+          canEdit: qs.get('canEdit') !== '0',
+          canDelete: qs.get('canDelete') !== '0',
+          canPrint: qs.get('canPrint') !== '0'
+        };
+      }
+
+      if (window.imsPerms) return { ...window.imsPerms };
+      if (shared && shared.activePerms) {
+        return {
+          canView: !!shared.activePerms.canView,
+          canAdd: !!shared.activePerms.canAdd,
+          canEdit: !!shared.activePerms.canEdit,
+          canDelete: !!shared.activePerms.canDelete,
+          canPrint: !!shared.activePerms.canPrint
+        };
+      }
+
+      // Default full rights when opened directly outside Main Menu
+      return { canView: true, canAdd: true, canEdit: true, canDelete: true, canPrint: true };
+    }
+
+    function applyFormPermissions() {
+      const form = document.getElementById('storageConfigForm');
+      const deniedBox = document.getElementById('accessDeniedBox');
+      const saveBtn = document.getElementById('saveBtn');
+      const printBtn = document.getElementById('printBtn');
+      const permBadge = document.getElementById('permBadge');
+
+      const activeLabels = [];
+      if (formPerms.canView) activeLabels.push('View');
+      if (formPerms.canAdd) activeLabels.push('Add');
+      if (formPerms.canEdit) activeLabels.push('Edit');
+      if (formPerms.canDelete) activeLabels.push('Delete');
+      if (formPerms.canPrint) activeLabels.push('Print');
+      permBadge.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Rights: ${activeLabels.length ? activeLabels.join(' • ') : 'None'}`;
+
+      // 1. View Check
+      if (!formPerms.canView) {
+        form.style.display = 'none';
+        deniedBox.style.display = 'block';
+        return;
+      }
+      form.style.display = 'block';
+      deniedBox.style.display = 'none';
+
+      // 2. Add vs Edit Check (ID: 1 exists => Edit, otherwise => Add)
+      const canModify = hasExistingRecord ? !!formPerms.canEdit : !!formPerms.canAdd;
+
+      saveBtn.style.display = canModify ? 'inline-flex' : 'none';
+      saveBtn.disabled = !canModify;
+
+      form.querySelectorAll('input').forEach(inp => {
+        inp.readOnly = !canModify;
+      });
+
+      if (!canModify) {
+        showAlert('Read-Only Mode: You only have View permission and cannot modify or save this configuration.', 'info');
+      }
+
+      // 3. Print Check
+      if (printBtn) {
+        printBtn.style.display = formPerms.canPrint ? 'inline-flex' : 'none';
+        printBtn.disabled = !formPerms.canPrint;
+      }
+
+      // 4. Delete Check (for any delete elements)
+      document.querySelectorAll('[data-perm="delete"], .btn-delete').forEach(el => {
+        el.style.display = formPerms.canDelete ? 'inline-flex' : 'none';
+        el.disabled = !formPerms.canDelete;
+      });
+    }
+
+    // Listen to live permission/context sync from Main Menu
+    window.addEventListener('message', function (e) {
+      if (!e.data) return;
+      const p = e.data.permissions;
+      if ((e.data.type === 'IMS_CONTEXT_SYNC' || e.data.type === 'IMS_USER_PERMISSIONS') && p) {
+        formPerms = {
+          canView: !!p.canView,
+          canAdd: !!p.canAdd,
+          canEdit: !!p.canEdit,
+          canDelete: !!p.canDelete,
+          canPrint: !!p.canPrint
+        };
+        applyFormPermissions();
+      }
+    });
+
+    if (window.parent && window.parent !== window) {
+      try { window.parent.postMessage({ type: 'REQUEST_IMS_CONTEXT' }, '*'); } catch (_) {}
+    }
+
+    // ========================================================
+    // CLOUD STORAGE CONFIG LOGIC
+    // ========================================================
     const DEFAULT_CONNECTION = {
       storage_url: 'https://mhbsvgqmwcsttqkzdmjc.supabase.co',
       api_key: 'sb_publishable_IMYB4RCSNqQS44h8NHftxQ_2Cu-xBpC'
@@ -591,19 +781,12 @@
     let hasExistingRecord = false;
 
     function buildHeaders(apiKey, isUpsert = false) {
-      const headers = {
-        'apikey': apiKey
-      };
-
-      if (apiKey.startsWith('eyJ')) {
-        headers['Authorization'] = `Bearer ${apiKey}`;
-      }
-
+      const headers = { 'apikey': apiKey };
+      if (apiKey.startsWith('eyJ')) headers['Authorization'] = `Bearer ${apiKey}`;
       if (isUpsert) {
         headers['Content-Type'] = 'application/json';
         headers['Prefer'] = 'resolution=merge-duplicates,return=representation';
       }
-
       return headers;
     }
 
@@ -627,10 +810,7 @@
         info: 'fa-circle-info'
       };
       alertBox.className = `alert-banner alert-${type}`;
-      alertBox.innerHTML = `
-        <i class="fa-solid ${iconMap[type] || 'fa-circle-info'}"></i>
-        <span>${message}</span>
-      `;
+      alertBox.innerHTML = `<i class="fa-solid ${iconMap[type] || 'fa-circle-info'}"></i><span>${message}</span>`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -644,10 +824,8 @@
         badge.className = 'status-badge loaded';
         badge.innerHTML = '<i class="fa-solid fa-circle-check"></i> Active Record Loaded (ID: 1)';
         saveBtn.innerHTML = '<i class="fa-solid fa-pen-to-square"></i> Update Configuration';
-
         if (record.updated_at) {
-          const formatted = new Date(record.updated_at).toLocaleString();
-          metaInfo.innerHTML = `<i class="fa-regular fa-clock"></i><span>Last Updated: ${formatted}</span>`;
+          metaInfo.innerHTML = `<i class="fa-regular fa-clock"></i><span>Last Updated: ${new Date(record.updated_at).toLocaleString()}</span>`;
         }
       } else {
         hasExistingRecord = false;
@@ -656,21 +834,21 @@
         saveBtn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Configuration';
         metaInfo.innerHTML = '<i class="fa-regular fa-clock"></i><span>No saved record found yet (Will create ID: 1)</span>';
       }
+
+      applyFormPermissions();
     }
 
     function getActiveCredentials() {
+      if (window.imsCloudConfig?.storage_url && window.imsCloudConfig?.api_key) {
+        return { storage_url: window.imsCloudConfig.storage_url, api_key: window.imsCloudConfig.api_key };
+      }
       const inputUrl = document.getElementById('storage_url').value.trim().replace(/\/+$/, '');
       const inputKey = document.getElementById('api_key').value.trim();
-
-      if (inputUrl && inputKey) {
-        return { storage_url: inputUrl, api_key: inputKey };
-      }
+      if (inputUrl && inputKey) return { storage_url: inputUrl, api_key: inputKey };
 
       try {
         const cached = JSON.parse(localStorage.getItem(STORAGE_KEY_CONN));
-        if (cached && cached.storage_url && cached.api_key) {
-          return cached;
-        }
+        if (cached && cached.storage_url && cached.api_key) return cached;
       } catch (_) {}
 
       return DEFAULT_CONNECTION;
@@ -678,10 +856,8 @@
 
     function populateForm(record) {
       const form = document.getElementById('storageConfigForm');
-      const elements = form.elements;
-
-      for (let i = 0; i < elements.length; i++) {
-        const el = elements[i];
+      for (let i = 0; i < form.elements.length; i++) {
+        const el = form.elements[i];
         if (el.name && Object.prototype.hasOwnProperty.call(record, el.name)) {
           el.value = record[el.name] || '';
         }
@@ -689,6 +865,11 @@
     }
 
     async function loadExistingConfig(showFeedback = false) {
+      if (!formPerms.canView) {
+        applyFormPermissions();
+        return;
+      }
+
       const reloadBtn = document.getElementById('reloadBtn');
       const creds = getActiveCredentials();
       const baseUrl = creds.storage_url.replace(/\/+$/, '');
@@ -709,7 +890,6 @@
         }
 
         const rows = await response.json();
-
         if (rows && rows.length > 0) {
           const record = rows[0];
           populateForm(record);
@@ -718,21 +898,12 @@
             api_key: record.api_key
           }));
           updateRecordUIState(record);
-          if (showFeedback) {
-            showAlert('Existing configuration record loaded successfully.', 'info');
-          }
+          if (showFeedback) showAlert('Existing configuration record loaded successfully.', 'info');
         } else {
-          // Pre-fill bootstrap credentials for initial setup if form is empty
-          if (!document.getElementById('storage_url').value) {
-            document.getElementById('storage_url').value = baseUrl;
-          }
-          if (!document.getElementById('api_key').value) {
-            document.getElementById('api_key').value = apiKey;
-          }
+          if (!document.getElementById('storage_url').value) document.getElementById('storage_url').value = baseUrl;
+          if (!document.getElementById('api_key').value) document.getElementById('api_key').value = apiKey;
           updateRecordUIState(null);
-          if (showFeedback) {
-            showAlert('No configuration record exists yet. Fill in the directory paths and click Save Configuration.', 'info');
-          }
+          if (showFeedback) showAlert('No configuration record exists yet. Fill in the directory paths and click Save Configuration.', 'info');
         }
       } catch (err) {
         updateRecordUIState(null);
@@ -744,6 +915,7 @@
     }
 
     async function testConnection() {
+      if (!formPerms.canView) return showAlert('Access Denied: View permission required.', 'error');
       const baseUrl = document.getElementById('storage_url').value.trim().replace(/\/+$/, '');
       const apiKey = document.getElementById('api_key').value.trim();
       const testBtn = document.getElementById('testBtn');
@@ -761,12 +933,10 @@
           method: 'GET',
           headers: buildHeaders(apiKey)
         });
-
         if (!response.ok) {
           const errData = await response.json().catch(() => ({}));
           throw new Error(errData.message || `HTTP Error ${response.status}`);
         }
-
         showAlert('Connection verified successfully. The storage endpoint and table are accessible.', 'success');
       } catch (err) {
         showAlert(`Connection failed: ${err.message}`, 'error');
@@ -776,12 +946,29 @@
       }
     }
 
+    function printConfiguration() {
+      if (!formPerms.canPrint) {
+        showAlert('Access Denied: You do not have Print permission.', 'error');
+        return;
+      }
+      window.print();
+    }
+
     document.getElementById('storageConfigForm').addEventListener('submit', async function (e) {
       e.preventDefault();
+
+      // Strict Add / Edit Permission Enforcement
+      if (hasExistingRecord && !formPerms.canEdit) {
+        showAlert('Access Denied: You do not have Edit permission to update this record.', 'error');
+        return;
+      }
+      if (!hasExistingRecord && !formPerms.canAdd) {
+        showAlert('Access Denied: You do not have Add permission to create this record.', 'error');
+        return;
+      }
+
       const saveBtn = document.getElementById('saveBtn');
       const formData = new FormData(e.target);
-
-      // Force singleton id = 1 so it inserts once and updates on all subsequent saves
       const payload = { id: 1 };
       for (const [key, val] of formData.entries()) {
         const trimmed = val.trim();
@@ -801,7 +988,6 @@
           headers: buildHeaders(apiKey, true),
           body: JSON.stringify(payload)
         });
-
         if (!response.ok) {
           const errData = await response.json().catch(() => ({}));
           throw new Error(errData.message || `HTTP Error ${response.status}`);
@@ -830,11 +1016,12 @@
         saveBtn.innerHTML = hasExistingRecord
           ? '<i class="fa-solid fa-pen-to-square"></i> Update Configuration'
           : '<i class="fa-solid fa-floppy-disk"></i> Save Configuration';
+        applyFormPermissions();
       }
     });
 
-    // Auto-load record when page opens
     document.addEventListener('DOMContentLoaded', () => {
+      applyFormPermissions();
       loadExistingConfig(false);
     });
   </script>
