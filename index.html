@@ -46,18 +46,13 @@
     .psa-btn-primary:disabled { opacity: .6; cursor: not-allowed; }
 
     /* BISEP Box Panels */
-    .bisep-box { background: #ffffff; border: 1px solid #d2d6de; border-top: 3px solid var(--psa-primary); border-radius: 3px; box-shadow: 0 1px 1px rgba(0,0,0,0.08); }
+    .bisep-box { background: #ffffff; border: 1px solid #d2d6de; border-top: 3px solid var(--psa-primary); border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
     .bisep-box-success { border-top-color: #00a65a !important; }
     .bisep-box-warning { border-top-color: #f39c12 !important; }
     .bisep-box-danger  { border-top-color: #dd4b39 !important; }
     .bisep-box-info    { border-top-color: #00c0ef !important; }
     .bisep-box-purple  { border-top-color: #605ca8 !important; }
     .bisep-box-header  { background: #ffffff; color: #444444; border-bottom: 1px solid #f4f4f4; padding: 12px 16px; }
-
-    /* BISEP Info-Box Tiles (PSA Style) */
-    .bisep-info-box { background: #ffffff; border: 1px solid #d9dee4; border-radius: 2px; box-shadow: 0 1px 1px rgba(0,0,0,0.08); display: flex; min-height: 88px; overflow: hidden; }
-    .bisep-info-icon { width: 82px; display: flex; align-items: center; justify-content: center; color: #ffffff; flex-shrink: 0; }
-    .bisep-info-content { flex: 1; padding: 10px 14px; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
 
     /* BISEP Input-Group Addons */
     .bisep-ig { display: flex; align-items: stretch; width: 100%; position: relative; }
@@ -91,7 +86,8 @@
     .bisep-table tbody td { border-bottom: 1px solid #f0f0f0; border-right: 1px solid #f5f5f5; }
     .bisep-table tbody tr:hover { background-color: #f5f9fc; }
 
-    /* Sidebar, Main vs Sub Typography Hierarchy & Collapsed Flyout */
+    /* Sidebar & Typography Hierarchy: Main Buttons BIGGER (14px), Sub-Buttons SMALLER (12px) */
+    #appSidebar { width: 16rem; }
     #appSidebar.sidebar-collapsed { width: 4rem; }
     #appSidebar.sidebar-collapsed .nav-label,
     #appSidebar.sidebar-collapsed .nav-arrow,
@@ -104,42 +100,20 @@
     #appSidebar.sidebar-collapsed .sidebar-user-panel { justify-content: center; padding: 12px 6px; }
 
     .bisep-nav-header { background: #1a2226; color: #4b646f; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; padding: 10px 15px; text-transform: uppercase; }
-
-    /* MAIN BUTTONS: Larger & Bold */
-    .bisep-nav-item {
-      border-left: 3px solid transparent;
-      color: #d1dce2;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 11px 15px;
-      transition: all .12s;
-      cursor: pointer;
-    }
+    .bisep-nav-item { border-left: 3px solid transparent; color: #b8c7ce; transition: all .12s; cursor: pointer; font-size: 14px; font-weight: 600; }
     .bisep-nav-item:hover { background: #1e282c; color: #ffffff; }
     .bisep-nav-item.is-active { background: #1e282c; color: #ffffff; border-left-color: var(--psa-primary); font-weight: 700; }
 
-    /* SUB-BUTTONS: Clearly Smaller & Indented */
     .nav-submenu { max-height: 0; overflow: hidden; transition: max-height .28s ease; background: #1a2226; }
-    .nav-submenu.open { max-height: 1500px; }
-    .nav-sub-item {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px 7px 36px;
-      color: #8aa4af;
-      font-size: 12px;
-      font-weight: 400;
-      cursor: pointer;
-      border-left: 3px solid transparent;
-      transition: all .12s;
-    }
+    .nav-submenu.open { max-height: 1400px; }
+    .nav-sub-item { display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 36px; color: #8aa4af; font-size: 12px; font-weight: 400; cursor: pointer; border-left: 3px solid transparent; transition: all .12s; }
     .nav-sub-item:hover, .nav-sub-item.is-active { color: #ffffff; background: #263238; border-left-color: var(--psa-accent); }
 
     /* Floating Flyout on Collapsed Sidebar Hover */
     #collapsedFlyout {
       position: fixed;
       z-index: 90;
-      min-width: 240px;
+      min-width: 235px;
       max-height: 75vh;
       overflow-y: auto;
       background: #222d32;
@@ -158,6 +132,13 @@
     #dynamicNavMenu::-webkit-scrollbar-thumb { background: #374850; border-radius: 3px; }
     .fake-password-mask { -webkit-text-security: disc; }
     .swal2-confirm { background-color: var(--psa-primary) !important; }
+
+    #printPreviewArea { display: none; }
+    @media print {
+      body > *:not(#printPreviewArea) { display: none !important; }
+      #printPreviewArea { display: block !important; background: #fff !important; color: #000 !important; padding: 15px; }
+      #printPreviewArea table, #printPreviewArea th, #printPreviewArea td { border: 1px solid #000 !important; border-collapse: collapse !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -167,29 +148,29 @@
     <div class="bg-white rounded-[3px] p-6 shadow-2xl flex flex-col items-center gap-3 border border-slate-300">
       <div class="relative w-16 h-16 flex items-center justify-center">
         <div class="absolute inset-0 rounded-full border-4 border-sky-100 border-t-[#3c8dbc] animate-spin"></div>
-        <div class="w-11 h-11 rounded-full bg-[#3c8dbc] text-white font-black text-sm flex items-center justify-center">IMS</div>
+        <div class="w-11 h-11 rounded-full bg-[#3c8dbc] text-white font-black text-xs flex items-center justify-center">IMS</div>
       </div>
-      <div id="imsLoaderText" class="text-xs font-bold text-slate-700">Please wait...</div>
+      <div id="imsLoaderText" class="text-sm font-bold text-slate-700">Please wait...</div>
     </div>
   </div>
 
   <!-- VIEW 1: LOGIN SCREEN -->
   <div id="authView" class="min-h-screen flex items-center justify-center p-4 bg-[#d2d6de]">
     <div class="w-full max-w-md bg-white border border-[#bdc3c7] shadow-xl rounded-[3px] overflow-hidden">
-      <div class="bisep-topbar-nav px-6 py-5 text-center border-b-4 border-[#367fa9]">
-        <img id="loginInstLogo" src="https://mhbsvgqmwcsttqkzdmjc.supabase.co/storage/v1/object/public/Developer%20Info/My%20Logo.png" class="w-16 h-16 rounded-full object-contain bg-white p-1 mx-auto shadow border-2 border-white" />
-        <h1 id="loginInstName" class="mt-2.5 text-lg font-bold uppercase tracking-wide">Institute Management System</h1>
-        <p class="text-xs opacity-90 mt-0.5">IMS V2.0 — GitHub Cloud Edition</p>
+      <div class="bisep-topbar-nav px-6 py-6 text-center border-b-4 border-[#367fa9]">
+        <img id="loginInstLogo" src="https://mhbsvgqmwcsttqkzdmjc.supabase.co/storage/v1/object/public/Developer%20Info/My%20Logo.png" class="w-20 h-20 rounded-full object-contain bg-white p-1 mx-auto shadow border-2 border-white" />
+        <h1 id="loginInstName" class="mt-3 text-lg font-bold uppercase tracking-wide">Institute Management System</h1>
+        <p class="text-xs opacity-90 mt-0.5">IK-IMS V2.0 — Cloud Portal</p>
       </div>
 
       <div class="p-6 space-y-4">
         <div class="flex items-center gap-3 p-3 bg-[#f9fafc] border border-[#d2d6de] rounded-[2px]">
-          <div class="w-12 h-12 rounded-full border-2 border-[#3c8dbc] bg-white overflow-hidden flex items-center justify-center shrink-0">
+          <div class="w-14 h-14 rounded-full border-2 border-[#3c8dbc] bg-white overflow-hidden flex items-center justify-center shrink-0">
             <img id="loginUserPreviewImg" class="hidden w-full h-full object-cover" onerror="this.classList.add('hidden');$('loginUserPreviewIcon').classList.remove('hidden');" />
-            <i id="loginUserPreviewIcon" data-lucide="user-shield" class="w-6 h-6 text-[#3c8dbc]"></i>
+            <i id="loginUserPreviewIcon" data-lucide="user-shield" class="w-7 h-7 text-[#3c8dbc]"></i>
           </div>
           <div class="min-w-0">
-            <div id="loginWelcomeTitle" class="text-sm font-bold text-slate-800 truncate">Welcome Back!</div>
+            <div id="loginWelcomeTitle" class="text-base font-bold text-slate-800 truncate">Welcome Back!</div>
             <div id="loginWelcomeSub" class="text-xs text-slate-500 truncate">Enter your credentials to sign in</div>
           </div>
         </div>
@@ -208,7 +189,7 @@
             <label class="block text-xs font-bold mb-1">Password *</label>
             <div class="bisep-ig relative">
               <span class="bisep-ig-addon"><i data-lucide="lock" class="w-4 h-4"></i></span>
-              <input id="loginPassword" type="text" required autocomplete="off" placeholder="Enter password" class="w-full pl-3 pr-9 py-2 text-sm fake-password-mask" />
+              <input id="loginPassword" type="text" required autocomplete="off" placeholder="Enter password" class="w-full pl-3 pr-10 py-2 text-sm fake-password-mask" />
               <button type="button" onclick="toggleLoginPasswordMask()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 z-10">
                 <i id="loginEyeIcon" data-lucide="eye" class="w-4 h-4"></i>
               </button>
@@ -236,18 +217,18 @@
     </div>
   </div>
 
-  <!-- VIEW 2: MAIN APP SHELL (FULL-SIZE PSA / BISEP LAYOUT) -->
+  <!-- VIEW 2: MAIN APP SHELL -->
   <div id="appView" class="hidden flex flex-col h-screen overflow-hidden">
 
-    <!-- FIXED TOPBAR -->
+    <!-- FIXED TOPBAR (54px) -->
     <header class="shrink-0 z-30 flex items-stretch h-[54px] shadow-sm">
-      <div class="bisep-topbar-brand hidden lg:flex items-center justify-center w-64 shrink-0 px-3 font-bold text-base tracking-wide border-r border-black/10 gap-2">
-        <img src="https://mhbsvgqmwcsttqkzdmjc.supabase.co/storage/v1/object/public/Developer%20Info/My%20Logo.png" class="h-8 bg-white rounded-[2px] px-1.5 py-0.5 object-contain" />
+      <!-- NO COMPANY LOGO HERE — BIGGER IK-IMS V2.0 TEXT ONLY -->
+      <div class="bisep-topbar-brand hidden lg:flex items-center justify-center w-64 shrink-0 px-4 font-extrabold text-xl tracking-wider border-r border-black/15">
         <span class="truncate">IK-IMS V2.0</span>
       </div>
 
-      <div class="bisep-topbar-nav flex-1 flex items-center justify-between px-3 sm:px-4 min-w-0">
-        <div class="flex items-center gap-2.5 min-w-0">
+      <div class="bisep-topbar-nav flex-1 flex items-center justify-between px-3 sm:px-5 min-w-0">
+        <div class="flex items-center gap-3 min-w-0">
           <button type="button" onclick="handleHeaderMenuClick()" class="p-2 rounded-[2px] hover:bg-black/10 text-white shrink-0" title="Toggle Menu">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
@@ -258,38 +239,38 @@
           </div>
         </div>
 
-        <!-- ALL HEADER QUICK ACTION BUTTONS -->
+        <!-- RESTORED ALL HEADER QUICK ACTION BUTTONS -->
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
-          <button type="button" id="btnQuickSearch" onclick="openSearchStudentModal()" title="Search Student" class="p-2 rounded-[2px] hover:bg-black/15 text-white inline-flex items-center gap-1.5 text-xs font-semibold">
+          <button type="button" onclick="openSearchStudentModal()" title="Search Student" class="p-2 rounded-[2px] hover:bg-black/15 text-white inline-flex items-center gap-1.5 text-xs font-semibold">
             <i data-lucide="search" class="w-4 h-4"></i><span class="hidden xl:inline">Search</span>
           </button>
 
-          <button type="button" id="btnQuickBackup" onclick="openQuickHeaderLink('QUICK_BACKUP', 'System', 'Database Backup')" title="Database Backup" class="p-2 rounded-[2px] hover:bg-black/15 text-white inline-flex items-center gap-1 text-xs font-semibold">
-            <i data-lucide="database" class="w-4 h-4"></i><span class="hidden 2xl:inline">Backup</span>
+          <button type="button" onclick="openQuickActionLink('QUICK_BACKUP', 'System', 'Database Backup')" title="Database Backup" class="p-2 rounded-[2px] hover:bg-black/15 text-white inline-flex items-center gap-1.5 text-xs font-semibold">
+            <i data-lucide="database" class="w-4 h-4"></i><span class="hidden xl:inline">Backup</span>
           </button>
 
-          <button type="button" id="btnQuickCalendar" onclick="loadCalendar()" title="Calendar" class="hidden sm:inline-flex p-2 rounded-[2px] hover:bg-black/15 text-white">
+          <button type="button" onclick="loadCalendar()" title="Calendar" class="hidden sm:inline-flex p-2 rounded-[2px] hover:bg-black/15 text-white">
             <i data-lucide="calendar" class="w-4 h-4"></i>
           </button>
 
-          <button type="button" id="btnQuickTasks" onclick="openQuickHeaderLink('QUICK_TASKS', 'Reminder', 'Tasks')" title="Tasks" class="relative p-2 rounded-[2px] hover:bg-black/15 text-white">
+          <button type="button" onclick="openQuickActionLink('QUICK_TASKS', 'Reminder', 'Tasks')" title="Tasks" class="relative p-2 rounded-[2px] hover:bg-black/15 text-white">
             <i data-lucide="check-square" class="w-4 h-4"></i>
             <span id="badge-task" class="hidden absolute top-0.5 right-0.5 px-1 rounded-[2px] text-[9px] font-bold bg-[#dd4b39] text-white">0</span>
           </button>
 
-          <button type="button" id="btnQuickMsgs" onclick="openMessagePopup()" title="Parent Replies" class="relative p-2 rounded-[2px] hover:bg-black/15 text-white">
+          <button type="button" onclick="openMessagePopup()" title="Parent Replies" class="relative p-2 rounded-[2px] hover:bg-black/15 text-white">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
             <span id="badge-msg" class="hidden absolute top-0.5 right-0.5 px-1 rounded-[2px] text-[9px] font-bold bg-[#f39c12] text-white">0</span>
           </button>
 
-          <button type="button" id="btnQuickApps" onclick="openQuickHeaderLink('QUICK_APPS', 'Parent App', 'Student Applications')" title="Student Applications" class="relative p-2 rounded-[2px] hover:bg-black/15 text-white">
+          <button type="button" onclick="openQuickActionLink('QUICK_APPLICATIONS', 'Parent App', 'Students Applications')" title="Student Applications" class="relative p-2 rounded-[2px] hover:bg-black/15 text-white">
             <i data-lucide="file-text" class="w-4 h-4"></i>
             <span id="badge-app" class="hidden absolute top-0.5 right-0.5 px-1 rounded-[2px] text-[9px] font-bold bg-[#00a65a] text-white">0</span>
           </button>
 
           <div class="hidden md:flex items-center gap-2 px-2.5 py-1 border-l border-white/20 ml-1">
             <img id="hdrUserPhoto" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="w-8 h-8 rounded-full object-cover bg-white border border-white/70" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'" />
-            <div class="text-right leading-tight max-w-[160px]">
+            <div class="text-right leading-tight max-w-[150px]">
               <div id="hdrUserName" class="text-xs font-bold truncate">USER</div>
               <div id="hdrUserRole" class="text-[11px] opacity-90 truncate">Role</div>
             </div>
@@ -309,7 +290,7 @@
     <div class="flex-1 flex min-h-0 overflow-hidden relative">
       <div id="sidebarOverlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
 
-      <!-- FIXED SIDEBAR (w-64 = 256px for roomy desktop view) -->
+      <!-- FIXED SIDEBAR (256px) -->
       <aside id="appSidebar" class="psa-sidebar fixed lg:static inset-y-0 left-0 top-[54px] lg:top-0 z-40 w-64 transform -translate-x-full lg:translate-x-0 flex flex-col justify-between shrink-0 shadow-lg min-h-0">
         <div class="flex-1 flex flex-col min-h-0">
           <div class="sidebar-user-panel p-3.5 flex items-center gap-3 border-b border-black/20 shrink-0">
@@ -321,7 +302,7 @@
             </div>
           </div>
 
-          <div class="sidebar-search-wrap p-2.5 shrink-0">
+          <div class="sidebar-search-wrap p-3 shrink-0">
             <div class="relative flex items-center bg-[#374850] rounded-[3px] focus-within:bg-white focus-within:text-slate-900 transition">
               <input id="sidebarSearchInput" oninput="filterSidebarMenu()" placeholder="Search Menu..." class="w-full bg-transparent px-3 py-2 text-xs text-white placeholder-[#8aa4af] focus:text-slate-900 focus:outline-none border-0" />
               <i data-lucide="search" class="w-4 h-4 text-[#8aa4af] mr-2.5 shrink-0"></i>
@@ -332,12 +313,12 @@
           <nav id="dynamicNavMenu" class="flex-1 overflow-y-auto overflow-x-hidden py-1 min-h-0"></nav>
         </div>
 
-        <!-- IMPORTANT LINKS & THEME (FIXED BOTTOM OF SIDEBAR) -->
+        <!-- IMPORTANT LINKS & THEME (FIXED BOTTOM) -->
         <div class="border-t border-black/25 shrink-0">
           <div class="sidebar-header-lbl bisep-nav-header">IMPORTANT LINKS</div>
-          <div class="p-2 space-y-1">
-            <div class="theme-label px-1.5 pb-1.5">
-              <label class="block text-[11px] text-[#8aa4af] mb-1 flex items-center gap-1.5"><i data-lucide="palette" class="w-3.5 h-3.5"></i> Portal Skin</label>
+          <div class="p-2.5 space-y-1">
+            <div class="theme-label px-1 pb-1.5">
+              <label class="block text-[11px] text-[#8aa4af] mb-1 flex items-center gap-1"><i data-lucide="palette" class="w-3.5 h-3.5"></i> Portal Skin</label>
               <select id="themeSelector" onchange="changeTheme(this.value)" class="w-full text-xs px-2.5 py-1.5 text-white">
                 <option value="bisep-blue">Classic Blue</option>
                 <option value="psa-emerald">PSA Emerald</option>
@@ -346,14 +327,14 @@
                 <option value="crimson-sport">Crimson Sport</option>
               </select>
             </div>
-            <button type="button" id="impNotifBtn" onclick="openQuickHeaderLink('NOTIFICATION', 'Important Links', 'Notifications')" title="Notifications" class="nav-btn bisep-nav-item w-full flex items-center gap-2.5">
-              <i data-lucide="bell" class="w-[18px] h-[18px] text-[#f39c12] shrink-0"></i><span class="nav-label">Notifications</span>
+            <button type="button" id="impNotifBtn" onclick="openImportantNotifications()" title="Notifications" class="nav-btn bisep-nav-item w-full flex items-center gap-2.5 px-3 py-2">
+              <i data-lucide="bell" class="w-4 h-4 text-[#f39c12] shrink-0"></i><span class="nav-label">Notifications</span>
             </button>
-            <button type="button" onclick="openAbout()" title="About Us" class="nav-btn bisep-nav-item w-full flex items-center gap-2.5">
-              <i data-lucide="info" class="w-[18px] h-[18px] text-[#00c0ef] shrink-0"></i><span class="nav-label">About Us</span>
+            <button type="button" onclick="openAbout()" title="About Us" class="nav-btn bisep-nav-item w-full flex items-center gap-2.5 px-3 py-2">
+              <i data-lucide="info" class="w-4 h-4 text-[#00c0ef] shrink-0"></i><span class="nav-label">About Us</span>
             </button>
-            <button type="button" onclick="logout()" title="Log Out" class="nav-btn bisep-nav-item w-full flex items-center gap-2.5">
-              <i data-lucide="log-out" class="w-[18px] h-[18px] text-[#dd4b39] shrink-0"></i><span class="nav-label">Log Out</span>
+            <button type="button" onclick="logout()" title="Log Out" class="nav-btn bisep-nav-item w-full flex items-center gap-2.5 px-3 py-2">
+              <i data-lucide="log-out" class="w-4 h-4 text-[#dd4b39] shrink-0"></i><span class="nav-label">Log Out</span>
             </button>
           </div>
         </div>
@@ -364,85 +345,39 @@
 
       <!-- RIGHT STAGE COLUMN -->
       <div class="flex-1 flex flex-col min-w-0 min-h-0 overflow-hidden bg-[#ecf0f5]">
-        <!-- PSA-STYLE CONTENT HEADER & BREADCRUMB BAR -->
-        <div class="shrink-0 px-4 sm:px-6 py-2.5 bg-[#ecf0f5] border-b border-[#dee3ea] flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-baseline gap-2.5 min-w-0">
-            <h1 id="pageContentTitle" class="text-xl font-normal text-[#333333]">Dashboard</h1>
-            <span id="pageContentSub" class="text-xs font-medium text-[#777777] uppercase truncate">Institute Management System</span>
+        <div class="shrink-0 px-5 py-2.5 bg-white border-b border-[#d2d6de] flex items-center justify-between gap-2">
+          <div id="breadcrumb" class="text-sm text-[#444] flex items-center gap-2 truncate">
+            <i data-lucide="home" class="w-4 h-4 text-[#3c8dbc] shrink-0"></i>
+            <span class="font-semibold">Home</span>
+            <span class="text-slate-400">&gt;</span>
+            <span class="font-bold text-[#3c8dbc]">Welcome</span>
           </div>
-          <div class="flex items-center gap-3">
-            <div id="breadcrumb" class="text-xs text-[#444] flex items-center gap-1.5 truncate">
-              <i data-lucide="home" class="w-3.5 h-3.5 text-[#3c8dbc] shrink-0"></i>
-              <span class="font-semibold">Home</span>
-              <span class="text-slate-400">&gt;</span>
-              <span class="font-bold text-[#3c8dbc]">Dashboard</span>
-            </div>
-            <button type="button" id="btnRefreshFrame" onclick="refreshActiveFrame()" class="hidden px-3 py-1 rounded-[2px] text-xs font-semibold bg-white border border-[#d2d6de] hover:bg-slate-100 inline-flex items-center gap-1.5 shrink-0 shadow-sm">
-              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Reload Form
-            </button>
-          </div>
+          <button type="button" id="btnRefreshFrame" onclick="refreshActiveFrame()" class="hidden px-3 py-1 rounded-[2px] text-xs font-semibold bg-[#f4f4f4] border border-[#d2d6de] hover:bg-slate-200 inline-flex items-center gap-1.5 shrink-0">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Reload Form
+          </button>
         </div>
 
-        <!-- SCROLLABLE WORKSPACE / CACHED IFRAMES -->
         <div class="flex-1 relative min-h-0 overflow-hidden">
+          <!-- EXTERNAL / GITHUB HOSTED CACHED IFRAMES -->
           <div id="form-container" class="hidden absolute inset-0 overflow-hidden"></div>
 
-          <div id="internalStage" class="absolute inset-0 overflow-y-auto p-4 sm:p-6 space-y-5">
+          <!-- INTERNAL BISEP / PSA VIEWS (FULL WIDTH FIT) -->
+          <div id="internalStage" class="absolute inset-0 overflow-y-auto p-5 sm:p-6 space-y-5">
 
-            <!-- 1. DASHBOARD / WELCOME (FULL-WIDTH PSA INFO BOXES) -->
+            <!-- 1. WELCOME -->
             <div id="view-welcome" class="internal-view space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bisep-info-box">
-                  <div class="bisep-info-icon bg-[#00c0ef]"><i data-lucide="calendar-days" class="w-9 h-9"></i></div>
-                  <div class="bisep-info-content">
-                    <div class="text-xs uppercase text-[#555] font-semibold truncate">Current Session</div>
-                    <div id="dashSession" class="text-xl font-bold text-[#333] truncate mt-0.5">—</div>
-                    <div class="h-[2px] w-full bg-[#00c0ef] mt-2 opacity-60"></div>
-                  </div>
-                </div>
-                <div class="bisep-info-box">
-                  <div class="bisep-info-icon bg-[#00a65a]"><i data-lucide="layout-grid" class="w-9 h-9"></i></div>
-                  <div class="bisep-info-content">
-                    <div class="text-xs uppercase text-[#555] font-semibold truncate">Active Menu Forms</div>
-                    <div id="dashMenusCount" class="text-xl font-bold text-[#333] mt-0.5">0</div>
-                    <div class="h-[2px] w-full bg-[#00a65a] mt-2 opacity-60"></div>
-                  </div>
-                </div>
-                <div class="bisep-info-box">
-                  <div class="bisep-info-icon bg-[#f39c12]"><i data-lucide="users" class="w-9 h-9"></i></div>
-                  <div class="bisep-info-content">
-                    <div class="text-xs uppercase text-[#555] font-semibold truncate">System Users</div>
-                    <div id="dashUsersCount" class="text-xl font-bold text-[#333] mt-0.5">0</div>
-                    <div class="h-[2px] w-full bg-[#f39c12] mt-2 opacity-60"></div>
-                  </div>
-                </div>
-                <div class="bisep-info-box">
-                  <div class="bisep-info-icon bg-[#dd4b39]"><i data-lucide="activity" class="w-9 h-9"></i></div>
-                  <div class="bisep-info-content">
-                    <div class="text-xs uppercase text-[#555] font-semibold truncate">Today's Activities</div>
-                    <div id="dashLogsCount" class="text-xl font-bold text-[#333] mt-0.5">0</div>
-                    <div class="h-[2px] w-full bg-[#dd4b39] mt-2 opacity-60"></div>
-                  </div>
-                </div>
-              </div>
-
-              <section class="bisep-box p-5">
+              <section class="bisep-box p-6">
                 <div class="flex flex-wrap items-center justify-between gap-4">
                   <div class="flex items-center gap-4">
-                    <img id="welLogo" src="https://mhbsvgqmwcsttqkzdmjc.supabase.co/storage/v1/object/public/Developer%20Info/My%20Logo.png" class="w-14 h-14 rounded-[2px] object-contain border border-[#d2d6de] bg-white p-1" />
+                    <img id="welLogo" src="https://mhbsvgqmwcsttqkzdmjc.supabase.co/storage/v1/object/public/Developer%20Info/My%20Logo.png" class="w-16 h-16 rounded-[2px] object-contain border border-[#d2d6de] bg-white p-1" />
                     <div>
-                      <h3 id="welName" class="text-lg font-bold text-slate-800">Welcome to Institute Management System</h3>
-                      <p id="welSub" class="text-sm text-slate-500">Select any module from the left navigation menu to begin.</p>
+                      <h3 id="welName" class="text-xl font-bold text-slate-800">Welcome to Institute Management System</h3>
+                      <p id="welSub" class="text-sm text-slate-500 mt-0.5">Select any module from the left navigation menu to begin.</p>
                     </div>
                   </div>
-                  <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="openSearchStudentModal()" class="psa-btn-primary px-4 py-2 text-xs font-semibold inline-flex items-center gap-2">
-                      <i data-lucide="search" class="w-4 h-4"></i> Quick Student Search
-                    </button>
-                    <button type="button" id="dashOpenLogsBtn" onclick="openActivityLogsView()" class="hidden px-4 py-2 rounded-[2px] text-xs font-semibold bg-[#605ca8] hover:bg-[#524e91] text-white inline-flex items-center gap-2">
-                      <i data-lucide="history" class="w-4 h-4"></i> View User Activity Logs
-                    </button>
-                  </div>
+                  <button type="button" onclick="openSearchStudentModal()" class="psa-btn-primary px-4 py-2 text-sm font-semibold inline-flex items-center gap-2">
+                    <i data-lucide="search" class="w-4 h-4"></i> Quick Student Search
+                  </button>
                 </div>
               </section>
             </div>
@@ -452,7 +387,7 @@
               <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
                 <section class="bisep-box bisep-box-success overflow-hidden">
                   <div class="bisep-box-header flex justify-between items-center">
-                    <h3 id="mbMainHeading" class="text-sm font-bold flex items-center gap-2"><i data-lucide="folder-plus" class="w-4 h-4 text-[#00a65a]"></i>Main Button Entry (Auto AI Icon)</h3>
+                    <h3 id="mbMainHeading" class="text-base font-bold flex items-center gap-2"><i data-lucide="folder-plus" class="w-4 h-4 text-[#00a65a]"></i>Main Button Entry (Auto AI Icon)</h3>
                     <button type="button" onclick="resetMainBtnForm()" class="px-3 py-1 rounded-[2px] text-xs bg-[#3c8dbc] text-white font-semibold">+ New</button>
                   </div>
                   <form onsubmit="handleSaveMainButton(event)" class="p-5 space-y-4">
@@ -474,7 +409,7 @@
                           </div>
                           <div class="bisep-ig">
                             <span class="bisep-ig-addon"><i data-lucide="sparkles" class="w-4 h-4 text-[#f39c12]"></i></span>
-                            <input id="mbMainIcon" required value="folder" oninput="renderMainIconPreview(this.value)" class="w-full px-2.5 py-2 text-xs font-mono" />
+                            <input id="mbMainIcon" required value="folder" oninput="renderMainIconPreview(this.value)" class="w-full px-3 py-2 text-xs font-mono" />
                           </div>
                         </div>
                       </div>
@@ -501,7 +436,7 @@
 
                 <section class="bisep-box bisep-box-info overflow-hidden">
                   <div class="bisep-box-header flex justify-between items-center">
-                    <h3 id="mbSubHeading" class="text-sm font-bold flex items-center gap-2"><i data-lucide="link" class="w-4 h-4 text-[#00c0ef]"></i>Sub-Button Entry (Dynamic or Setting Menu)</h3>
+                    <h3 id="mbSubHeading" class="text-base font-bold flex items-center gap-2"><i data-lucide="link" class="w-4 h-4 text-[#00c0ef]"></i>Sub-Button Entry (Including Setting)</h3>
                     <button type="button" onclick="resetSubBtnForm()" class="px-3 py-1 rounded-[2px] text-xs bg-[#3c8dbc] text-white font-semibold">+ New</button>
                   </div>
                   <form onsubmit="handleSaveSubButton(event)" class="p-5 space-y-4">
@@ -524,7 +459,7 @@
                     </div>
 
                     <div>
-                      <label class="block text-xs font-bold mb-1">GitHub Form Path / URL * <span class="font-normal text-slate-500">(e.g. forms/student-entry.html or https://...)</span></label>
+                      <label class="block text-xs font-bold mb-1">Form Path / URL * <span class="font-normal text-slate-500">(e.g. forms/student-entry.html or https://...)</span></label>
                       <div class="bisep-ig">
                         <span class="bisep-ig-addon"><i data-lucide="globe" class="w-4 h-4"></i></span>
                         <input id="mbSubUrl" type="text" required placeholder="forms/student-entry.html" class="w-full px-3 py-2 text-xs font-mono" />
@@ -559,43 +494,38 @@
                 </section>
               </div>
 
-              <!-- TOPBAR QUICK BUTTONS & IMPORTANT LINKS URL SETUP -->
+              <!-- IMPORTANT LINKS (NOTIFICATIONS) & TOPBAR QUICK LINKS (BACKUP, TASKS, APPLICATIONS) -->
               <section class="bisep-box bisep-box-warning overflow-hidden">
                 <div class="bisep-box-header">
-                  <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="link-2" class="w-4 h-4 text-[#f39c12]"></i>Topbar Quick Buttons &amp; Important Links URLs</h3>
+                  <h3 class="text-base font-bold flex items-center gap-2"><i data-lucide="link-2" class="w-4 h-4 text-[#f39c12]"></i>Important Links (Notifications) &amp; Topbar Quick Action URLs</h3>
                 </div>
                 <form onsubmit="handleSaveQuickLinks(event)" class="p-5 grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label class="block text-xs font-bold mb-1">Important Links → Notifications Form Path / URL</label>
-                    <div class="flex gap-2 items-center">
-                      <div class="bisep-ig flex-1"><span class="bisep-ig-addon"><i data-lucide="bell" class="w-4 h-4 text-[#f39c12]"></i></span><input id="qlNotifUrl" type="text" placeholder="forms/notifications.html" class="px-3 py-2 text-xs font-mono" /></div>
-                      <label class="inline-flex items-center gap-1 text-xs font-bold shrink-0"><input id="qlNotifActive" type="checkbox" class="w-4 h-4 accent-[#f39c12]" /> Show</label>
+                  <div class="p-3 bg-[#f9fafc] border border-[#d2d6de] space-y-2">
+                    <div class="flex justify-between items-center">
+                      <label class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="bell" class="w-4 h-4 text-[#f39c12]"></i> Important Links: Notifications URL</label>
+                      <label class="inline-flex items-center gap-1.5 text-xs font-semibold cursor-pointer"><input id="mbNotifActive" type="checkbox" checked class="accent-[#f39c12]" /> Active</label>
                     </div>
+                    <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="globe" class="w-4 h-4"></i></span><input id="mbNotifUrl" type="text" placeholder="forms/notifications.html" class="w-full px-3 py-1.5 text-xs font-mono" /></div>
                   </div>
-                  <div>
-                    <label class="block text-xs font-bold mb-1">Topbar → Database Backup Form Path / URL</label>
-                    <div class="flex gap-2 items-center">
-                      <div class="bisep-ig flex-1"><span class="bisep-ig-addon"><i data-lucide="database" class="w-4 h-4 text-[#3c8dbc]"></i></span><input id="qlBackupUrl" type="text" placeholder="forms/backup.html" class="px-3 py-2 text-xs font-mono" /></div>
-                      <label class="inline-flex items-center gap-1 text-xs font-bold shrink-0"><input id="qlBackupActive" type="checkbox" class="w-4 h-4 accent-[#3c8dbc]" /> Show</label>
-                    </div>
+
+                  <div class="p-3 bg-[#f9fafc] border border-[#d2d6de] space-y-2">
+                    <label class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="database" class="w-4 h-4 text-[#3c8dbc]"></i> Topbar: Database Backup URL</label>
+                    <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="globe" class="w-4 h-4"></i></span><input id="mbBackupUrl" type="text" placeholder="forms/backup.html" class="w-full px-3 py-1.5 text-xs font-mono" /></div>
                   </div>
-                  <div>
-                    <label class="block text-xs font-bold mb-1">Topbar → Tasks Form Path / URL</label>
-                    <div class="flex gap-2 items-center">
-                      <div class="bisep-ig flex-1"><span class="bisep-ig-addon"><i data-lucide="check-square" class="w-4 h-4 text-[#dd4b39]"></i></span><input id="qlTasksUrl" type="text" placeholder="forms/tasks.html" class="px-3 py-2 text-xs font-mono" /></div>
-                      <label class="inline-flex items-center gap-1 text-xs font-bold shrink-0"><input id="qlTasksActive" type="checkbox" class="w-4 h-4 accent-[#dd4b39]" /> Show</label>
-                    </div>
+
+                  <div class="p-3 bg-[#f9fafc] border border-[#d2d6de] space-y-2">
+                    <label class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="check-square" class="w-4 h-4 text-[#dd4b39]"></i> Topbar: Tasks URL</label>
+                    <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="globe" class="w-4 h-4"></i></span><input id="mbTasksUrl" type="text" placeholder="forms/tasks.html" class="w-full px-3 py-1.5 text-xs font-mono" /></div>
                   </div>
-                  <div>
-                    <label class="block text-xs font-bold mb-1">Topbar → Student Applications Form Path / URL</label>
-                    <div class="flex gap-2 items-center">
-                      <div class="bisep-ig flex-1"><span class="bisep-ig-addon"><i data-lucide="file-text" class="w-4 h-4 text-[#00a65a]"></i></span><input id="qlAppsUrl" type="text" placeholder="forms/applications.html" class="px-3 py-2 text-xs font-mono" /></div>
-                      <label class="inline-flex items-center gap-1 text-xs font-bold shrink-0"><input id="qlAppsActive" type="checkbox" class="w-4 h-4 accent-[#00a65a]" /> Show</label>
-                    </div>
+
+                  <div class="p-3 bg-[#f9fafc] border border-[#d2d6de] space-y-2">
+                    <label class="text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-text" class="w-4 h-4 text-[#00a65a]"></i> Topbar: Student Applications URL</label>
+                    <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="globe" class="w-4 h-4"></i></span><input id="mbAppsUrl" type="text" placeholder="forms/applications.html" class="w-full px-3 py-1.5 text-xs font-mono" /></div>
                   </div>
-                  <div class="md:col-span-2 flex justify-end pt-2 border-t border-slate-200">
+
+                  <div class="md:col-span-2 flex justify-end">
                     <button type="submit" class="psa-btn-primary px-5 py-2 text-xs font-semibold inline-flex items-center gap-1.5">
-                      <i data-lucide="save" class="w-4 h-4"></i> Save Quick &amp; Important Links
+                      <i data-lucide="save" class="w-4 h-4"></i> Save All Quick Links
                     </button>
                   </div>
                 </form>
@@ -604,8 +534,8 @@
               <!-- MENU TABLE -->
               <section class="bisep-box overflow-hidden">
                 <div class="bisep-box-header flex flex-wrap justify-between items-center gap-2">
-                  <h4 class="font-bold text-sm flex items-center gap-2"><i data-lucide="list-tree" class="w-4 h-4 text-[#3c8dbc]"></i>Configured Menu &amp; Sub-Buttons</h4>
-                  <button type="button" onclick="loadDynamicMenusAndRender()" class="px-3 py-1.5 rounded-[2px] text-xs bg-[#f4f4f4] border border-[#ddd] font-semibold inline-flex items-center gap-1.5">
+                  <h4 class="font-bold text-base flex items-center gap-2"><i data-lucide="list-tree" class="w-4 h-4 text-[#3c8dbc]"></i>Configured Menu &amp; Sub-Buttons</h4>
+                  <button type="button" onclick="loadDynamicMenusAndRender()" class="px-3 py-1.5 rounded-[2px] text-xs bg-[#f4f4f4] border border-[#ddd] font-semibold inline-flex items-center gap-1">
                     <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
                   </button>
                 </div>
@@ -613,12 +543,12 @@
                   <table class="bisep-table text-left text-xs">
                     <thead>
                       <tr>
-                        <th class="px-3 py-2.5">Order</th>
-                        <th class="px-3 py-2.5">Type</th>
-                        <th class="px-3 py-2.5">Icon &amp; Title</th>
-                        <th class="px-3 py-2.5">Form Path / URL</th>
-                        <th class="px-3 py-2.5 text-center">Show in Menu</th>
-                        <th class="px-3 py-2.5 text-right">Actions</th>
+                        <th class="px-4 py-2.5">Order</th>
+                        <th class="px-4 py-2.5">Type</th>
+                        <th class="px-4 py-2.5">Icon &amp; Title</th>
+                        <th class="px-4 py-2.5">Form Path / URL</th>
+                        <th class="px-4 py-2.5 text-center">Show in Menu</th>
+                        <th class="px-4 py-2.5 text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody id="menuBuilderTableBody"></tbody>
@@ -631,7 +561,7 @@
             <div id="view-user-manager" class="internal-view hidden space-y-5">
               <section class="bisep-box bisep-box-purple overflow-hidden">
                 <div class="bisep-box-header flex justify-between items-center">
-                  <h3 id="umFormHeading" class="text-sm font-bold flex items-center gap-2"><i data-lucide="user-plus" class="w-4 h-4 text-[#605ca8]"></i>User Registration (New Users Table)</h3>
+                  <h3 id="umFormHeading" class="text-base font-bold flex items-center gap-2"><i data-lucide="user-plus" class="w-4 h-4 text-[#605ca8]"></i>User Registration (New Users Table)</h3>
                   <button type="button" onclick="resetImsUserForm()" class="px-3 py-1.5 rounded-[2px] text-xs bg-[#3c8dbc] text-white font-semibold">+ New User</button>
                 </div>
                 <form onsubmit="handleSaveImsUser(event)" class="p-5 space-y-4">
@@ -699,15 +629,15 @@
 
               <section class="bisep-box overflow-hidden">
                 <div class="bisep-box-header flex flex-wrap justify-between items-center gap-2">
-                  <h4 class="font-bold text-sm flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-[#3c8dbc]"></i>Registered System Users</h4>
+                  <h4 class="font-bold text-base flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-[#3c8dbc]"></i>Registered System Users</h4>
                   <div class="bisep-ig w-64"><span class="bisep-ig-addon"><i data-lucide="search" class="w-4 h-4"></i></span><input id="umSearchInput" oninput="renderImsUsersTable()" placeholder="Search users..." class="px-3 py-1.5 text-xs bg-white" /></div>
                 </div>
                 <div class="overflow-x-auto">
                   <table class="bisep-table text-left text-xs">
                     <thead>
                       <tr>
-                        <th class="px-3 py-2.5">Photo</th><th class="px-3 py-2.5">Name</th><th class="px-3 py-2.5">Email</th>
-                        <th class="px-3 py-2.5">Role</th><th class="px-3 py-2.5">Status</th><th class="px-3 py-2.5 text-right">Actions</th>
+                        <th class="px-4 py-2.5">Photo</th><th class="px-4 py-2.5">Name</th><th class="px-4 py-2.5">Email</th>
+                        <th class="px-4 py-2.5">Role</th><th class="px-4 py-2.5">Status</th><th class="px-4 py-2.5 text-right">Actions</th>
                       </tr>
                     </thead>
                     <tbody id="umUsersTableBody"></tbody>
@@ -716,10 +646,10 @@
               </section>
 
               <section id="umPermissionsSection" class="bisep-box bisep-box-success overflow-hidden">
-                <div class="bisep-box-header flex flex-wrap justify-between items-center gap-2">
+                <div class="bisep-box-header flex flex-wrap justify-between items-center gap-3">
                   <div>
-                    <h4 class="font-bold text-sm flex items-center gap-2"><i data-lucide="sliders" class="w-4 h-4 text-[#00a65a]"></i>User Button &amp; Form Action Permissions</h4>
-                    <p class="text-xs text-slate-500">Assign Main/Sub/Setting menu visibility and Add/Edit/View/Delete/Print rights.</p>
+                    <h4 class="font-bold text-base flex items-center gap-2"><i data-lucide="sliders" class="w-4 h-4 text-[#00a65a]"></i>User Button &amp; Form Action Permissions</h4>
+                    <p class="text-xs text-slate-500">Assign Main/Sub menu visibility (including custom Setting buttons) and Add/Edit/View/Delete/Print rights.</p>
                   </div>
                   <div class="flex flex-wrap items-center gap-2">
                     <div class="bisep-ig w-64"><span class="bisep-ig-addon"><i data-lucide="user-check" class="w-4 h-4"></i></span><select id="umPermUserSelect" onchange="loadUserPermissionsMatrix(this.value)" class="px-2.5 py-1.5 text-xs bg-white font-semibold"></select></div>
@@ -732,7 +662,7 @@
                   <table class="bisep-table text-left text-xs">
                     <thead>
                       <tr>
-                        <th class="px-3 py-2.5">Main / Sub Button</th>
+                        <th class="px-4 py-2.5">Main / Sub Button</th>
                         <th class="px-3 py-2.5 text-center">Show in Menu</th>
                         <th class="px-3 py-2.5 text-center">Add</th>
                         <th class="px-3 py-2.5 text-center">Edit</th>
@@ -748,54 +678,40 @@
               </section>
             </div>
 
-            <!-- 4. BUILT-IN FORM 3: USER ACTIVITY LOGS (PSA / BISEP STYLE) -->
-            <div id="view-activity-logs" class="internal-view hidden space-y-5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="bisep-info-box">
-                  <div class="bisep-info-icon bg-[#3c8dbc]"><i data-lucide="history" class="w-8 h-8"></i></div>
-                  <div class="bisep-info-content"><div class="text-xs uppercase text-[#555] font-semibold">Total Loaded Logs</div><div id="logStatTotal" class="text-xl font-bold mt-0.5">0</div></div>
-                </div>
-                <div class="bisep-info-box">
-                  <div class="bisep-info-icon bg-[#00a65a]"><i data-lucide="log-in" class="w-8 h-8"></i></div>
-                  <div class="bisep-info-content"><div class="text-xs uppercase text-[#555] font-semibold">Logins / Logouts</div><div id="logStatLogins" class="text-xl font-bold mt-0.5">0</div></div>
-                </div>
-                <div class="bisep-info-box">
-                  <div class="bisep-info-icon bg-[#f39c12]"><i data-lucide="edit" class="w-8 h-8"></i></div>
-                  <div class="bisep-info-content"><div class="text-xs uppercase text-[#555] font-semibold">Add / Edit Actions</div><div id="logStatWrites" class="text-xl font-bold mt-0.5">0</div></div>
-                </div>
-                <div class="bisep-info-box">
-                  <div class="bisep-info-icon bg-[#dd4b39]"><i data-lucide="trash-2" class="w-8 h-8"></i></div>
-                  <div class="bisep-info-content"><div class="text-xs uppercase text-[#555] font-semibold">Deletes</div><div id="logStatDeletes" class="text-xl font-bold mt-0.5">0</div></div>
-                </div>
-              </div>
-
-              <section class="bisep-box overflow-hidden">
+            <!-- 4. BUILT-IN FORM 3: USER ACTIVITY LOGS (PSA BISEP STYLE - public.ims_user_logs) -->
+            <div id="view-user-logs" class="internal-view hidden space-y-5">
+              <section class="bisep-box bisep-box-info overflow-hidden">
                 <div class="bisep-box-header flex flex-wrap justify-between items-center gap-3">
                   <div>
-                    <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="shield-alert" class="w-4 h-4 text-[#3c8dbc]"></i>IMS User Activity Audit Trail (PKT)</h3>
-                    <p class="text-xs text-slate-500">Records every action performed by users across Main Menu &amp; Linked Child Forms</p>
+                    <h3 class="text-base font-bold flex items-center gap-2"><i data-lucide="history" class="w-4 h-4 text-[#00c0ef]"></i>User Activity &amp; Audit Logs (PKT)</h3>
+                    <p class="text-xs text-slate-500">Tracks every user action across the Main Menu and all linked forms in real time.</p>
                   </div>
                   <div class="flex flex-wrap gap-2">
-                    <button type="button" onclick="loadActivityLogsData()" class="psa-btn-primary px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>Refresh</button>
-                    <button type="button" onclick="exportActivityLogsExcel()" class="px-3.5 py-1.5 rounded-[2px] text-xs font-semibold bg-[#00a65a] text-white inline-flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i>Excel</button>
-                    <button type="button" onclick="printActivityLogsReport()" class="px-3.5 py-1.5 rounded-[2px] text-xs font-semibold bg-[#222d32] text-white inline-flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i>Print</button>
+                    <button type="button" onclick="loadUserActivityLogs()" class="psa-btn-primary px-3.5 py-1.5 text-xs font-semibold inline-flex items-center gap-1.5"><i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh</button>
+                    <button type="button" onclick="exportUserLogsExcel()" class="px-3.5 py-1.5 rounded-[2px] text-xs font-semibold bg-[#00a65a] text-white inline-flex items-center gap-1.5"><i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Excel</button>
+                    <button type="button" onclick="printUserLogsReport()" class="px-3.5 py-1.5 rounded-[2px] text-xs font-semibold bg-[#3c8dbc] text-white inline-flex items-center gap-1.5"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Print</button>
                   </div>
                 </div>
 
                 <div class="p-4 bg-[#f9fafc] border-b border-[#d2d6de] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-                  <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="search" class="w-4 h-4"></i></span><input id="logFilterText" oninput="renderActivityLogsTable()" placeholder="Search user, module, details..." class="px-3 py-1.5 text-xs bg-white" /></div>
-                  <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="user" class="w-4 h-4"></i></span><select id="logFilterUser" onchange="renderActivityLogsTable()" class="px-2.5 py-1.5 text-xs bg-white"><option value="">All Users</option></select></div>
+                  <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="search" class="w-4 h-4"></i></span><input id="logFilterText" oninput="filterUserLogsTable()" placeholder="Search user, module, details..." class="px-3 py-1.5 text-xs bg-white" /></div>
                   <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="flag" class="w-4 h-4"></i></span>
-                    <select id="logFilterAction" onchange="renderActivityLogsTable()" class="px-2.5 py-1.5 text-xs bg-white">
+                    <select id="logFilterAction" onchange="filterUserLogsTable()" class="px-2.5 py-1.5 text-xs bg-white">
                       <option value="">All Actions</option>
                       <option>LOGIN</option><option>LOGOUT</option><option>OPEN_FORM</option>
                       <option>INSERT</option><option>UPDATE</option><option>DELETE</option>
                       <option>VIEW</option><option>PRINT</option><option>EXPORT</option>
-                      <option>PERMISSION_CHANGE</option><option>PASSWORD_CHANGE</option>
+                      <option>PASSWORD_CHANGE</option>
                     </select>
                   </div>
-                  <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="calendar" class="w-4 h-4"></i></span><input id="logFilterFrom" type="date" onchange="renderActivityLogsTable()" class="px-2.5 py-1.5 text-xs bg-white" /></div>
-                  <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="calendar" class="w-4 h-4"></i></span><input id="logFilterTo" type="date" onchange="renderActivityLogsTable()" class="px-2.5 py-1.5 text-xs bg-white" /></div>
+                  <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="user" class="w-4 h-4"></i></span><select id="logFilterUser" onchange="filterUserLogsTable()" class="px-2.5 py-1.5 text-xs bg-white"><option value="">All Users</option></select></div>
+                  <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="calendar" class="w-4 h-4"></i></span><input id="logFilterFrom" type="date" onchange="filterUserLogsTable()" class="px-2.5 py-1.5 text-xs bg-white" /></div>
+                  <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="calendar" class="w-4 h-4"></i></span><input id="logFilterTo" type="date" onchange="filterUserLogsTable()" class="px-2.5 py-1.5 text-xs bg-white" /></div>
+                </div>
+
+                <div class="px-4 py-2 bg-white border-b border-slate-100 text-xs font-semibold text-slate-500 flex justify-between">
+                  <span id="logCountInfo">0 records</span>
+                  <span>Showing latest 500 activities</span>
                 </div>
 
                 <div class="overflow-x-auto">
@@ -811,7 +727,7 @@
                         <th class="px-3 py-2.5">Device / Browser</th>
                       </tr>
                     </thead>
-                    <tbody id="activityLogsTableBody"></tbody>
+                    <tbody id="userLogsTableBody"></tbody>
                   </table>
                 </div>
               </section>
@@ -840,11 +756,11 @@
         <p class="text-slate-600">Enter your Supabase Bootstrap URL &amp; Key once (or place them in <b>ims-bootstrap.js</b>) so the app loads everything from <b>public.cloud_storage_config</b>.</p>
         <div>
           <label class="block font-bold mb-1">Supabase URL *</label>
-          <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="globe" class="w-4 h-4"></i></span><input id="bsUrl" type="url" required placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2" /></div>
+          <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="globe" class="w-3.5 h-3.5"></i></span><input id="bsUrl" type="url" required placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2" /></div>
         </div>
         <div>
           <label class="block font-bold mb-1">Supabase API Key *</label>
-          <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="key" class="w-4 h-4"></i></span><input id="bsKey" type="text" required placeholder="sb_publishable_..." class="w-full px-3 py-2 font-mono" /></div>
+          <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="key" class="w-3.5 h-3.5"></i></span><input id="bsKey" type="text" required placeholder="sb_publishable_..." class="w-full px-3 py-2 font-mono" /></div>
         </div>
         <div class="flex justify-end gap-2 pt-2 border-t">
           <button type="button" onclick="closeModal('cloudBootstrapModal')" class="px-3 py-1.5 border bg-[#f4f4f4]">Cancel</button>
@@ -862,15 +778,15 @@
         <button type="button" onclick="closeModal('studentSearchModal')"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-4 overflow-y-auto space-y-3 bg-[#ecf0f5] flex-1">
-        <div class="bisep-box p-3 grid grid-cols-2 md:grid-cols-5 gap-2.5">
-          <div><label class="block text-[11px] font-bold mb-1">Session</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="calendar" class="w-3.5 h-3.5"></i></span><select id="searchSession" onchange="onSessionChange()" class="px-2 py-1.5 text-xs bg-white"></select></div></div>
-          <div><label class="block text-[11px] font-bold mb-1">Student Name</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="user" class="w-3.5 h-3.5"></i></span><input id="searchName" onfocus="clearOtherSearchInputs(this.id)" onkeyup="filterStudents()" placeholder="Name..." class="px-2 py-1.5 text-xs" /></div></div>
-          <div><label class="block text-[11px] font-bold mb-1">Father Name</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="users" class="w-3.5 h-3.5"></i></span><input id="searchFather" onfocus="clearOtherSearchInputs(this.id)" onkeyup="filterStudents()" placeholder="Father..." class="px-2 py-1.5 text-xs" /></div></div>
-          <div><label class="block text-[11px] font-bold mb-1">Student ID</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="hash" class="w-3.5 h-3.5"></i></span><input id="searchIdInput" onfocus="clearOtherSearchInputs(this.id)" onkeyup="filterStudents()" placeholder="ID..." class="px-2 py-1.5 text-xs" /></div></div>
-          <div class="col-span-2 md:col-span-1"><label class="block text-[11px] font-bold mb-1">Family ID</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="home" class="w-3.5 h-3.5"></i></span><input id="searchFamily" onfocus="clearOtherSearchInputs(this.id)" onkeyup="filterStudents()" placeholder="Family ID..." class="px-2 py-1.5 text-xs" /></div></div>
+        <div class="bisep-box p-3.5 grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div><label class="block text-xs font-bold mb-1">Session</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="calendar" class="w-3.5 h-3.5"></i></span><select id="searchSession" onchange="onSessionChange()" class="px-2 py-1.5 text-xs bg-white"></select></div></div>
+          <div><label class="block text-xs font-bold mb-1">Student Name</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="user" class="w-3.5 h-3.5"></i></span><input id="searchName" onfocus="clearOtherSearchInputs(this.id)" onkeyup="filterStudents()" placeholder="Name..." class="px-2 py-1.5 text-xs" /></div></div>
+          <div><label class="block text-xs font-bold mb-1">Father Name</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="users" class="w-3.5 h-3.5"></i></span><input id="searchFather" onfocus="clearOtherSearchInputs(this.id)" onkeyup="filterStudents()" placeholder="Father..." class="px-2 py-1.5 text-xs" /></div></div>
+          <div><label class="block text-xs font-bold mb-1">Student ID</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="hash" class="w-3.5 h-3.5"></i></span><input id="searchIdInput" onfocus="clearOtherSearchInputs(this.id)" onkeyup="filterStudents()" placeholder="ID..." class="px-2 py-1.5 text-xs" /></div></div>
+          <div class="col-span-2 md:col-span-1"><label class="block text-xs font-bold mb-1">Family ID</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="home" class="w-3.5 h-3.5"></i></span><input id="searchFamily" onfocus="clearOtherSearchInputs(this.id)" onkeyup="filterStudents()" placeholder="Family ID..." class="px-2 py-1.5 text-xs" /></div></div>
         </div>
-        <div class="flex justify-between items-center text-xs"><span id="searchResultInfo" class="font-bold text-slate-600">Ready</span><button type="button" onclick="refreshStudentSearchCache()" class="px-2.5 py-1 bg-white border border-[#d2d6de] font-semibold">Refresh</button></div>
-        <div class="bisep-box overflow-x-auto"><table class="bisep-table text-left text-xs"><thead><tr><th class="px-3 py-2">Photo</th><th class="px-3 py-2">ID</th><th class="px-3 py-2">Name</th><th class="px-3 py-2">Father</th><th class="px-3 py-2">Class</th><th class="px-3 py-2">Family ID</th><th class="px-3 py-2">DOB</th><th class="px-3 py-2">Gender</th><th class="px-3 py-2 text-center">Action</th></tr></thead><tbody id="searchTableBody"></tbody></table></div>
+        <div class="flex justify-between items-center text-xs"><span id="searchResultInfo" class="font-bold text-slate-600">Ready</span><button type="button" onclick="refreshStudentSearchCache()" class="px-3 py-1 bg-white border border-[#d2d6de] font-semibold">Refresh</button></div>
+        <div class="bisep-box overflow-x-auto"><table class="bisep-table text-left text-xs"><thead><tr><th class="px-3 py-2.5">Photo</th><th class="px-3 py-2.5">ID</th><th class="px-3 py-2.5">Name</th><th class="px-3 py-2.5">Father</th><th class="px-3 py-2.5">Class</th><th class="px-3 py-2.5">Family ID</th><th class="px-3 py-2.5">DOB</th><th class="px-3 py-2.5">Gender</th><th class="px-3 py-2.5 text-center">Action</th></tr></thead><tbody id="searchTableBody"></tbody></table></div>
       </div>
     </div>
   </div>
@@ -945,9 +861,11 @@
     </div>
   </div>
 
+  <div id="printPreviewArea"></div>
+
 <script>
 // ========================================================
-// 1. CLOUD CONFIG LOADER (FROM cloud_storage_config)
+// 1. CLOUD CONFIG & ACTIVITY LOGGER (ims_user_logs)
 // ========================================================
 const $ = id => document.getElementById(id);
 let imsSupabase = null;
@@ -958,7 +876,7 @@ let g_currentUser = null;
 let g_menuButtons = [];
 let g_userPermsMap = {};
 let g_allImsUsers = [];
-let g_allActivityLogs = [];
+let g_allLogs = [];
 let g_clockTimer = null;
 
 const THEMES = {
@@ -991,11 +909,12 @@ const openModal = id => { $(id)?.classList.remove('hidden'); lucide?.createIcons
 const closeModal = id => $(id)?.classList.add('hidden');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
-function getDeviceBrowserInfo() {
+function getClientDeviceInfo() {
   const ua = navigator.userAgent || '';
-  const browser = ua.includes('Edg/') ? 'Edge' : ua.includes('Chrome/') ? 'Chrome' : ua.includes('Firefox/') ? 'Firefox' : ua.includes('Safari/') ? 'Safari' : 'Browser';
-  const device = /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : 'Desktop';
-  return { browser, device };
+  return {
+    browser: ua.includes('Edg/') ? 'Edge' : ua.includes('Chrome/') ? 'Chrome' : ua.includes('Firefox/') ? 'Firefox' : ua.includes('Safari/') ? 'Safari' : 'Browser',
+    device: /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : 'Desktop'
+  };
 }
 
 function formatPKDateTime(val) {
@@ -1003,27 +922,32 @@ function formatPKDateTime(val) {
   const d = new Date(val);
   if (isNaN(d.getTime())) return String(val);
   const p = {};
-  new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Karachi', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }).formatToParts(d).forEach(x => p[x.type] = x.value);
-  return `${p.day}-${p.month}-${p.year} ${p.hour}:${p.minute} ${(p.dayPeriod || '').toUpperCase()}`;
+  new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Karachi', day: '2-digit', month: '2-digit', year: 'numeric',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+  }).formatToParts(d).forEach(x => p[x.type] = x.value);
+  return `${p.day}-${p.month}-${p.year} ${p.hour}:${p.minute}:${p.second} ${(p.dayPeriod || '').toUpperCase()}`;
 }
 
-async function logUserActivity(moduleName, actionType, details = '', recordRef = '') {
-  if (!imsSupabase || !g_currentUser) return;
+async function logUserActivity(moduleName, actionType, recordRef = null, details = null, userOverride = null) {
+  if (!imsSupabase) return;
+  const u = userOverride || g_currentUser;
+  if (!u || !u.email) return;
+  const { browser, device } = getClientDeviceInfo();
   try {
-    const { browser, device } = getDeviceBrowserInfo();
     await imsSupabase.from('ims_user_logs').insert({
-      user_id: g_currentUser.id || null,
-      user_name: g_currentUser.name || '',
-      user_email: g_currentUser.email,
-      user_role: g_currentUser.role || '',
+      user_id: u.id || null,
+      user_name: u.name || null,
+      user_email: u.email,
+      user_role: u.role || null,
       module_name: moduleName,
       action_type: actionType,
       record_ref: recordRef ? String(recordRef) : null,
-      details: details || null,
+      details: details ? String(details) : null,
       browser_info: browser,
       device_info: device
     });
-  } catch (e) { console.warn('Activity log error:', e); }
+  } catch (_) {}
 }
 
 function openCloudBootstrapModal() {
@@ -1054,9 +978,7 @@ async function initCloudConnection() {
   }
   try {
     const saved = JSON.parse(localStorage.getItem('ims_cloud_bootstrap') || 'null');
-    if (saved && saved.url && saved.key) {
-      return await bootstrapCloudStorageConfig(saved.url, saved.key);
-    }
+    if (saved && saved.url && saved.key) return await bootstrapCloudStorageConfig(saved.url, saved.key);
   } catch (_) {}
   openCloudBootstrapModal();
   return false;
@@ -1213,8 +1135,15 @@ async function handleLoginSubmit(e) {
     const { data: rows, error } = await imsSupabase.from('ims_users').select('*').ilike('email', email);
     if (error) throw error;
     const u = (rows || []).find(r => r.email.toLowerCase() === email.toLowerCase() && r.password === pass);
-    if (!u) { hideLoader(); return Swal.fire('Login Failed', 'Invalid Email or Password.', 'error'); }
-    if (u.status !== 'Active') { hideLoader(); return Swal.fire('Account Inactive', 'Your account is deactivated.', 'error'); }
+    if (!u) {
+      await logUserActivity('Authentication', 'LOGIN_FAILED', email, 'Invalid email or password', { email });
+      hideLoader();
+      return Swal.fire('Login Failed', 'Invalid Email or Password.', 'error');
+    }
+    if (u.status !== 'Active') {
+      hideLoader();
+      return Swal.fire('Account Inactive', 'Your account is deactivated.', 'error');
+    }
 
     const dt = getPKDateTime();
     const [{ data: histRow }, { data: perms }, { data: menus }] = await Promise.all([
@@ -1229,7 +1158,10 @@ async function handleLoginSubmit(e) {
     await imsSupabase.from('ims_users').update({ log_details: 'Log in', system_info: navigator.userAgent }).eq('id', u.id);
 
     g_currentUser = {
-      id: u.id, name: u.emp_name, email: u.email, role: u.role,
+      id: u.id,
+      name: u.emp_name,
+      email: u.email,
+      role: u.role,
       canViewSetting: !!u.can_view_setting || u.role === 'Admin',
       photo: resolveStorageImg(u.photo, 'user_pictures_url', 'User Pictures'),
       loginHistoryId: histRow?.id || null
@@ -1239,7 +1171,8 @@ async function handleLoginSubmit(e) {
     g_userPermsMap = {};
     (perms || []).forEach(p => { g_userPermsMap[p.button_id] = p; });
     syncSharedBridgeSession();
-    await logUserActivity('Auth', 'LOGIN', `User signed in (${u.role})`, u.email);
+
+    await logUserActivity('Authentication', 'LOGIN', u.email, `${u.emp_name} signed in as ${u.role}`);
 
     hideLoader();
     enterAppShell();
@@ -1281,14 +1214,10 @@ function enterAppShell() {
   if (g_instituteData) {
     $('hdrInstName').textContent = g_instituteData.name;
     $('hdrInstSub').textContent = `${g_instituteData.address} | Session: ${g_instituteData.currentSession}`;
-    $('dashSession').textContent = g_instituteData.currentSession;
-    $('pageContentSub').textContent = g_instituteData.name;
     if (g_instituteData.logo) { $('hdrInstLogo').src = g_instituteData.logo; $('welLogo').src = g_instituteData.logo; }
     $('welName').textContent = g_instituteData.name;
     $('welSub').textContent = `Logged in as ${g_currentUser.name} (${g_currentUser.role}) — Session: ${g_instituteData.currentSession}`;
   }
-
-  $('dashOpenLogsBtn').classList.toggle('hidden', !g_currentUser.canViewSetting);
 
   if (!g_clockTimer) {
     const tick = () => {
@@ -1302,7 +1231,7 @@ function enterAppShell() {
 
   renderDynamicSidebarMenu();
   showInternalView('view-welcome', 'Home', 'Dashboard');
-  fetchDashboardAndHeaderStats();
+  fetchHeaderStatsDirect();
 }
 
 function renderDynamicSidebarMenu() {
@@ -1311,24 +1240,21 @@ function renderDynamicSidebarMenu() {
   const mains = g_menuButtons.filter(b => b.button_type === 'MAIN' && b.is_active);
   let html = '';
 
-  // Dynamic Main & Sub Buttons
   mains.forEach(m => {
     const mPerm = g_userPermsMap[m.id];
     const allowMain = isAdmin ? (mPerm ? mPerm.can_show : true) : (mPerm ? mPerm.can_show : false);
     if (!allowMain) return;
 
-    const subs = g_menuButtons
-      .filter(s => s.button_type === 'SUB' && s.parent_scope !== 'SETTING' && s.parent_id === m.id && s.is_active)
-      .filter(s => {
-        const sPerm = g_userPermsMap[s.id];
-        return isAdmin ? (sPerm ? sPerm.can_show : true) : (sPerm ? sPerm.can_show : false);
-      });
+    const subs = g_menuButtons.filter(s => s.button_type === 'SUB' && s.parent_id === m.id && s.is_active).filter(s => {
+      const sPerm = g_userPermsMap[s.id];
+      return isAdmin ? (sPerm ? sPerm.can_show : true) : (sPerm ? sPerm.can_show : false);
+    });
 
     html += `
       <div class="menu-group" data-title="${esc(m.title)}" data-main-id="${m.id}">
-        <div onclick="toggleSidebarGroup(this)" onmouseenter="showCollapsedFlyout(this)" onmouseleave="scheduleHideFlyout()" title="${esc(m.title)}" class="nav-btn bisep-nav-item flex items-center justify-between">
+        <div onclick="toggleSidebarGroup(this)" onmouseenter="showCollapsedFlyout(this)" onmouseleave="scheduleHideFlyout()" title="${esc(m.title)}" class="nav-btn bisep-nav-item flex items-center justify-between px-4 py-2.5">
           <div class="flex items-center gap-2.5 min-w-0">
-            <i data-lucide="${esc(m.icon_name || 'folder')}" class="w-[18px] h-[18px] shrink-0 text-[#8aa4af]"></i>
+            <i data-lucide="${esc(m.icon_name || 'folder')}" class="w-[17px] h-[17px] shrink-0 text-[#8aa4af]"></i>
             <span class="nav-label truncate">${esc(m.title)}</span>
           </div>
           <i data-lucide="chevron-right" class="nav-arrow w-4 h-4 shrink-0 transition-transform"></i>
@@ -1344,20 +1270,18 @@ function renderDynamicSidebarMenu() {
       </div>`;
   });
 
-  // Built-in Setting Menu + Custom Dynamic Sub-Buttons inside Setting
+  // BUILT-IN SETTING MENU + ANY DYNAMIC SUB-BUTTONS ADDED UNDER SETTING (parent_id === null)
   if (g_currentUser.canViewSetting) {
-    const customSettingSubs = g_menuButtons
-      .filter(s => s.button_type === 'SUB' && s.parent_scope === 'SETTING' && s.is_active)
-      .filter(s => {
-        const sPerm = g_userPermsMap[s.id];
-        return isAdmin ? (sPerm ? sPerm.can_show : true) : (sPerm ? sPerm.can_show : false);
-      });
+    const customSettingSubs = g_menuButtons.filter(s => s.button_type === 'SUB' && !s.parent_id && s.is_active).filter(s => {
+      const sPerm = g_userPermsMap[s.id];
+      return isAdmin ? (sPerm ? sPerm.can_show : true) : (sPerm ? sPerm.can_show : false);
+    });
 
     html += `
       <div class="menu-group" data-title="Setting" data-main-id="BUILTIN_SETTING">
-        <div onclick="toggleSidebarGroup(this)" onmouseenter="showCollapsedFlyout(this)" onmouseleave="scheduleHideFlyout()" title="Setting" class="nav-btn bisep-nav-item flex items-center justify-between">
+        <div onclick="toggleSidebarGroup(this)" onmouseenter="showCollapsedFlyout(this)" onmouseleave="scheduleHideFlyout()" title="Setting" class="nav-btn bisep-nav-item flex items-center justify-between px-4 py-2.5">
           <div class="flex items-center gap-2.5 min-w-0">
-            <i data-lucide="settings" class="w-[18px] h-[18px] shrink-0 text-[#00c0ef]"></i>
+            <i data-lucide="settings" class="w-[17px] h-[17px] shrink-0 text-[#00c0ef]"></i>
             <span class="nav-label truncate">Setting</span>
           </div>
           <i data-lucide="chevron-right" class="nav-arrow w-4 h-4 shrink-0 transition-transform"></i>
@@ -1371,7 +1295,7 @@ function renderDynamicSidebarMenu() {
             <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0 text-[#00a65a]"></i>
             <span>Users &amp; Permissions</span>
           </div>
-          <div onclick="openActivityLogsView()" class="nav-sub-item" data-title="User Activity Logs">
+          <div onclick="openUserLogsView()" class="nav-sub-item" data-title="User Activity Logs">
             <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0 text-[#00a65a]"></i>
             <span>User Activity Logs</span>
           </div>
@@ -1386,14 +1310,8 @@ function renderDynamicSidebarMenu() {
   }
 
   nav.innerHTML = html;
-
-  // Toggle visibility of Important Links & Quick Topbar Buttons
-  const byType = t => g_menuButtons.find(b => b.button_type === t);
-  $('impNotifBtn').classList.toggle('hidden', byType('NOTIFICATION') && !byType('NOTIFICATION').is_active);
-  $('btnQuickBackup').classList.toggle('hidden', byType('QUICK_BACKUP') && !byType('QUICK_BACKUP').is_active);
-  $('btnQuickTasks').classList.toggle('hidden', byType('QUICK_TASKS') && !byType('QUICK_TASKS').is_active);
-  $('btnQuickApps').classList.toggle('hidden', byType('QUICK_APPS') && !byType('QUICK_APPS').is_active);
-
+  const notifRow = g_menuButtons.find(b => b.button_type === 'NOTIFICATION' && b.title === 'Notifications');
+  $('impNotifBtn').classList.toggle('hidden', notifRow && !notifRow.is_active);
   lucide?.createIcons();
 }
 
@@ -1427,7 +1345,7 @@ function showCollapsedFlyout(btnEl) {
 
   const rect = btnEl.getBoundingClientRect();
   fly.style.left = rect.right + 'px';
-  fly.style.top = Math.min(rect.top, window.innerHeight - 260) + 'px';
+  fly.style.top = Math.min(rect.top, window.innerHeight - 280) + 'px';
 
   fly.innerHTML = `
     <div class="px-3.5 py-2.5 bg-[#1a2226] text-white font-bold text-sm border-b border-white/10">${esc(title)}</div>
@@ -1482,7 +1400,7 @@ function filterSidebarMenu() {
 }
 
 // ========================================================
-// 4. FAST GITHUB SAME-ORIGIN IFRAMES + PERMISSION BRIDGE
+// 4. FAST GITHUB IFRAMES + PERMISSIONS + LOGGING BRIDGE
 // ========================================================
 let g_frameCache = {}, g_frameOrder = [], g_activeFrameUrl = '', g_activeMeta = null, g_loaderTimer = null;
 
@@ -1493,8 +1411,7 @@ function showInternalView(viewId, mainCat, subCat) {
   $('btnRefreshFrame').classList.add('hidden');
   document.querySelectorAll('.internal-view').forEach(el => el.classList.add('hidden'));
   $(viewId)?.classList.remove('hidden');
-  $('pageContentTitle').textContent = subCat;
-  $('breadcrumb').innerHTML = `<i data-lucide="home" class="w-3.5 h-3.5 text-[#3c8dbc]"></i> <span class="font-semibold">${esc(mainCat)}</span> <span class="text-slate-400">&gt;</span> <span class="font-bold text-[#3c8dbc]">${esc(subCat)}</span>`;
+  $('breadcrumb').innerHTML = `<i data-lucide="home" class="w-4 h-4 text-[#3c8dbc]"></i> <span class="font-semibold">${esc(mainCat)}</span> <span class="text-slate-400">&gt;</span> <span class="font-bold text-[#3c8dbc]">${esc(subCat)}</span>`;
   lucide?.createIcons();
   if (window.innerWidth < 1024) toggleMobileSidebar(false);
 }
@@ -1516,21 +1433,32 @@ function getButtonActionPermissions(btnId) {
 function openDynamicSubForm(subId) {
   const sub = g_menuButtons.find(b => b.id === subId);
   if (!sub || !sub.form_url) return Swal.fire('Missing Form Path', 'No form path/URL linked to this sub-button.', 'warning');
-  const mainTitle = sub.parent_scope === 'SETTING'
-    ? 'Setting'
-    : (g_menuButtons.find(b => b.id === sub.parent_id)?.title || 'Module');
+  const main = sub.parent_id ? g_menuButtons.find(b => b.id === sub.parent_id) : null;
+  const mainTitle = main ? main.title : 'Setting';
   const perms = getButtonActionPermissions(sub.id);
-  logUserActivity(mainTitle, 'OPEN_FORM', `Opened form: ${sub.title}`, sub.form_url);
+  logUserActivity(mainTitle, 'OPEN_FORM', sub.title, `Opened ${sub.title} (${sub.form_url})`);
   loadFrame(sub.form_url, mainTitle, sub.title, false, perms, sub.id);
 }
 
-function openQuickHeaderLink(btnType, cat, label) {
-  const row = g_menuButtons.find(b => b.button_type === btnType);
-  if (!row || !row.form_url) {
-    return Swal.fire('Link Not Set', `Please add the URL for "${label}" inside Setting -> Menu & Sub-Buttons -> Topbar Quick Buttons.`, 'info');
+function openImportantNotifications() {
+  const notif = g_menuButtons.find(b => b.button_type === 'NOTIFICATION' && b.title === 'Notifications');
+  if (!notif || !notif.form_url) {
+    return Swal.fire('Not Configured', 'Set the Notifications form path inside Setting -> Menu & Sub-Buttons.', 'info');
   }
-  logUserActivity(cat, 'OPEN_FORM', `Opened quick button: ${label}`, row.form_url);
-  loadFrame(row.form_url, cat, label, false, { canAdd: 1, canEdit: 1, canView: 1, canDelete: 1, canPrint: 1 }, row.id);
+  logUserActivity('Important Links', 'OPEN_FORM', 'Notifications', `Opened ${notif.form_url}`);
+  loadFrame(notif.form_url, 'Important Links', 'Notifications', false, { canAdd: 1, canEdit: 1, canView: 1, canDelete: 1, canPrint: 1 }, notif.id);
+}
+
+function openQuickActionLink(keyName, mainCat, subCat) {
+  const direct = g_menuButtons.find(b => b.button_type === 'NOTIFICATION' && b.title === keyName && b.form_url);
+  if (direct) {
+    logUserActivity(mainCat, 'OPEN_FORM', subCat, `Opened ${direct.form_url}`);
+    return loadFrame(direct.form_url, mainCat, subCat, false, { canAdd: 1, canEdit: 1, canView: 1, canDelete: 1, canPrint: 1 }, direct.id);
+  }
+  const kw = keyName === 'QUICK_BACKUP' ? /backup/i : keyName === 'QUICK_TASKS' ? /task/i : /application/i;
+  const subMatch = g_menuButtons.find(b => b.button_type === 'SUB' && kw.test(b.title) && b.form_url);
+  if (subMatch) return openDynamicSubForm(subMatch.id);
+  Swal.fire('Not Linked Yet', `Set the ${subCat} link inside Setting -> Menu & Sub-Buttons -> Quick Action URLs.`, 'info');
 }
 
 function buildUrlWithPermissions(rawUrl, perms, menuId) {
@@ -1594,8 +1522,7 @@ function loadFrame(rawUrl, mainCat, subCat, forceReload = false, perms = { canAd
   $('internalStage').classList.add('hidden');
   $('form-container').classList.remove('hidden');
   $('btnRefreshFrame').classList.remove('hidden');
-  $('pageContentTitle').textContent = subCat;
-  $('breadcrumb').innerHTML = `<i data-lucide="home" class="w-3.5 h-3.5 text-[#3c8dbc]"></i> <span class="font-semibold">${esc(mainCat)}</span> <span class="text-slate-400">&gt;</span> <span class="font-bold text-[#3c8dbc]">${esc(subCat)}</span>`;
+  $('breadcrumb').innerHTML = `<i data-lucide="home" class="w-4 h-4 text-[#3c8dbc]"></i> <span class="font-semibold">${esc(mainCat)}</span> <span class="text-slate-400">&gt;</span> <span class="font-bold text-[#3c8dbc]">${esc(subCat)}</span>`;
   lucide?.createIcons();
 
   Object.keys(g_frameCache).forEach(k => {
@@ -1644,7 +1571,8 @@ function refreshActiveFrame() {
 }
 
 window.addEventListener('message', e => {
-  if (e.data?.type === 'REQUEST_IMS_CONTEXT' && g_activeMeta && e.source) {
+  if (!e.data) return;
+  if (e.data.type === 'REQUEST_IMS_CONTEXT' && g_activeMeta && e.source) {
     try {
       e.source.postMessage({
         type: 'IMS_CONTEXT_SYNC',
@@ -1657,11 +1585,13 @@ window.addEventListener('message', e => {
         theme: localStorage.getItem('ims_psa_theme') || 'bisep-blue'
       }, '*');
     } catch (_) {}
+  } else if (e.data.type === 'IMS_LOG_ACTIVITY') {
+    logUserActivity(e.data.moduleName || 'Form', e.data.actionType || 'ACTION', e.data.recordRef || null, e.data.details || null);
   }
 });
 
 // ========================================================
-// 5. BUILT-IN FORM 1: MENU & SUB-BUTTONS + SETTING SUBS + QUICK LINKS
+// 5. BUILT-IN FORM 1: MENU & SUB-BUTTONS (WITH SETTING SUB-BUTTONS & QUICK LINKS)
 // ========================================================
 const AI_ICON_RULES = [
   { keys: ['student', 'admission', 'enroll', 'pupil', 'scholar'], icon: 'graduation-cap' },
@@ -1715,6 +1645,7 @@ function renderMainIconPreview(iconName) {
 
 async function openMenuBuilderView() {
   showInternalView('view-menu-builder', 'Setting', 'Menu & Sub-Buttons');
+  logUserActivity('Setting', 'VIEW', 'Menu & Sub-Buttons', 'Opened Menu Builder');
   await loadDynamicMenusAndRender();
 }
 
@@ -1732,69 +1663,85 @@ async function loadDynamicMenusAndRender() {
 function renderMenuBuilderTables() {
   const mains = g_menuButtons.filter(b => b.button_type === 'MAIN');
   $('mbSubParent').innerHTML =
-    `<option value="BUILTIN_SETTING">[Built-in] Setting</option>` +
+    `<option value="__BUILTIN_SETTING__">Setting (Built-in Menu)</option>` +
     mains.map(m => `<option value="${m.id}">${esc(m.title)}</option>`).join('');
 
-  const fillQuick = (type, urlId, chkId) => {
-    const row = g_menuButtons.find(b => b.button_type === type);
-    $(urlId).value = row?.form_url || '';
-    $(chkId).checked = row ? !!row.is_active : true;
-  };
-  fillQuick('NOTIFICATION', 'qlNotifUrl', 'qlNotifActive');
-  fillQuick('QUICK_BACKUP', 'qlBackupUrl', 'qlBackupActive');
-  fillQuick('QUICK_TASKS', 'qlTasksUrl', 'qlTasksActive');
-  fillQuick('QUICK_APPS', 'qlAppsUrl', 'qlAppsActive');
+  const notif = g_menuButtons.find(b => b.button_type === 'NOTIFICATION' && b.title === 'Notifications');
+  const qBackup = g_menuButtons.find(b => b.button_type === 'NOTIFICATION' && b.title === 'QUICK_BACKUP');
+  const qTasks = g_menuButtons.find(b => b.button_type === 'NOTIFICATION' && b.title === 'QUICK_TASKS');
+  const qApps = g_menuButtons.find(b => b.button_type === 'NOTIFICATION' && b.title === 'QUICK_APPLICATIONS');
+
+  $('mbNotifUrl').value = notif?.form_url || '';
+  $('mbNotifActive').checked = notif ? !!notif.is_active : true;
+  $('mbBackupUrl').value = qBackup?.form_url || '';
+  $('mbTasksUrl').value = qTasks?.form_url || '';
+  $('mbAppsUrl').value = qApps?.form_url || '';
 
   let rowsHtml = '';
-  // Show Setting custom sub-buttons first if any
-  const settingSubs = g_menuButtons.filter(s => s.button_type === 'SUB' && s.parent_scope === 'SETTING');
-  if (settingSubs.length) {
-    rowsHtml += `<tr class="bg-sky-50 font-bold"><td class="px-3 py-2">★</td><td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#00c0ef] text-white text-[10px] rounded-[2px]">BUILT-IN</span></td><td class="px-3 py-2"><span class="inline-flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-[#00c0ef]"></i>Setting (Built-in)</span></td><td colspan="3" class="px-3 py-2 text-slate-500 font-normal">Custom sub-buttons added inside Setting</td></tr>`;
-    settingSubs.forEach(s => {
-      rowsHtml += renderSubRowHtml('★', s);
-    });
-  }
-
   mains.forEach(m => {
     rowsHtml += `
       <tr class="bg-[#f9fafc] font-bold">
-        <td class="px-3 py-2">${m.sort_order}</td>
-        <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#3c8dbc] text-white text-[10px] rounded-[2px]">MAIN</span></td>
-        <td class="px-3 py-2"><span class="inline-flex items-center gap-2"><i data-lucide="${esc(m.icon_name)}" class="w-4 h-4 text-[#3c8dbc]"></i>${esc(m.title)}</span></td>
-        <td class="px-3 py-2 text-slate-400">— Parent Menu —</td>
-        <td class="px-3 py-2 text-center"><input type="checkbox" ${m.is_active ? 'checked' : ''} onchange="toggleMenuActive('${m.id}', this.checked)" class="w-4 h-4 accent-[#00a65a] cursor-pointer" /></td>
-        <td class="px-3 py-2 text-right whitespace-nowrap space-x-1">
-          <button type="button" onclick="editMainButton('${m.id}')" class="px-2 py-1 bg-[#3c8dbc] text-white rounded-[2px]"><i data-lucide="pencil" class="w-3 h-3"></i></button>
-          <button type="button" onclick="deleteMenuButton('${m.id}')" class="px-2 py-1 bg-[#dd4b39] text-white rounded-[2px]"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
+        <td class="px-4 py-2">${m.sort_order}</td>
+        <td class="px-4 py-2"><span class="px-2 py-0.5 bg-[#3c8dbc] text-white text-[10px] rounded-[2px]">MAIN</span></td>
+        <td class="px-4 py-2 text-sm"><span class="inline-flex items-center gap-2"><i data-lucide="${esc(m.icon_name)}" class="w-4 h-4 text-[#3c8dbc]"></i>${esc(m.title)}</span></td>
+        <td class="px-4 py-2 text-slate-400">— Parent Menu —</td>
+        <td class="px-4 py-2 text-center"><input type="checkbox" ${m.is_active ? 'checked' : ''} onchange="toggleMenuActive('${m.id}', this.checked)" class="w-4 h-4 accent-[#00a65a] cursor-pointer" /></td>
+        <td class="px-4 py-2 text-right whitespace-nowrap space-x-1">
+          <button type="button" onclick="editMainButton('${m.id}')" class="px-2 py-1 bg-[#3c8dbc] text-white rounded-[2px]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+          <button type="button" onclick="deleteMenuButton('${m.id}')" class="px-2 py-1 bg-[#dd4b39] text-white rounded-[2px]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
         </td>
       </tr>`;
 
-    g_menuButtons.filter(s => s.button_type === 'SUB' && s.parent_scope !== 'SETTING' && s.parent_id === m.id).forEach(s => {
-      rowsHtml += renderSubRowHtml(m.sort_order, s);
+    g_menuButtons.filter(s => s.button_type === 'SUB' && s.parent_id === m.id).forEach(s => {
+      rowsHtml += `
+        <tr>
+          <td class="px-4 py-2 pl-7 text-slate-500">${m.sort_order}.${s.sort_order}</td>
+          <td class="px-4 py-2"><span class="px-2 py-0.5 bg-[#00a65a] text-white text-[10px] rounded-[2px]">SUB</span></td>
+          <td class="px-4 py-2 pl-7"><span class="inline-flex items-center gap-2"><i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
+          <td class="px-4 py-2 max-w-[280px] truncate font-mono text-[11px] text-slate-600" title="${esc(s.form_url)}">${esc(s.form_url)}</td>
+          <td class="px-4 py-2 text-center"><input type="checkbox" ${s.is_active ? 'checked' : ''} onchange="toggleMenuActive('${s.id}', this.checked)" class="w-4 h-4 accent-[#00a65a] cursor-pointer" /></td>
+          <td class="px-4 py-2 text-right whitespace-nowrap space-x-1">
+            <button type="button" onclick="editSubButton('${s.id}')" class="px-2 py-1 bg-[#3c8dbc] text-white rounded-[2px]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+            <button type="button" onclick="deleteMenuButton('${s.id}')" class="px-2 py-1 bg-[#dd4b39] text-white rounded-[2px]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+          </td>
+        </tr>`;
     });
   });
+
+  // Custom Sub-Buttons placed inside Built-in Setting
+  const settingSubs = g_menuButtons.filter(s => s.button_type === 'SUB' && !s.parent_id);
+  if (settingSubs.length) {
+    rowsHtml += `
+      <tr class="bg-[#f0f9ff] font-bold">
+        <td class="px-4 py-2">99</td>
+        <td class="px-4 py-2"><span class="px-2 py-0.5 bg-[#605ca8] text-white text-[10px] rounded-[2px]">BUILT-IN</span></td>
+        <td class="px-4 py-2 text-sm"><span class="inline-flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4 text-[#605ca8]"></i>Setting (Built-in Menu)</span></td>
+        <td colspan="3" class="px-4 py-2 text-slate-500 font-normal">Custom sub-buttons added under Setting</td>
+      </tr>`;
+    settingSubs.forEach(s => {
+      rowsHtml += `
+        <tr>
+          <td class="px-4 py-2 pl-7 text-slate-500">S.${s.sort_order}</td>
+          <td class="px-4 py-2"><span class="px-2 py-0.5 bg-[#00a65a] text-white text-[10px] rounded-[2px]">SUB</span></td>
+          <td class="px-4 py-2 pl-7"><span class="inline-flex items-center gap-2"><i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
+          <td class="px-4 py-2 max-w-[280px] truncate font-mono text-[11px] text-slate-600" title="${esc(s.form_url)}">${esc(s.form_url)}</td>
+          <td class="px-4 py-2 text-center"><input type="checkbox" ${s.is_active ? 'checked' : ''} onchange="toggleMenuActive('${s.id}', this.checked)" class="w-4 h-4 accent-[#00a65a] cursor-pointer" /></td>
+          <td class="px-4 py-2 text-right whitespace-nowrap space-x-1">
+            <button type="button" onclick="editSubButton('${s.id}')" class="px-2 py-1 bg-[#3c8dbc] text-white rounded-[2px]"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+            <button type="button" onclick="deleteMenuButton('${s.id}')" class="px-2 py-1 bg-[#dd4b39] text-white rounded-[2px]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+          </td>
+        </tr>`;
+    });
+  }
 
   $('menuBuilderTableBody').innerHTML = rowsHtml || '<tr><td colspan="6" class="p-6 text-center text-slate-400">No dynamic buttons created yet.</td></tr>';
   lucide?.createIcons();
 }
 
-function renderSubRowHtml(parentOrder, s) {
-  return `
-    <tr>
-      <td class="px-3 py-2 pl-6 text-slate-500">${parentOrder}.${s.sort_order}</td>
-      <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#00a65a] text-white text-[10px] rounded-[2px]">SUB</span></td>
-      <td class="px-3 py-2 pl-6"><span class="inline-flex items-center gap-2"><i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
-      <td class="px-3 py-2 max-w-[260px] truncate font-mono text-[11px] text-slate-600" title="${esc(s.form_url)}">${esc(s.form_url)}</td>
-      <td class="px-3 py-2 text-center"><input type="checkbox" ${s.is_active ? 'checked' : ''} onchange="toggleMenuActive('${s.id}', this.checked)" class="w-4 h-4 accent-[#00a65a] cursor-pointer" /></td>
-      <td class="px-3 py-2 text-right whitespace-nowrap space-x-1">
-        <button type="button" onclick="editSubButton('${s.id}')" class="px-2 py-1 bg-[#3c8dbc] text-white rounded-[2px]"><i data-lucide="pencil" class="w-3 h-3"></i></button>
-        <button type="button" onclick="deleteMenuButton('${s.id}')" class="px-2 py-1 bg-[#dd4b39] text-white rounded-[2px]"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
-      </td>
-    </tr>`;
-}
-
 function resetMainBtnForm() {
-  $('mbMainEditId').value = ''; $('mbMainTitle').value = ''; $('mbMainIcon').value = 'folder';
+  $('mbMainEditId').value = '';
+  $('mbMainTitle').value = '';
+  $('mbMainIcon').value = 'folder';
   $('mbMainOrder').value = g_menuButtons.filter(b => b.button_type === 'MAIN').length + 1;
   $('mbMainActive').checked = true;
   $('mbMainHeading').innerHTML = '<i data-lucide="folder-plus" class="w-4 h-4 text-[#00a65a]"></i>Main Button Entry (Auto AI Icon)';
@@ -1804,8 +1751,11 @@ function resetMainBtnForm() {
 function editMainButton(id) {
   const m = g_menuButtons.find(b => b.id === id);
   if (!m) return;
-  $('mbMainEditId').value = m.id; $('mbMainTitle').value = m.title; $('mbMainIcon').value = m.icon_name;
-  $('mbMainOrder').value = m.sort_order; $('mbMainActive').checked = !!m.is_active;
+  $('mbMainEditId').value = m.id;
+  $('mbMainTitle').value = m.title;
+  $('mbMainIcon').value = m.icon_name;
+  $('mbMainOrder').value = m.sort_order;
+  $('mbMainActive').checked = !!m.is_active;
   $('mbMainHeading').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-[#3c8dbc]"></i>Edit Main Button';
   renderMainIconPreview(m.icon_name);
 }
@@ -1814,17 +1764,21 @@ async function handleSaveMainButton(e) {
   e.preventDefault();
   const eid = $('mbMainEditId').value;
   const payload = {
-    button_type: 'MAIN', parent_scope: 'DYNAMIC', parent_id: null,
+    button_type: 'MAIN',
+    parent_id: null,
     title: $('mbMainTitle').value.trim(),
     icon_name: $('mbMainIcon').value.trim() || autoSuggestMenuIcon($('mbMainTitle').value),
     sort_order: Number($('mbMainOrder').value || 1),
-    is_active: $('mbMainActive').checked, updated_at: new Date().toISOString()
+    is_active: $('mbMainActive').checked,
+    updated_at: new Date().toISOString()
   };
   showLoader('Saving Main Button...');
   try {
-    const { error } = eid ? await imsSupabase.from('ims_menu_buttons').update(payload).eq('id', eid) : await imsSupabase.from('ims_menu_buttons').insert(payload);
+    const { error } = eid
+      ? await imsSupabase.from('ims_menu_buttons').update(payload).eq('id', eid)
+      : await imsSupabase.from('ims_menu_buttons').insert(payload);
     if (error) throw error;
-    await logUserActivity('Menu Builder', eid ? 'UPDATE' : 'INSERT', `${eid ? 'Updated' : 'Added'} Main Button: ${payload.title}`, payload.title);
+    await logUserActivity('Menu Builder', eid ? 'UPDATE' : 'INSERT', payload.title, `${eid ? 'Updated' : 'Added'} Main Button: ${payload.title}`);
     resetMainBtnForm();
     await loadDynamicMenusAndRender();
     Swal.fire('Saved', 'Main button saved successfully.', 'success');
@@ -1832,8 +1786,12 @@ async function handleSaveMainButton(e) {
 }
 
 function resetSubBtnForm() {
-  $('mbSubEditId').value = ''; $('mbSubTitle').value = ''; $('mbSubUrl').value = ''; $('mbSubOrder').value = 1; $('mbSubActive').checked = true;
-  $('mbSubHeading').innerHTML = '<i data-lucide="link" class="w-4 h-4 text-[#00c0ef]"></i>Sub-Button Entry (Dynamic or Setting Menu)';
+  $('mbSubEditId').value = '';
+  $('mbSubTitle').value = '';
+  $('mbSubUrl').value = '';
+  $('mbSubOrder').value = 1;
+  $('mbSubActive').checked = true;
+  $('mbSubHeading').innerHTML = '<i data-lucide="link" class="w-4 h-4 text-[#00c0ef]"></i>Sub-Button Entry (Including Setting)';
   lucide?.createIcons();
 }
 
@@ -1841,9 +1799,11 @@ function editSubButton(id) {
   const s = g_menuButtons.find(b => b.id === id);
   if (!s) return;
   $('mbSubEditId').value = s.id;
-  $('mbSubParent').value = s.parent_scope === 'SETTING' ? 'BUILTIN_SETTING' : s.parent_id;
-  $('mbSubTitle').value = s.title; $('mbSubUrl').value = s.form_url || '';
-  $('mbSubOrder').value = s.sort_order; $('mbSubActive').checked = !!s.is_active;
+  $('mbSubParent').value = s.parent_id ? s.parent_id : '__BUILTIN_SETTING__';
+  $('mbSubTitle').value = s.title;
+  $('mbSubUrl').value = s.form_url || '';
+  $('mbSubOrder').value = s.sort_order;
+  $('mbSubActive').checked = !!s.is_active;
   $('mbSubHeading').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-[#3c8dbc]"></i>Edit Sub-Button';
   lucide?.createIcons();
 }
@@ -1851,14 +1811,12 @@ function editSubButton(id) {
 async function handleSaveSubButton(e) {
   e.preventDefault();
   const eid = $('mbSubEditId').value;
-  const parentVal = $('mbSubParent').value;
-  if (!parentVal) return Swal.fire('Parent Required', 'Select a Parent Main Button or [Built-in] Setting.', 'warning');
+  const rawParent = $('mbSubParent').value;
+  const parentId = rawParent === '__BUILTIN_SETTING__' ? null : rawParent;
 
-  const isSettingSub = parentVal === 'BUILTIN_SETTING';
   const payload = {
     button_type: 'SUB',
-    parent_scope: isSettingSub ? 'SETTING' : 'DYNAMIC',
-    parent_id: isSettingSub ? null : parentVal,
+    parent_id: parentId,
     title: $('mbSubTitle').value.trim(),
     icon_name: 'chevrons-right',
     form_url: $('mbSubUrl').value.trim(),
@@ -1868,34 +1826,50 @@ async function handleSaveSubButton(e) {
   };
   showLoader('Saving Sub-Button...');
   try {
-    const { error } = eid ? await imsSupabase.from('ims_menu_buttons').update(payload).eq('id', eid) : await imsSupabase.from('ims_menu_buttons').insert(payload);
+    const { error } = eid
+      ? await imsSupabase.from('ims_menu_buttons').update(payload).eq('id', eid)
+      : await imsSupabase.from('ims_menu_buttons').insert(payload);
     if (error) throw error;
-    await logUserActivity('Menu Builder', eid ? 'UPDATE' : 'INSERT', `${eid ? 'Updated' : 'Added'} Sub-Button: ${payload.title} (${payload.parent_scope})`, payload.form_url);
+    await logUserActivity('Menu Builder', eid ? 'UPDATE' : 'INSERT', payload.title, `${eid ? 'Updated' : 'Added'} Sub-Button: ${payload.title}`);
     resetSubBtnForm();
     await loadDynamicMenusAndRender();
     Swal.fire('Saved', 'Sub-button saved successfully.', 'success');
   } catch (err) { Swal.fire('Error', err.message, 'error'); } finally { hideLoader(); }
 }
 
+async function upsertQuickLinkRow(titleKey, iconName, urlVal, isActive, sortOrd) {
+  const existing = g_menuButtons.find(b => b.button_type === 'NOTIFICATION' && b.title === titleKey);
+  const payload = {
+    button_type: 'NOTIFICATION',
+    title: titleKey,
+    icon_name: iconName,
+    form_url: urlVal.trim(),
+    sort_order: sortOrd,
+    is_active: isActive,
+    updated_at: new Date().toISOString()
+  };
+  if (existing) {
+    const { error } = await imsSupabase.from('ims_menu_buttons').update(payload).eq('id', existing.id);
+    if (error) throw error;
+  } else {
+    const { error } = await imsSupabase.from('ims_menu_buttons').insert(payload);
+    if (error) throw error;
+  }
+}
+
 async function handleSaveQuickLinks(e) {
   e.preventDefault();
-  const items = [
-    { type: 'NOTIFICATION', title: 'Notifications', icon: 'bell', url: $('qlNotifUrl').value.trim(), active: $('qlNotifActive').checked, order: 991 },
-    { type: 'QUICK_BACKUP', title: 'Database Backup', icon: 'database', url: $('qlBackupUrl').value.trim(), active: $('qlBackupActive').checked, order: 992 },
-    { type: 'QUICK_TASKS', title: 'Tasks', icon: 'check-square', url: $('qlTasksUrl').value.trim(), active: $('qlTasksActive').checked, order: 993 },
-    { type: 'QUICK_APPS', title: 'Student Applications', icon: 'file-text', url: $('qlAppsUrl').value.trim(), active: $('qlAppsActive').checked, order: 994 }
-  ];
-  showLoader('Saving Links...');
+  showLoader('Saving Quick Links...');
   try {
-    for (const it of items) {
-      const existing = g_menuButtons.find(b => b.button_type === it.type);
-      const payload = { button_type: it.type, parent_scope: 'DYNAMIC', title: it.title, icon_name: it.icon, form_url: it.url, sort_order: it.order, is_active: it.active, updated_at: new Date().toISOString() };
-      if (existing) await imsSupabase.from('ims_menu_buttons').update(payload).eq('id', existing.id);
-      else await imsSupabase.from('ims_menu_buttons').insert(payload);
-    }
-    await logUserActivity('Menu Builder', 'UPDATE', 'Updated Topbar Quick Links & Notifications URL');
+    await Promise.all([
+      upsertQuickLinkRow('Notifications', 'bell', $('mbNotifUrl').value, $('mbNotifActive').checked, 999),
+      upsertQuickLinkRow('QUICK_BACKUP', 'database', $('mbBackupUrl').value, true, 1000),
+      upsertQuickLinkRow('QUICK_TASKS', 'check-square', $('mbTasksUrl').value, true, 1001),
+      upsertQuickLinkRow('QUICK_APPLICATIONS', 'file-text', $('mbAppsUrl').value, true, 1002)
+    ]);
+    await logUserActivity('Menu Builder', 'UPDATE', 'Quick Links', 'Updated Notifications & Topbar Quick Action URLs');
     await loadDynamicMenusAndRender();
-    Swal.fire('Saved', 'Quick & Important links updated.', 'success');
+    Swal.fire('Saved', 'All Important & Quick Links saved.', 'success');
   } catch (err) { Swal.fire('Error', err.message, 'error'); } finally { hideLoader(); }
 }
 
@@ -1904,7 +1878,10 @@ async function toggleMenuActive(id, checked) {
     const { error } = await imsSupabase.from('ims_menu_buttons').update({ is_active: checked, updated_at: new Date().toISOString() }).eq('id', id);
     if (error) throw error;
     const item = g_menuButtons.find(b => b.id === id);
-    if (item) { item.is_active = checked; logUserActivity('Menu Builder', 'UPDATE', `Toggled ${item.title} active=${checked}`, item.title); }
+    if (item) {
+      item.is_active = checked;
+      logUserActivity('Menu Builder', 'UPDATE', item.title, `Set active = ${checked}`);
+    }
     renderDynamicSidebarMenu();
   } catch (err) { Swal.fire('Error', err.message, 'error'); }
 }
@@ -1917,7 +1894,7 @@ async function deleteMenuButton(id) {
   try {
     const { error } = await imsSupabase.from('ims_menu_buttons').delete().eq('id', id);
     if (error) throw error;
-    await logUserActivity('Menu Builder', 'DELETE', `Deleted button: ${item?.title || id}`, id);
+    await logUserActivity('Menu Builder', 'DELETE', item?.title || id, `Deleted menu button: ${item?.title || id}`);
     await loadDynamicMenusAndRender();
   } catch (err) { Swal.fire('Error', err.message, 'error'); } finally { hideLoader(); }
 }
@@ -1927,6 +1904,7 @@ async function deleteMenuButton(id) {
 // ========================================================
 async function openUserManagerView() {
   showInternalView('view-user-manager', 'Setting', 'Users & Permissions');
+  logUserActivity('Setting', 'VIEW', 'Users & Permissions', 'Opened Users & Permissions Manager');
   await loadUsersAndMenuData();
 }
 
@@ -1940,7 +1918,8 @@ async function loadUsersAndMenuData() {
     g_allImsUsers = resU.data || [];
     g_menuButtons = resM.data || [];
     renderImsUsersTable();
-    const sel = $('umPermUserSelect'), prev = sel.value;
+    const sel = $('umPermUserSelect');
+    const prev = sel.value;
     sel.innerHTML = g_allImsUsers.map(u => `<option value="${u.id}">${esc(u.emp_name)} (${esc(u.email)})</option>`).join('');
     if (prev && g_allImsUsers.some(u => u.id === prev)) sel.value = prev;
     if (sel.value) await loadUserPermissionsMatrix(sel.value);
@@ -1948,9 +1927,16 @@ async function loadUsersAndMenuData() {
 }
 
 function resetImsUserForm() {
-  $('umEditId').value = ''; $('umExistingPhoto').value = ''; $('umName').value = ''; $('umCnic').value = '';
-  $('umEmail').value = ''; $('umPassword').value = ''; $('umRole').value = 'Operator'; $('umStatus').value = 'Active';
-  $('umCanSetting').checked = false; $('umPhotoFile').value = '';
+  $('umEditId').value = '';
+  $('umExistingPhoto').value = '';
+  $('umName').value = '';
+  $('umCnic').value = '';
+  $('umEmail').value = '';
+  $('umPassword').value = '';
+  $('umRole').value = 'Operator';
+  $('umStatus').value = 'Active';
+  $('umCanSetting').checked = false;
+  $('umPhotoFile').value = '';
   $('umPhotoPreview').src = 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
   $('umFormHeading').innerHTML = '<i data-lucide="user-plus" class="w-4 h-4 text-[#605ca8]"></i>User Registration (New Users Table)';
   lucide?.createIcons();
@@ -1959,9 +1945,14 @@ function resetImsUserForm() {
 function editImsUser(uid) {
   const u = g_allImsUsers.find(x => x.id === uid);
   if (!u) return;
-  $('umEditId').value = u.id; $('umExistingPhoto').value = u.photo || '';
-  $('umName').value = u.emp_name; $('umCnic').value = u.cnic || ''; $('umEmail').value = u.email;
-  $('umPassword').value = u.password; $('umRole').value = u.role; $('umStatus').value = u.status;
+  $('umEditId').value = u.id;
+  $('umExistingPhoto').value = u.photo || '';
+  $('umName').value = u.emp_name;
+  $('umCnic').value = u.cnic || '';
+  $('umEmail').value = u.email;
+  $('umPassword').value = u.password;
+  $('umRole').value = u.role;
+  $('umStatus').value = u.status;
   $('umCanSetting').checked = !!u.can_view_setting;
   $('umPhotoPreview').src = resolveStorageImg(u.photo, 'user_pictures_url', 'User Pictures') || 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
   $('umFormHeading').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-[#3c8dbc]"></i>Edit User Account';
@@ -1988,10 +1979,16 @@ async function handleSaveImsUser(e) {
     }
 
     const payload = {
-      emp_name: $('umName').value.trim(), cnic: $('umCnic').value.trim() || null,
-      email: $('umEmail').value.trim().toLowerCase(), password: $('umPassword').value,
-      role: $('umRole').value, status: $('umStatus').value, photo: photoVal,
-      can_view_setting: $('umCanSetting').checked, saved_by: g_currentUser.email, updated_at: new Date().toISOString()
+      emp_name: $('umName').value.trim(),
+      cnic: $('umCnic').value.trim() || null,
+      email: $('umEmail').value.trim().toLowerCase(),
+      password: $('umPassword').value,
+      role: $('umRole').value,
+      status: $('umStatus').value,
+      photo: photoVal,
+      can_view_setting: $('umCanSetting').checked,
+      saved_by: g_currentUser.email,
+      updated_at: new Date().toISOString()
     };
 
     let savedUserId = eid;
@@ -2004,7 +2001,8 @@ async function handleSaveImsUser(e) {
       savedUserId = data.id;
     }
 
-    await logUserActivity('Users', eid ? 'UPDATE' : 'INSERT', `${eid ? 'Updated' : 'Created'} user: ${payload.emp_name} (${payload.role})`, payload.email);
+    await logUserActivity('Users', eid ? 'UPDATE' : 'INSERT', payload.email, `${eid ? 'Updated' : 'Created'} user ${payload.emp_name} (${payload.role})`);
+
     resetImsUserForm();
     await loadUsersAndMenuData();
     if (savedUserId) {
@@ -2019,16 +2017,17 @@ async function handleSaveImsUser(e) {
 function renderImsUsersTable() {
   const q = ($('umSearchInput').value || '').toLowerCase().trim();
   const list = g_allImsUsers.filter(u => !q || u.emp_name.toLowerCase().includes(q) || u.email.toLowerCase().includes(q) || u.role.toLowerCase().includes(q));
+
   $('umUsersTableBody').innerHTML = list.map(u => {
     const pUrl = resolveStorageImg(u.photo, 'user_pictures_url', 'User Pictures') || 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
     return `
       <tr>
-        <td class="px-3 py-2"><img src="${pUrl}" class="w-8 h-8 rounded-full object-cover border" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'" /></td>
-        <td class="px-3 py-2 font-bold">${esc(u.emp_name)}</td>
-        <td class="px-3 py-2">${esc(u.email)}</td>
-        <td class="px-3 py-2"><span class="px-2 py-0.5 bg-[#f4f4f4] border font-semibold">${esc(u.role)}</span></td>
-        <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-[2px] text-white font-bold ${u.status === 'Active' ? 'bg-[#00a65a]' : 'bg-[#dd4b39]'}">${u.status}</span></td>
-        <td class="px-3 py-2 text-right whitespace-nowrap space-x-1">
+        <td class="px-4 py-2"><img src="${pUrl}" class="w-9 h-9 rounded-full object-cover border" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'" /></td>
+        <td class="px-4 py-2 font-bold">${esc(u.emp_name)}</td>
+        <td class="px-4 py-2">${esc(u.email)}</td>
+        <td class="px-4 py-2"><span class="px-2 py-0.5 bg-[#f4f4f4] border font-semibold">${esc(u.role)}</span></td>
+        <td class="px-4 py-2"><span class="px-2 py-0.5 rounded-[2px] text-white font-bold ${u.status === 'Active' ? 'bg-[#00a65a]' : 'bg-[#dd4b39]'}">${u.status}</span></td>
+        <td class="px-4 py-2 text-right whitespace-nowrap space-x-1">
           <button type="button" onclick="editImsUser('${u.id}')" class="px-2.5 py-1 bg-[#3c8dbc] text-white rounded-[2px] font-semibold">Edit</button>
           <button type="button" onclick="$('umPermUserSelect').value='${u.id}'; loadUserPermissionsMatrix('${u.id}'); $('umPermissionsSection').scrollIntoView({behavior:'smooth'});" class="px-2.5 py-1 bg-[#00a65a] text-white rounded-[2px] font-semibold">Permissions</button>
           <button type="button" onclick="deleteImsUser('${u.id}')" class="px-2 py-1 bg-[#dd4b39] text-white rounded-[2px]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
@@ -2044,7 +2043,7 @@ async function deleteImsUser(uid) {
   const r = await Swal.fire({ title: 'Delete User?', icon: 'warning', showCancelButton: true });
   if (!r.isConfirmed) return;
   await imsSupabase.from('ims_users').delete().eq('id', uid);
-  await logUserActivity('Users', 'DELETE', `Deleted user: ${u?.emp_name || uid}`, u?.email || uid);
+  await logUserActivity('Users', 'DELETE', u?.email || uid, `Deleted user ${u?.emp_name || ''}`);
   await loadUsersAndMenuData();
 }
 
@@ -2057,44 +2056,52 @@ async function loadUserPermissionsMatrix(uid) {
   const mains = g_menuButtons.filter(b => b.button_type === 'MAIN');
   let html = '';
 
-  const renderSubPermRow = (groupId, s, disabled) => {
-    const sp = pMap[s.id] || {};
-    const dAttr = disabled ? 'disabled' : '';
-    const dimCls = disabled ? 'opacity-45' : '';
-    return `
-      <tr class="perm-sub-row-${groupId} ${dimCls}" data-sub-btn="${s.id}">
-        <td class="px-3 py-2 pl-8"><span class="inline-flex items-center gap-2"><i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
-        <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupId}" data-btn-id="${s.id}" data-field="can_show" ${sp.can_show ? 'checked' : ''} ${dAttr} /></td>
-        <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupId}" data-btn-id="${s.id}" data-field="can_add" ${sp.can_add ? 'checked' : ''} ${dAttr} /></td>
-        <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupId}" data-btn-id="${s.id}" data-field="can_edit" ${sp.can_edit ? 'checked' : ''} ${dAttr} /></td>
-        <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupId}" data-btn-id="${s.id}" data-field="can_view" ${sp.can_view ? 'checked' : ''} ${dAttr} /></td>
-        <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupId}" data-btn-id="${s.id}" data-field="can_delete" ${sp.can_delete ? 'checked' : ''} ${dAttr} /></td>
-        <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupId}" data-btn-id="${s.id}" data-field="can_print" ${sp.can_print ? 'checked' : ''} ${dAttr} /></td>
-        <td class="px-3 py-2 text-center"><button type="button" onclick="toggleSubRowAll('${s.id}')" class="px-2 py-0.5 text-[10px] bg-[#f4f4f4] border font-bold">Row</button></td>
-      </tr>`;
-  };
-
   mains.forEach(m => {
     const mp = pMap[m.id] || { can_show: false };
     html += `
       <tr class="bg-[#f9fafc] font-bold border-t-2 border-[#d2d6de]" data-main-row="${m.id}">
-        <td class="px-3 py-2 text-[#3c8dbc]"><span class="inline-flex items-center gap-2"><i data-lucide="${esc(m.icon_name)}" class="w-4 h-4"></i>${esc(m.title)} (Main Menu)</span></td>
+        <td class="px-4 py-2 text-[#3c8dbc]"><span class="inline-flex items-center gap-2"><i data-lucide="${esc(m.icon_name)}" class="w-4 h-4"></i>${esc(m.title)} (Main Menu)</span></td>
         <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-main-show w-4 h-4 accent-[#3c8dbc]" data-btn-id="${m.id}" data-type="MAIN" data-field="can_show" ${mp.can_show ? 'checked' : ''} onchange="onMainPermToggle('${m.id}', this.checked)" /></td>
         <td colspan="6" class="px-3 py-2 text-[11px] text-slate-500 font-normal">If unchecked, this Main Button &amp; all its Sub-Buttons are hidden for this user.</td>
       </tr>`;
-    g_menuButtons.filter(s => s.button_type === 'SUB' && s.parent_scope !== 'SETTING' && s.parent_id === m.id).forEach(s => {
-      html += renderSubPermRow(m.id, s, !mp.can_show);
+
+    g_menuButtons.filter(s => s.button_type === 'SUB' && s.parent_id === m.id).forEach(s => {
+      const sp = pMap[s.id] || {};
+      const disabledAttr = mp.can_show ? '' : 'disabled';
+      const rowDimClass = mp.can_show ? '' : 'opacity-45';
+      html += renderPermSubRow(m.id, s, sp, disabledAttr, rowDimClass);
     });
   });
 
-  const settingSubs = g_menuButtons.filter(s => s.button_type === 'SUB' && s.parent_scope === 'SETTING');
+  // Also allow permissions for Custom Setting Sub-Buttons
+  const settingSubs = g_menuButtons.filter(s => s.button_type === 'SUB' && !s.parent_id);
   if (settingSubs.length) {
-    html += `<tr class="bg-sky-50 font-bold border-t-2 border-[#00c0ef]"><td class="px-3 py-2 text-[#00c0ef]" colspan="8"><span class="inline-flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4"></i>Custom Sub-Buttons Inside Built-in Setting</span></td></tr>`;
-    settingSubs.forEach(s => { html += renderSubPermRow('SETTING', s, false); });
+    html += `
+      <tr class="bg-[#f0f9ff] font-bold border-t-2 border-[#d2d6de]">
+        <td class="px-4 py-2 text-[#605ca8]"><span class="inline-flex items-center gap-2"><i data-lucide="settings" class="w-4 h-4"></i>Setting (Custom Sub-Buttons)</span></td>
+        <td colspan="7" class="px-3 py-2 text-[11px] text-slate-500 font-normal">Shown inside Setting when user has "Allow Access to Setting Menu"</td>
+      </tr>`;
+    settingSubs.forEach(s => {
+      html += renderPermSubRow('SETTING', s, pMap[s.id] || {}, '', '');
+    });
   }
 
   $('umPermMatrixBody').innerHTML = html || '<tr><td colspan="8" class="p-6 text-center text-slate-400">Create Menu &amp; Sub-Buttons first to assign permissions.</td></tr>';
   lucide?.createIcons();
+}
+
+function renderPermSubRow(groupKey, s, sp, disabledAttr, rowDimClass) {
+  return `
+    <tr class="perm-sub-row-${groupKey} ${rowDimClass}" data-sub-btn="${s.id}">
+      <td class="px-4 py-2 pl-8"><span class="inline-flex items-center gap-2"><i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
+      <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_show" ${sp.can_show ? 'checked' : ''} ${disabledAttr} /></td>
+      <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_add" ${sp.can_add ? 'checked' : ''} ${disabledAttr} /></td>
+      <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_edit" ${sp.can_edit ? 'checked' : ''} ${disabledAttr} /></td>
+      <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_view" ${sp.can_view ? 'checked' : ''} ${disabledAttr} /></td>
+      <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_delete" ${sp.can_delete ? 'checked' : ''} ${disabledAttr} /></td>
+      <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_print" ${sp.can_print ? 'checked' : ''} ${disabledAttr} /></td>
+      <td class="px-3 py-2 text-center"><button type="button" onclick="toggleSubRowAll('${s.id}')" class="px-2 py-0.5 text-[10px] bg-[#f4f4f4] border font-bold">Row</button></td>
+    </tr>`;
 }
 
 function onMainPermToggle(mainId, isChecked) {
@@ -2114,8 +2121,13 @@ function toggleSubRowAll(subBtnId) {
 }
 
 function toggleAllPermMatrix(checked) {
-  document.querySelectorAll('.perm-main-show').forEach(cb => { cb.checked = checked; onMainPermToggle(cb.dataset.btnId, checked); });
-  if (checked) document.querySelectorAll('.perm-cb').forEach(cb => { cb.disabled = false; cb.checked = true; });
+  document.querySelectorAll('.perm-main-show').forEach(cb => {
+    cb.checked = checked;
+    onMainPermToggle(cb.dataset.btnId, checked);
+  });
+  if (checked) {
+    document.querySelectorAll('.perm-cb').forEach(cb => { cb.disabled = false; cb.checked = true; });
+  }
 }
 
 async function saveUserPermissionsMatrix() {
@@ -2138,7 +2150,7 @@ async function saveUserPermissionsMatrix() {
       const { error } = await imsSupabase.from('ims_user_permissions').upsert(rows, { onConflict: 'user_id,button_id' });
       if (error) throw error;
     }
-    await logUserActivity('Permissions', 'PERMISSION_CHANGE', `Updated permissions for ${targetUser?.emp_name || uid}`, targetUser?.email || uid);
+    await logUserActivity('Permissions', 'UPDATE', targetUser?.email || uid, `Updated menu & form permissions for ${targetUser?.emp_name || uid}`);
     if (uid === g_currentUser.id) {
       g_userPermsMap = {};
       rows.forEach(r => { g_userPermsMap[r.button_id] = r; });
@@ -2149,75 +2161,86 @@ async function saveUserPermissionsMatrix() {
 }
 
 // ========================================================
-// 7. BUILT-IN FORM 3: USER ACTIVITY LOGS (PSA / BISEP STYLE)
+// 7. BUILT-IN FORM 3: USER ACTIVITY LOGS (public.ims_user_logs)
 // ========================================================
-async function openActivityLogsView() {
-  showInternalView('view-activity-logs', 'Setting', 'User Activity Logs');
-  await loadActivityLogsData();
+async function openUserLogsView() {
+  showInternalView('view-user-logs', 'Setting', 'User Activity Logs');
+  await loadUserActivityLogs();
 }
 
-async function loadActivityLogsData() {
+async function loadUserActivityLogs() {
   showLoader('Loading Activity Logs...');
   try {
-    const [resLogs, resUsers] = await Promise.all([
-      imsSupabase.from('ims_user_logs').select('*').order('created_at', { ascending: false }).limit(500),
-      imsSupabase.from('ims_users').select('email, emp_name').order('emp_name')
-    ]);
-    g_allActivityLogs = resLogs.data || [];
-    const uSel = $('logFilterUser'), prev = uSel.value;
-    uSel.innerHTML = '<option value="">All Users</option>' + (resUsers.data || []).map(u => `<option value="${esc(u.email)}">${esc(u.emp_name)} (${esc(u.email)})</option>`).join('');
+    const { data, error } = await imsSupabase
+      .from('ims_user_logs')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(500);
+    if (error) throw error;
+    g_allLogs = data || [];
+
+    const uniqueUsers = Array.from(new Set(g_allLogs.map(x => x.user_email).filter(Boolean))).sort();
+    const uSel = $('logFilterUser');
+    const prev = uSel.value;
+    uSel.innerHTML = '<option value="">All Users</option>' + uniqueUsers.map(e => `<option value="${esc(e)}">${esc(e)}</option>`).join('');
     if (prev) uSel.value = prev;
-    renderActivityLogsTable();
+
+    filterUserLogsTable();
   } catch (err) { Swal.fire('Error', err.message, 'error'); } finally { hideLoader(); }
 }
 
-function getFilteredActivityLogs() {
-  const q = ($('logFilterText').value || '').toLowerCase().trim(),
-        usr = $('logFilterUser').value,
-        act = $('logFilterAction').value,
-        df = $('logFilterFrom').value,
-        dt = $('logFilterTo').value;
-  return g_allActivityLogs.filter(l => {
+function getFilteredUserLogs() {
+  const q = ($('logFilterText').value || '').toLowerCase().trim();
+  const act = $('logFilterAction').value;
+  const uEmail = $('logFilterUser').value;
+  const df = $('logFilterFrom').value;
+  const dt = $('logFilterTo').value;
+
+  return g_allLogs.filter(l => {
     const dStr = (l.created_at || '').slice(0, 10);
-    return (!usr || l.user_email === usr) &&
-           (!act || l.action_type === act) &&
-           (!df || dStr >= df) &&
-           (!dt || dStr <= dt) &&
-           (!q || (l.user_email || '').toLowerCase().includes(q) || (l.user_name || '').toLowerCase().includes(q) || (l.module_name || '').toLowerCase().includes(q) || (l.details || '').toLowerCase().includes(q) || (l.record_ref || '').toLowerCase().includes(q));
+    if (act && l.action_type !== act) return false;
+    if (uEmail && l.user_email !== uEmail) return false;
+    if (df && dStr < df) return false;
+    if (dt && dStr > dt) return false;
+    if (q) {
+      const hay = `${l.user_name || ''} ${l.user_email || ''} ${l.module_name || ''} ${l.action_type || ''} ${l.record_ref || ''} ${l.details || ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
   });
 }
 
-function renderActivityLogsTable() {
-  const list = getFilteredActivityLogs();
-  $('logStatTotal').textContent = list.length;
-  $('logStatLogins').textContent = list.filter(x => x.action_type === 'LOGIN' || x.action_type === 'LOGOUT').length;
-  $('logStatWrites').textContent = list.filter(x => ['INSERT', 'UPDATE', 'PERMISSION_CHANGE', 'PASSWORD_CHANGE'].includes(x.action_type)).length;
-  $('logStatDeletes').textContent = list.filter(x => x.action_type === 'DELETE').length;
+function filterUserLogsTable() {
+  const list = getFilteredUserLogs();
+  $('logCountInfo').textContent = `${list.length} record(s) found`;
 
-  const badgeColor = act => {
-    if (act === 'LOGIN' || act === 'INSERT') return 'bg-[#00a65a] text-white';
-    if (act === 'UPDATE' || act === 'PERMISSION_CHANGE') return 'bg-[#f39c12] text-white';
-    if (act === 'DELETE' || act === 'LOGOUT') return 'bg-[#dd4b39] text-white';
-    if (act === 'OPEN_FORM' || act === 'VIEW') return 'bg-[#3c8dbc] text-white';
-    return 'bg-[#605ca8] text-white';
+  const actionColor = act => {
+    if (act === 'DELETE' || act === 'LOGIN_FAILED') return 'bg-[#dd4b39]';
+    if (act === 'INSERT' || act === 'LOGIN') return 'bg-[#00a65a]';
+    if (act === 'UPDATE' || act === 'PASSWORD_CHANGE') return 'bg-[#f39c12]';
+    if (act === 'PRINT' || act === 'EXPORT') return 'bg-[#605ca8]';
+    return 'bg-[#3c8dbc]';
   };
 
-  $('activityLogsTableBody').innerHTML = list.map(l => `
+  $('userLogsTableBody').innerHTML = list.map(l => `
     <tr>
       <td class="px-3 py-2 whitespace-nowrap font-mono text-[11px]">${formatPKDateTime(l.created_at)}</td>
-      <td class="px-3 py-2"><b>${esc(l.user_name || 'User')}</b><div class="text-[11px] text-slate-500">${esc(l.user_email)} (${esc(l.user_role || '')})</div></td>
+      <td class="px-3 py-2">
+        <div class="font-bold text-slate-800">${esc(l.user_name || '—')} <span class="text-[10px] px-1.5 py-0.5 bg-[#f4f4f4] border font-semibold">${esc(l.user_role || '')}</span></div>
+        <div class="text-[11px] text-slate-500">${esc(l.user_email)}</div>
+      </td>
       <td class="px-3 py-2 font-semibold">${esc(l.module_name)}</td>
-      <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold ${badgeColor(l.action_type)}">${esc(l.action_type)}</span></td>
-      <td class="px-3 py-2 font-mono text-[11px] max-w-[160px] truncate" title="${esc(l.record_ref || '')}">${esc(l.record_ref || '—')}</td>
-      <td class="px-3 py-2 text-slate-700">${esc(l.details || '')}</td>
-      <td class="px-3 py-2 text-[11px] text-slate-500">${esc(l.device_info || '')} • ${esc(l.browser_info || '')}</td>
+      <td class="px-3 py-2"><span class="px-2 py-0.5 rounded-[2px] text-[10px] font-bold text-white ${actionColor(l.action_type)}">${esc(l.action_type)}</span></td>
+      <td class="px-3 py-2 font-mono text-[11px]">${esc(l.record_ref || '—')}</td>
+      <td class="px-3 py-2 text-slate-700">${esc(l.details || '—')}</td>
+      <td class="px-3 py-2 text-[11px] text-slate-500 whitespace-nowrap">${esc(l.browser_info || '')} • ${esc(l.device_info || '')}</td>
     </tr>`).join('') || '<tr><td colspan="7" class="p-6 text-center text-slate-400">No activity logs found.</td></tr>';
 }
 
-function exportActivityLogsExcel() {
-  const list = getFilteredActivityLogs();
-  if (!list.length) return Swal.fire('Empty', 'No logs to export.', 'info');
-  logUserActivity('User Activity Logs', 'EXPORT', `Exported ${list.length} log entries to Excel`);
+function exportUserLogsExcel() {
+  const list = getFilteredUserLogs();
+  if (!list.length) return Swal.fire('No Data', 'No logs to export.', 'warning');
+  logUserActivity('User Activity Logs', 'EXPORT', 'Excel', `Exported ${list.length} activity log rows`);
   const ws = XLSX.utils.json_to_sheet(list.map(l => ({
     'Date & Time (PKT)': formatPKDateTime(l.created_at),
     'User Name': l.user_name || '',
@@ -2227,51 +2250,45 @@ function exportActivityLogsExcel() {
     'Action': l.action_type,
     'Record Ref': l.record_ref || '',
     'Details': l.details || '',
-    'Device': `${l.device_info || ''} / ${l.browser_info || ''}`
+    'Browser': l.browser_info || '',
+    'Device': l.device_info || ''
   })));
   const wb = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(wb, ws, 'ActivityLogs');
+  XLSX.utils.book_append_sheet(wb, ws, 'UserLogs');
   XLSX.writeFile(wb, 'IMS_User_Activity_Logs.xlsx');
 }
 
-function printActivityLogsReport() {
-  const list = getFilteredActivityLogs();
-  if (!list.length) return Swal.fire('Empty', 'No logs to print.', 'info');
-  logUserActivity('User Activity Logs', 'PRINT', `Printed ${list.length} log entries`);
-  const win = window.open('', '_blank');
-  win.document.write(`
-    <html><head><title>IMS User Activity Logs</title>
-    <style>body{font-family:Arial,sans-serif;font-size:11px;padding:16px;}h2{margin:0 0 4px;}table{width:100%;border-collapse:collapse;margin-top:10px;}th,td{border:1px solid #333;padding:5px;text-align:left;}th{background:#f1f5f9;}</style>
-    </head><body>
-    <h2>${esc(g_instituteData?.name || 'Institute Management System')} — User Activity Audit Report</h2>
-    <div>Generated: ${formatPKDateTime(new Date())} (PKT) | Total Entries: ${list.length}</div>
-    <table><thead><tr><th>Date/Time (PKT)</th><th>User</th><th>Module</th><th>Action</th><th>Details</th></tr></thead>
-    <tbody>${list.map(l => `<tr><td>${formatPKDateTime(l.created_at)}</td><td>${esc(l.user_name)} (${esc(l.user_email)})</td><td>${esc(l.module_name)}</td><td>${esc(l.action_type)}</td><td>${esc(l.details || '')}</td></tr>`).join('')}</tbody>
-    </table></body></html>`);
-  win.document.close();
-  win.print();
+function printUserLogsReport() {
+  const list = getFilteredUserLogs();
+  if (!list.length) return Swal.fire('No Data', 'No logs to print.', 'warning');
+  logUserActivity('User Activity Logs', 'PRINT', 'Print', `Printed ${list.length} activity log rows`);
+  $('printPreviewArea').innerHTML = `
+    <div style="font-family:Arial,sans-serif;">
+      <h2 style="margin:0 0 4px 0;">${esc(g_instituteData?.name || 'Institute Management System')}</h2>
+      <div style="font-size:13px;font-weight:bold;margin-bottom:10px;">User Activity Logs Report — Generated: ${formatPKDateTime(new Date())} (PKT)</div>
+      <table style="width:100%;font-size:11px;">
+        <thead><tr style="background:#f1f5f9;"><th style="padding:5px;">Time (PKT)</th><th style="padding:5px;">User</th><th style="padding:5px;">Module</th><th style="padding:5px;">Action</th><th style="padding:5px;">Ref</th><th style="padding:5px;">Details</th></tr></thead>
+        <tbody>${list.map(l => `<tr><td style="padding:4px;">${formatPKDateTime(l.created_at)}</td><td style="padding:4px;">${esc(l.user_name || l.user_email)}</td><td style="padding:4px;">${esc(l.module_name)}</td><td style="padding:4px;">${esc(l.action_type)}</td><td style="padding:4px;">${esc(l.record_ref || '')}</td><td style="padding:4px;">${esc(l.details || '')}</td></tr>`).join('')}</tbody>
+      </table>
+    </div>`;
+  window.print();
 }
 
 // ========================================================
-// 8. DASHBOARD STATS & QUICK UTILITIES
+// 8. QUICK UTILITIES (SEARCH, PROFILE, REPLIES, LOGOUT)
 // ========================================================
 let g_searchSessions = [], g_defaultSession = '', g_studentSessionCache = {}, allStudentsData = [];
 
-async function fetchDashboardAndHeaderStats() {
+async function fetchHeaderStatsDirect() {
   if (!imsSupabase) return;
   try {
     const todayPK = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(new Date());
-    const [resMsg, resApp, resUsersCnt, resLogsCnt] = await Promise.all([
+    const [resMsg, resApp] = await Promise.all([
       imsSupabase.from('Teacher_Message').select('id', { count: 'exact', head: true }).not('feedBack', 'is', null).neq('feedBack', '').or('seen.is.null,seen.eq.,seen.eq.No'),
-      imsSupabase.from('Application_Sheet').select('id', { count: 'exact', head: true }).like('date0', todayPK + '%'),
-      imsSupabase.from('ims_users').select('id', { count: 'exact', head: true }),
-      imsSupabase.from('ims_user_logs').select('id', { count: 'exact', head: true }).gte('created_at', todayPK + 'T00:00:00')
+      imsSupabase.from('Application_Sheet').select('id', { count: 'exact', head: true }).like('date0', todayPK + '%')
     ]);
     updateBadge('badge-msg', resMsg.count || 0);
     updateBadge('badge-app', resApp.count || 0);
-    $('dashMenusCount').textContent = g_menuButtons.filter(b => b.button_type === 'SUB' && b.is_active).length;
-    $('dashUsersCount').textContent = resUsersCnt.count || 0;
-    $('dashLogsCount').textContent = resLogsCnt.count || 0;
   } catch (_) {}
 }
 
@@ -2283,13 +2300,13 @@ function updateBadge(id, count) {
 }
 
 function loadCalendar() {
-  logUserActivity('Calendar', 'OPEN_FORM', 'Opened Google Calendar');
+  logUserActivity('Header', 'OPEN_FORM', 'Calendar', 'Opened Google Calendar');
   loadFrame(`https://calendar.google.com/calendar/embed?src=${encodeURIComponent(g_currentUser.email)}&ctz=Asia%2FKarachi`, 'Home', 'Calendar');
 }
 
 async function openSearchStudentModal() {
   openModal('studentSearchModal');
-  logUserActivity('Student Search', 'VIEW', 'Opened Quick Student Search modal');
+  logUserActivity('Search Student', 'VIEW', 'Modal', 'Opened Quick Student Search');
   if (!g_searchSessions.length) {
     $('searchTableBody').innerHTML = '<tr><td colspan="9" class="p-6 text-center">Loading...</td></tr>';
     const { data } = await imsSupabase.from('Session_Sheet').select('session').order('id', { ascending: true });
@@ -2376,7 +2393,7 @@ async function seeProfile(id) {
     $('prof_gWa').textContent = g.whatsAppNo || ''; $('prof_gCurrAdd').textContent = g.currentAddres || ''; $('prof_gPermAdd').textContent = g.permanentAddress || '';
     $('prof_slcFile').innerHTML = '<option value="">Select File</option>' + (rFiles.data || []).map(f => `<option value="${esc(f.File_Name)}">${esc(f.File_Name)}</option>`).join('');
     $('prof_slcFile').value = slc.file_name || ''; $('prof_slcSerial').value = slc.file_S_No || slc.s_no || ''; $('prof_slcRemarks').value = slc.remarks || '';
-    logUserActivity('Student Profile', 'VIEW', `Viewed profile of ${st.studentName || sid}`, sid);
+    logUserActivity('Student Profile', 'VIEW', sid, `Viewed profile of ${st.studentName || sid}`);
     openModal('profileModal');
   } catch (err) { Swal.fire('Error', err.message, 'error'); } finally { hideLoader(); }
 }
@@ -2389,7 +2406,7 @@ async function saveProfileSLC() {
     const payload = { student_id: sid, file_name: $('prof_slcFile').value, awr_no: $('prof_awrNo').value, remarks: $('prof_slcRemarks').value, file_S_No: $('prof_slcSerial').value ? Number($('prof_slcSerial').value) : null };
     if (ex && ex.length) await imsSupabase.from('SLC_Record').update(payload).eq('student_id', sid);
     else { payload.id = Date.now(); await imsSupabase.from('SLC_Record').insert(payload); }
-    await logUserActivity('SLC Record', ex?.length ? 'UPDATE' : 'INSERT', `Saved SLC record for student ID ${sid} (File: ${payload.file_name})`, sid);
+    await logUserActivity('SLC Record', ex?.length ? 'UPDATE' : 'INSERT', sid, `Updated SLC record for Student ID ${sid}`);
     Swal.fire('Saved', 'SLC Record saved.', 'success');
   } catch (err) { Swal.fire('Error', err.message, 'error'); } finally { hideLoader(); }
 }
@@ -2405,7 +2422,7 @@ async function openMessagePopup() {
         <td class="px-3 py-2">${esc(r.teacherName || '')}</td><td class="px-3 py-2">${esc(r.date0 || '')}</td>
         <td class="px-3 py-2"><button type="button" onclick="viewReply('${encodeURIComponent(r.message||'')}','${encodeURIComponent(r.feedBack||'')}','${encodeURIComponent(r.teacherName||'')}')" class="psa-btn-primary px-2.5 py-1 text-xs">View</button></td>
       </tr>`).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">No new replies.</td></tr>';
-    logUserActivity('Parent Replies', 'VIEW', 'Opened Parent Replies list');
+    logUserActivity('Parent Replies', 'VIEW', 'Messages', 'Viewed Parent Replies list');
     openModal('msgModal');
   } catch (err) { Swal.fire('Error', err.message, 'error'); } finally { hideLoader(); }
 }
@@ -2431,7 +2448,7 @@ async function openChangePasswordModal() {
     const { data } = await imsSupabase.from('ims_users').select('id').eq('id', g_currentUser.id).eq('password', vals[0]).limit(1);
     if (!data || !data.length) { hideLoader(); return Swal.fire('Error', 'Incorrect old password.', 'error'); }
     await imsSupabase.from('ims_users').update({ password: vals[1], updated_at: new Date().toISOString() }).eq('id', g_currentUser.id);
-    await logUserActivity('Auth', 'PASSWORD_CHANGE', 'User changed own password', g_currentUser.email);
+    await logUserActivity('Authentication', 'PASSWORD_CHANGE', g_currentUser.email, 'User changed own password');
     hideLoader();
     await Swal.fire('Success', 'Password changed! Please sign in again.', 'success');
     logout();
@@ -2443,7 +2460,7 @@ async function logout() {
   try {
     if (g_currentUser) {
       const dt = getPKDateTime();
-      await logUserActivity('Auth', 'LOGOUT', 'User signed out', g_currentUser.email);
+      await logUserActivity('Authentication', 'LOGOUT', g_currentUser.email, `${g_currentUser.name} logged out`);
       await imsSupabase.from('ims_users').update({ log_details: 'Log Out' }).eq('id', g_currentUser.id);
       if (g_currentUser.loginHistoryId) {
         await imsSupabase.from('ims_login_history').update({ logout_time: dt.timeStr }).eq('id', g_currentUser.loginHistoryId);
