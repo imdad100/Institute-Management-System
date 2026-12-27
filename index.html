@@ -6,12 +6,12 @@
   <title>Institute Management System V2.0</title>
   <link id="appFavicon" rel="icon" type="image/png" href="https://mhbsvgqmwcsttqkzdmjc.supabase.co/storage/v1/object/public/Developer%20Info/My%20Logo.png" />
 
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="./ims-bootstrap.js" onerror="void 0"></script>
 
   <style>
     :root {
@@ -26,7 +26,7 @@
     html, body {
       margin: 0;
       min-height: 100%;
-      font-family: 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif;
       background: #ecf0f5;
       color: #333333;
       font-size: 14px;
@@ -86,8 +86,10 @@
     .bisep-table tbody td { border-bottom: 1px solid #f0f0f0; border-right: 1px solid #f5f5f5; }
     .bisep-table tbody tr:hover { background-color: #f5f9fc; }
 
-    /* Sidebar & Typography Hierarchy: Main Buttons BIGGER (14px), Sub-Buttons SMALLER (12px) */
-    #appSidebar { width: 16rem; }
+    /* ============================================================
+       BISEP PESHAWAR STYLE SIDEBAR (270px WIDE, UNIFORM 14px TEXT)
+       ============================================================ */
+    #appSidebar { width: 270px; }
     #appSidebar.sidebar-collapsed { width: 4rem; }
     #appSidebar.sidebar-collapsed .nav-label,
     #appSidebar.sidebar-collapsed .nav-arrow,
@@ -99,28 +101,98 @@
     #appSidebar.sidebar-collapsed .nav-btn { justify-content: center; padding-left: 0; padding-right: 0; }
     #appSidebar.sidebar-collapsed .sidebar-user-panel { justify-content: center; padding: 12px 6px; }
 
-    .bisep-nav-header { background: #1a2226; color: #4b646f; font-size: 11px; font-weight: 700; letter-spacing: 0.05em; padding: 10px 15px; text-transform: uppercase; }
-    .bisep-nav-item { border-left: 3px solid transparent; color: #b8c7ce; transition: all .12s; cursor: pointer; font-size: 14px; font-weight: 600; }
-    .bisep-nav-item:hover { background: #1e282c; color: #ffffff; }
-    .bisep-nav-item.is-active { background: #1e282c; color: #ffffff; border-left-color: var(--psa-primary); font-weight: 700; }
+    .bisep-nav-header {
+      background: #1a2226;
+      color: #4b646f;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      padding: 11px 16px;
+      text-transform: uppercase;
+    }
 
-    .nav-submenu { max-height: 0; overflow: hidden; transition: max-height .28s ease; background: #1a2226; }
-    .nav-submenu.open { max-height: 1400px; }
-    .nav-sub-item { display: flex; align-items: center; gap: 8px; padding: 7px 14px 7px 36px; color: #8aa4af; font-size: 12px; font-weight: 400; cursor: pointer; border-left: 3px solid transparent; transition: all .12s; }
-    .nav-sub-item:hover, .nav-sub-item.is-active { color: #ffffff; background: #263238; border-left-color: var(--psa-accent); }
+    /* Main Buttons: 14px, bright #b8c7ce, white on hover/active */
+    .bisep-nav-item {
+      border-left: 3px solid transparent;
+      color: #b8c7ce;
+      transition: background .15s, color .15s, border-color .15s;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 400;
+      padding: 11px 16px;
+    }
+    .bisep-nav-item:hover,
+    .bisep-nav-item.is-active {
+      background: #1e282c;
+      color: #ffffff;
+      border-left-color: var(--psa-primary);
+    }
+    .bisep-nav-item:hover i,
+    .bisep-nav-item.is-active i {
+      color: #ffffff;
+    }
+
+    /* Sub-Buttons: EXACT SAME 14px SIZE, dimmed #8aa4af, crisp WHITE on hover/active */
+    .nav-submenu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .28s ease;
+      background: #2c3b41;
+    }
+    .nav-submenu.open { max-height: 1600px; }
+
+    .nav-sub-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px 8px 24px;
+      color: #8aa4af;
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      border-left: 3px solid transparent;
+      transition: color .15s, background .15s;
+    }
+    .nav-sub-item i {
+      color: #8aa4af;
+      transition: color .15s;
+    }
+    .nav-sub-item:hover,
+    .nav-sub-item.is-active {
+      color: #ffffff;
+      background: rgba(255,255,255,0.03);
+    }
+    .nav-sub-item:hover i,
+    .nav-sub-item.is-active i {
+      color: #ffffff;
+    }
 
     /* Floating Flyout on Collapsed Sidebar Hover */
     #collapsedFlyout {
       position: fixed;
       z-index: 90;
-      min-width: 235px;
+      min-width: 245px;
       max-height: 75vh;
       overflow-y: auto;
-      background: #222d32;
+      background: #2c3b41;
       border: 1px solid rgba(255,255,255,0.12);
       border-left: 3px solid var(--psa-primary);
       box-shadow: 4px 6px 20px rgba(0,0,0,0.35);
       border-radius: 0 3px 3px 0;
+    }
+    .flyout-sub-item {
+      padding: 8px 16px;
+      font-size: 14px;
+      color: #8aa4af;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      transition: color .15s, background .15s;
+    }
+    .flyout-sub-item:hover {
+      color: #ffffff;
+      background: #1e282c;
     }
 
     /* Cached Iframe Stage */
@@ -222,8 +294,7 @@
 
     <!-- FIXED TOPBAR (54px) -->
     <header class="shrink-0 z-30 flex items-stretch h-[54px] shadow-sm">
-      <!-- NO COMPANY LOGO HERE — BIGGER IK-IMS V2.0 TEXT ONLY -->
-      <div class="bisep-topbar-brand hidden lg:flex items-center justify-center w-64 shrink-0 px-4 font-extrabold text-xl tracking-wider border-r border-black/15">
+      <div class="bisep-topbar-brand hidden lg:flex items-center justify-center w-[270px] shrink-0 px-4 font-extrabold text-xl tracking-wider border-r border-black/15">
         <span class="truncate">IK-IMS V2.0</span>
       </div>
 
@@ -239,7 +310,6 @@
           </div>
         </div>
 
-        <!-- RESTORED ALL HEADER QUICK ACTION BUTTONS -->
         <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
           <button type="button" onclick="openSearchStudentModal()" title="Search Student" class="p-2 rounded-[2px] hover:bg-black/15 text-white inline-flex items-center gap-1.5 text-xs font-semibold">
             <i data-lucide="search" class="w-4 h-4"></i><span class="hidden xl:inline">Search</span>
@@ -290,8 +360,8 @@
     <div class="flex-1 flex min-h-0 overflow-hidden relative">
       <div id="sidebarOverlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
 
-      <!-- FIXED SIDEBAR (256px) -->
-      <aside id="appSidebar" class="psa-sidebar fixed lg:static inset-y-0 left-0 top-[54px] lg:top-0 z-40 w-64 transform -translate-x-full lg:translate-x-0 flex flex-col justify-between shrink-0 shadow-lg min-h-0">
+      <!-- FIXED SIDEBAR (270px BISEP DARK STRIP) -->
+      <aside id="appSidebar" class="psa-sidebar fixed lg:static inset-y-0 left-0 top-[54px] lg:top-0 z-40 transform -translate-x-full lg:translate-x-0 flex flex-col justify-between shrink-0 shadow-lg min-h-0">
         <div class="flex-1 flex flex-col min-h-0">
           <div class="sidebar-user-panel p-3.5 flex items-center gap-3 border-b border-black/20 shrink-0">
             <img id="sbUserPhoto" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" class="w-11 h-11 rounded-full object-cover bg-white p-0.5 shrink-0 border border-slate-600" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'" />
@@ -304,7 +374,7 @@
 
           <div class="sidebar-search-wrap p-3 shrink-0">
             <div class="relative flex items-center bg-[#374850] rounded-[3px] focus-within:bg-white focus-within:text-slate-900 transition">
-              <input id="sidebarSearchInput" oninput="filterSidebarMenu()" placeholder="Search Menu..." class="w-full bg-transparent px-3 py-2 text-xs text-white placeholder-[#8aa4af] focus:text-slate-900 focus:outline-none border-0" />
+              <input id="sidebarSearchInput" oninput="filterSidebarMenu()" placeholder="Search..." class="w-full bg-transparent px-3 py-2 text-sm text-white placeholder-[#8aa4af] focus:text-slate-900 focus:outline-none border-0" />
               <i data-lucide="search" class="w-4 h-4 text-[#8aa4af] mr-2.5 shrink-0"></i>
             </div>
           </div>
@@ -313,11 +383,11 @@
           <nav id="dynamicNavMenu" class="flex-1 overflow-y-auto overflow-x-hidden py-1 min-h-0"></nav>
         </div>
 
-        <!-- IMPORTANT LINKS & THEME (FIXED BOTTOM) -->
+        <!-- IMPORTANT LINKS & THEME -->
         <div class="border-t border-black/25 shrink-0">
           <div class="sidebar-header-lbl bisep-nav-header">IMPORTANT LINKS</div>
-          <div class="p-2.5 space-y-1">
-            <div class="theme-label px-1 pb-1.5">
+          <div class="p-2 space-y-0.5">
+            <div class="theme-label px-2 pb-1.5 pt-1">
               <label class="block text-[11px] text-[#8aa4af] mb-1 flex items-center gap-1"><i data-lucide="palette" class="w-3.5 h-3.5"></i> Portal Skin</label>
               <select id="themeSelector" onchange="changeTheme(this.value)" class="w-full text-xs px-2.5 py-1.5 text-white">
                 <option value="bisep-blue">Classic Blue</option>
@@ -327,14 +397,14 @@
                 <option value="crimson-sport">Crimson Sport</option>
               </select>
             </div>
-            <button type="button" id="impNotifBtn" onclick="openImportantNotifications()" title="Notifications" class="nav-btn bisep-nav-item w-full flex items-center gap-2.5 px-3 py-2">
-              <i data-lucide="bell" class="w-4 h-4 text-[#f39c12] shrink-0"></i><span class="nav-label">Notifications</span>
+            <button type="button" id="impNotifBtn" onclick="openImportantNotifications()" title="Notifications" class="nav-btn bisep-nav-item w-full flex items-center gap-3">
+              <i data-lucide="circle" class="w-4 h-4 text-[#f39c12] shrink-0"></i><span class="nav-label">Notifications</span>
             </button>
-            <button type="button" onclick="openAbout()" title="About Us" class="nav-btn bisep-nav-item w-full flex items-center gap-2.5 px-3 py-2">
-              <i data-lucide="info" class="w-4 h-4 text-[#00c0ef] shrink-0"></i><span class="nav-label">About Us</span>
+            <button type="button" onclick="openAbout()" title="About Us" class="nav-btn bisep-nav-item w-full flex items-center gap-3">
+              <i data-lucide="circle" class="w-4 h-4 text-[#00c0ef] shrink-0"></i><span class="nav-label">About Us</span>
             </button>
-            <button type="button" onclick="logout()" title="Log Out" class="nav-btn bisep-nav-item w-full flex items-center gap-2.5 px-3 py-2">
-              <i data-lucide="log-out" class="w-4 h-4 text-[#dd4b39] shrink-0"></i><span class="nav-label">Log Out</span>
+            <button type="button" onclick="logout()" title="Log Out" class="nav-btn bisep-nav-item w-full flex items-center gap-3">
+              <i data-lucide="circle" class="w-4 h-4 text-[#dd4b39] shrink-0"></i><span class="nav-label">Log Out</span>
             </button>
           </div>
         </div>
@@ -361,7 +431,7 @@
           <!-- EXTERNAL / GITHUB HOSTED CACHED IFRAMES -->
           <div id="form-container" class="hidden absolute inset-0 overflow-hidden"></div>
 
-          <!-- INTERNAL BISEP / PSA VIEWS (FULL WIDTH FIT) -->
+          <!-- INTERNAL BISEP / PSA VIEWS -->
           <div id="internalStage" class="absolute inset-0 overflow-y-auto p-5 sm:p-6 space-y-5">
 
             <!-- 1. WELCOME -->
@@ -476,7 +546,7 @@
                       </div>
                       <div class="pt-4">
                         <span class="text-xs px-3 py-1.5 bg-[#f9fafc] border border-[#d2d6de] inline-flex items-center gap-1.5">
-                          <i data-lucide="chevrons-right" class="w-4 h-4 text-[#00a65a]"></i> Uniform Sub-Icon Applied
+                          <i data-lucide="file-text" class="w-4 h-4 text-[#00a65a]"></i> Uniform Sub-Icon Applied
                         </span>
                       </div>
                     </div>
@@ -494,7 +564,7 @@
                 </section>
               </div>
 
-              <!-- IMPORTANT LINKS (NOTIFICATIONS) & TOPBAR QUICK LINKS (BACKUP, TASKS, APPLICATIONS) -->
+              <!-- IMPORTANT LINKS (NOTIFICATIONS) & TOPBAR QUICK LINKS -->
               <section class="bisep-box bisep-box-warning overflow-hidden">
                 <div class="bisep-box-header">
                   <h3 class="text-base font-bold flex items-center gap-2"><i data-lucide="link-2" class="w-4 h-4 text-[#f39c12]"></i>Important Links (Notifications) &amp; Topbar Quick Action URLs</h3>
@@ -678,7 +748,7 @@
               </section>
             </div>
 
-            <!-- 4. BUILT-IN FORM 3: USER ACTIVITY LOGS (PSA BISEP STYLE - public.ims_user_logs) -->
+            <!-- 4. BUILT-IN FORM 3: USER ACTIVITY LOGS -->
             <div id="view-user-logs" class="internal-view hidden space-y-5">
               <section class="bisep-box bisep-box-info overflow-hidden">
                 <div class="bisep-box-header flex flex-wrap justify-between items-center gap-3">
@@ -700,7 +770,7 @@
                       <option value="">All Actions</option>
                       <option>LOGIN</option><option>LOGOUT</option><option>OPEN_FORM</option>
                       <option>INSERT</option><option>UPDATE</option><option>DELETE</option>
-                      <option>VIEW</option><option>PRINT</option><option>EXPORT</option>
+                      <option>VIEW</option><option>TEST</option><option>PRINT</option><option>EXPORT</option>
                       <option>PASSWORD_CHANGE</option>
                     </select>
                   </div>
@@ -753,7 +823,7 @@
         <button type="button" onclick="closeModal('cloudBootstrapModal')"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form onsubmit="saveCloudBootstrapConnection(event)" class="p-4 space-y-3 text-xs">
-        <p class="text-slate-600">Enter your Supabase Bootstrap URL &amp; Key once (or place them in <b>ims-bootstrap.js</b>) so the app loads everything from <b>public.cloud_storage_config</b>.</p>
+        <p class="text-slate-600">Enter your Supabase Bootstrap URL &amp; Key once so the app loads all settings from <b>public.cloud_storage_config</b>.</p>
         <div>
           <label class="block font-bold mb-1">Supabase URL *</label>
           <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="globe" class="w-3.5 h-3.5"></i></span><input id="bsUrl" type="url" required placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2" /></div>
@@ -865,9 +935,10 @@
 
 <script>
 // ========================================================
-// 1. CLOUD CONFIG & ACTIVITY LOGGER (ims_user_logs)
+// 0. GLOBAL STATE
 // ========================================================
 const $ = id => document.getElementById(id);
+
 let imsSupabase = null;
 let g_cloudConfig = null;
 let g_instituteData = null;
@@ -878,6 +949,18 @@ let g_userPermsMap = {};
 let g_allImsUsers = [];
 let g_allLogs = [];
 let g_clockTimer = null;
+let g_flyoutTimer = null;
+
+let g_frameCache = {};
+let g_frameOrder = [];
+let g_activeFrameUrl = '';
+let g_activeMeta = null;
+let g_loaderTimer = null;
+
+let g_searchSessions = [];
+let g_defaultSession = '';
+let g_studentSessionCache = {};
+let allStudentsData = [];
 
 const THEMES = {
   'bisep-blue':    { primary: '#3c8dbc', hover: '#367fa9', sidebarBg: '#222d32', sidebarText: '#b8c7ce', accent: '#00a65a' },
@@ -897,15 +980,20 @@ function changeTheme(k) {
   r.setProperty('--psa-accent', t.accent);
   localStorage.setItem('ims_psa_theme', k);
   if ($('themeSelector')) $('themeSelector').value = k;
-  Object.values(g_frameCache).forEach(f => {
-    try { f.contentWindow.postMessage({ type: 'IMS_THEME_CHANGE', theme: k, vars: t }, '*'); } catch (_) {}
-  });
+  if (g_frameCache) {
+    Object.values(g_frameCache).forEach(f => {
+      try { f.contentWindow.postMessage({ type: 'IMS_THEME_CHANGE', theme: k, vars: t }, '*'); } catch (_) {}
+    });
+  }
 }
 changeTheme(localStorage.getItem('ims_psa_theme') || 'bisep-blue');
 
+// ========================================================
+// 1. CLOUD CONFIG & ACTIVITY LOGGER (ims_user_logs)
+// ========================================================
 const showLoader = (t = 'Please wait...') => { $('imsLoaderText').textContent = t; $('imsLoader').classList.remove('hidden'); };
 const hideLoader = () => $('imsLoader').classList.add('hidden');
-const openModal = id => { $(id)?.classList.remove('hidden'); lucide?.createIcons(); };
+const openModal = id => { $(id)?.classList.remove('hidden'); if (window.lucide) lucide.createIcons(); };
 const closeModal = id => $(id)?.classList.add('hidden');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
 
@@ -1113,7 +1201,7 @@ function toggleLoginPasswordMask() {
   const inp = $('loginPassword'), eye = $('loginEyeIcon');
   const masked = inp.classList.toggle('fake-password-mask');
   eye.setAttribute('data-lucide', masked ? 'eye' : 'eye-off');
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
 }
 
 function getPKDateTime() {
@@ -1196,7 +1284,7 @@ async function forgotPassPopup() {
 }
 
 // ========================================================
-// 3. APP SHELL, DYNAMIC MENU RENDERER & COLLAPSED FLYOUT
+// 3. APP SHELL, BISEP SIDEBAR & COLLAPSED FLYOUT
 // ========================================================
 function enterAppShell() {
   $('authView').classList.add('hidden');
@@ -1252,25 +1340,24 @@ function renderDynamicSidebarMenu() {
 
     html += `
       <div class="menu-group" data-title="${esc(m.title)}" data-main-id="${m.id}">
-        <div onclick="toggleSidebarGroup(this)" onmouseenter="showCollapsedFlyout(this)" onmouseleave="scheduleHideFlyout()" title="${esc(m.title)}" class="nav-btn bisep-nav-item flex items-center justify-between px-4 py-2.5">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <i data-lucide="${esc(m.icon_name || 'folder')}" class="w-[17px] h-[17px] shrink-0 text-[#8aa4af]"></i>
+        <div onclick="toggleSidebarGroup(this)" onmouseenter="showCollapsedFlyout(this)" onmouseleave="scheduleHideFlyout()" title="${esc(m.title)}" class="nav-btn bisep-nav-item flex items-center justify-between">
+          <div class="flex items-center gap-3 min-w-0">
+            <i data-lucide="${esc(m.icon_name || 'folder')}" class="w-4 h-4 shrink-0"></i>
             <span class="nav-label truncate">${esc(m.title)}</span>
           </div>
-          <i data-lucide="chevron-right" class="nav-arrow w-4 h-4 shrink-0 transition-transform"></i>
+          <i data-lucide="chevron-left" class="nav-arrow w-4 h-4 shrink-0 transition-transform"></i>
         </div>
         <div class="nav-submenu">
           ${subs.length ? subs.map(s => `
-            <div onclick="openDynamicSubForm('${s.id}')" class="nav-sub-item" data-sub-id="${s.id}" data-title="${esc(s.title)}">
-              <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0 text-[#00a65a]"></i>
+            <div onclick="setSubActive(this); openDynamicSubForm('${s.id}')" class="nav-sub-item" data-sub-id="${s.id}" data-title="${esc(s.title)}">
+              <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
               <span class="truncate">${esc(s.title)}</span>
             </div>
-          `).join('') : '<div class="px-9 py-2 text-[11px] text-slate-500">No sub-buttons</div>'}
+          `).join('') : '<div class="px-8 py-2 text-sm text-[#8aa4af]">No sub-buttons</div>'}
         </div>
       </div>`;
   });
 
-  // BUILT-IN SETTING MENU + ANY DYNAMIC SUB-BUTTONS ADDED UNDER SETTING (parent_id === null)
   if (g_currentUser.canViewSetting) {
     const customSettingSubs = g_menuButtons.filter(s => s.button_type === 'SUB' && !s.parent_id && s.is_active).filter(s => {
       const sPerm = g_userPermsMap[s.id];
@@ -1279,29 +1366,29 @@ function renderDynamicSidebarMenu() {
 
     html += `
       <div class="menu-group" data-title="Setting" data-main-id="BUILTIN_SETTING">
-        <div onclick="toggleSidebarGroup(this)" onmouseenter="showCollapsedFlyout(this)" onmouseleave="scheduleHideFlyout()" title="Setting" class="nav-btn bisep-nav-item flex items-center justify-between px-4 py-2.5">
-          <div class="flex items-center gap-2.5 min-w-0">
-            <i data-lucide="settings" class="w-[17px] h-[17px] shrink-0 text-[#00c0ef]"></i>
+        <div onclick="toggleSidebarGroup(this)" onmouseenter="showCollapsedFlyout(this)" onmouseleave="scheduleHideFlyout()" title="Setting" class="nav-btn bisep-nav-item flex items-center justify-between">
+          <div class="flex items-center gap-3 min-w-0">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
             <span class="nav-label truncate">Setting</span>
           </div>
-          <i data-lucide="chevron-right" class="nav-arrow w-4 h-4 shrink-0 transition-transform"></i>
+          <i data-lucide="chevron-left" class="nav-arrow w-4 h-4 shrink-0 transition-transform"></i>
         </div>
         <div class="nav-submenu">
-          <div onclick="openMenuBuilderView()" class="nav-sub-item" data-title="Menu & Sub-Buttons">
-            <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0 text-[#00a65a]"></i>
+          <div onclick="setSubActive(this); openMenuBuilderView()" class="nav-sub-item" data-title="Menu & Sub-Buttons">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
             <span>Menu &amp; Sub-Buttons</span>
           </div>
-          <div onclick="openUserManagerView()" class="nav-sub-item" data-title="Users & Permissions">
-            <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0 text-[#00a65a]"></i>
+          <div onclick="setSubActive(this); openUserManagerView()" class="nav-sub-item" data-title="Users & Permissions">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
             <span>Users &amp; Permissions</span>
           </div>
-          <div onclick="openUserLogsView()" class="nav-sub-item" data-title="User Activity Logs">
-            <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0 text-[#00a65a]"></i>
+          <div onclick="setSubActive(this); openUserLogsView()" class="nav-sub-item" data-title="User Activity Logs">
+            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
             <span>User Activity Logs</span>
           </div>
           ${customSettingSubs.map(s => `
-            <div onclick="openDynamicSubForm('${s.id}')" class="nav-sub-item" data-sub-id="${s.id}" data-title="${esc(s.title)}">
-              <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0 text-[#00a65a]"></i>
+            <div onclick="setSubActive(this); openDynamicSubForm('${s.id}')" class="nav-sub-item" data-sub-id="${s.id}" data-title="${esc(s.title)}">
+              <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
               <span class="truncate">${esc(s.title)}</span>
             </div>
           `).join('')}
@@ -1312,7 +1399,12 @@ function renderDynamicSidebarMenu() {
   nav.innerHTML = html;
   const notifRow = g_menuButtons.find(b => b.button_type === 'NOTIFICATION' && b.title === 'Notifications');
   $('impNotifBtn').classList.toggle('hidden', notifRow && !notifRow.is_active);
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
+}
+
+function setSubActive(el) {
+  document.querySelectorAll('#dynamicNavMenu .nav-sub-item.is-active').forEach(x => x.classList.remove('is-active'));
+  el?.classList.add('is-active');
 }
 
 function toggleSidebarGroup(btnEl) {
@@ -1325,16 +1417,15 @@ function toggleSidebarGroup(btnEl) {
     if (el !== sub) {
       el.classList.remove('open');
       el.previousElementSibling?.classList.remove('is-active');
-      el.previousElementSibling?.querySelector('.nav-arrow')?.classList.remove('rotate-90');
+      el.previousElementSibling?.querySelector('.nav-arrow')?.classList.remove('-rotate-90');
     }
   });
 
   sub.classList.toggle('open', !isOpen);
   btnEl.classList.toggle('is-active', !isOpen);
-  arrow?.classList.toggle('rotate-90', !isOpen);
+  arrow?.classList.toggle('-rotate-90', !isOpen);
 }
 
-let g_flyoutTimer = null;
 function showCollapsedFlyout(btnEl) {
   if (!$('appSidebar').classList.contains('sidebar-collapsed') || window.innerWidth < 1024) return;
   clearTimeout(g_flyoutTimer);
@@ -1348,20 +1439,20 @@ function showCollapsedFlyout(btnEl) {
   fly.style.top = Math.min(rect.top, window.innerHeight - 280) + 'px';
 
   fly.innerHTML = `
-    <div class="px-3.5 py-2.5 bg-[#1a2226] text-white font-bold text-sm border-b border-white/10">${esc(title)}</div>
+    <div class="px-4 py-2.5 bg-[#1a2226] text-white font-bold text-sm border-b border-white/10">${esc(title)}</div>
     <div class="py-1">
       ${subItems.length ? subItems.map(s => `
-        <div onclick="${s.getAttribute('onclick')}; $('collapsedFlyout').classList.add('hidden');" class="px-3.5 py-2 text-xs text-[#b8c7ce] hover:text-white hover:bg-[#374850] cursor-pointer flex items-center gap-2">
-          <i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>
+        <div onclick="${s.getAttribute('onclick')}; $('collapsedFlyout').classList.add('hidden');" class="flyout-sub-item">
+          <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
           <span>${esc(s.dataset.title || s.innerText)}</span>
         </div>
-      `).join('') : '<div class="px-3.5 py-2 text-xs text-slate-400">No sub-buttons</div>'}
+      `).join('') : '<div class="px-4 py-2 text-sm text-[#8aa4af]">No sub-buttons</div>'}
     </div>`;
 
   fly.classList.remove('hidden');
   fly.onmouseenter = () => clearTimeout(g_flyoutTimer);
   fly.onmouseleave = () => scheduleHideFlyout();
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
 }
 function scheduleHideFlyout() {
   clearTimeout(g_flyoutTimer);
@@ -1402,8 +1493,6 @@ function filterSidebarMenu() {
 // ========================================================
 // 4. FAST GITHUB IFRAMES + PERMISSIONS + LOGGING BRIDGE
 // ========================================================
-let g_frameCache = {}, g_frameOrder = [], g_activeFrameUrl = '', g_activeMeta = null, g_loaderTimer = null;
-
 function showInternalView(viewId, mainCat, subCat) {
   g_activeFrameUrl = '';
   $('form-container').classList.add('hidden');
@@ -1412,7 +1501,7 @@ function showInternalView(viewId, mainCat, subCat) {
   document.querySelectorAll('.internal-view').forEach(el => el.classList.add('hidden'));
   $(viewId)?.classList.remove('hidden');
   $('breadcrumb').innerHTML = `<i data-lucide="home" class="w-4 h-4 text-[#3c8dbc]"></i> <span class="font-semibold">${esc(mainCat)}</span> <span class="text-slate-400">&gt;</span> <span class="font-bold text-[#3c8dbc]">${esc(subCat)}</span>`;
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
   if (window.innerWidth < 1024) toggleMobileSidebar(false);
 }
 
@@ -1523,7 +1612,7 @@ function loadFrame(rawUrl, mainCat, subCat, forceReload = false, perms = { canAd
   $('form-container').classList.remove('hidden');
   $('btnRefreshFrame').classList.remove('hidden');
   $('breadcrumb').innerHTML = `<i data-lucide="home" class="w-4 h-4 text-[#3c8dbc]"></i> <span class="font-semibold">${esc(mainCat)}</span> <span class="text-slate-400">&gt;</span> <span class="font-bold text-[#3c8dbc]">${esc(subCat)}</span>`;
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
 
   Object.keys(g_frameCache).forEach(k => {
     g_frameCache[k].classList.remove('frame-active');
@@ -1591,7 +1680,7 @@ window.addEventListener('message', e => {
 });
 
 // ========================================================
-// 5. BUILT-IN FORM 1: MENU & SUB-BUTTONS (WITH SETTING SUB-BUTTONS & QUICK LINKS)
+// 5. BUILT-IN FORM 1: MENU & SUB-BUTTONS
 // ========================================================
 const AI_ICON_RULES = [
   { keys: ['student', 'admission', 'enroll', 'pupil', 'scholar'], icon: 'graduation-cap' },
@@ -1640,7 +1729,7 @@ function onMainTitleType() {
 
 function renderMainIconPreview(iconName) {
   $('mbIconPreviewBox').innerHTML = `<i data-lucide="${esc(iconName || 'folder')}" class="w-5 h-5"></i>`;
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
 }
 
 async function openMenuBuilderView() {
@@ -1697,7 +1786,7 @@ function renderMenuBuilderTables() {
         <tr>
           <td class="px-4 py-2 pl-7 text-slate-500">${m.sort_order}.${s.sort_order}</td>
           <td class="px-4 py-2"><span class="px-2 py-0.5 bg-[#00a65a] text-white text-[10px] rounded-[2px]">SUB</span></td>
-          <td class="px-4 py-2 pl-7"><span class="inline-flex items-center gap-2"><i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
+          <td class="px-4 py-2 pl-7"><span class="inline-flex items-center gap-2"><i data-lucide="file-text" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
           <td class="px-4 py-2 max-w-[280px] truncate font-mono text-[11px] text-slate-600" title="${esc(s.form_url)}">${esc(s.form_url)}</td>
           <td class="px-4 py-2 text-center"><input type="checkbox" ${s.is_active ? 'checked' : ''} onchange="toggleMenuActive('${s.id}', this.checked)" class="w-4 h-4 accent-[#00a65a] cursor-pointer" /></td>
           <td class="px-4 py-2 text-right whitespace-nowrap space-x-1">
@@ -1708,7 +1797,6 @@ function renderMenuBuilderTables() {
     });
   });
 
-  // Custom Sub-Buttons placed inside Built-in Setting
   const settingSubs = g_menuButtons.filter(s => s.button_type === 'SUB' && !s.parent_id);
   if (settingSubs.length) {
     rowsHtml += `
@@ -1723,7 +1811,7 @@ function renderMenuBuilderTables() {
         <tr>
           <td class="px-4 py-2 pl-7 text-slate-500">S.${s.sort_order}</td>
           <td class="px-4 py-2"><span class="px-2 py-0.5 bg-[#00a65a] text-white text-[10px] rounded-[2px]">SUB</span></td>
-          <td class="px-4 py-2 pl-7"><span class="inline-flex items-center gap-2"><i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
+          <td class="px-4 py-2 pl-7"><span class="inline-flex items-center gap-2"><i data-lucide="file-text" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
           <td class="px-4 py-2 max-w-[280px] truncate font-mono text-[11px] text-slate-600" title="${esc(s.form_url)}">${esc(s.form_url)}</td>
           <td class="px-4 py-2 text-center"><input type="checkbox" ${s.is_active ? 'checked' : ''} onchange="toggleMenuActive('${s.id}', this.checked)" class="w-4 h-4 accent-[#00a65a] cursor-pointer" /></td>
           <td class="px-4 py-2 text-right whitespace-nowrap space-x-1">
@@ -1735,7 +1823,7 @@ function renderMenuBuilderTables() {
   }
 
   $('menuBuilderTableBody').innerHTML = rowsHtml || '<tr><td colspan="6" class="p-6 text-center text-slate-400">No dynamic buttons created yet.</td></tr>';
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
 }
 
 function resetMainBtnForm() {
@@ -1792,7 +1880,7 @@ function resetSubBtnForm() {
   $('mbSubOrder').value = 1;
   $('mbSubActive').checked = true;
   $('mbSubHeading').innerHTML = '<i data-lucide="link" class="w-4 h-4 text-[#00c0ef]"></i>Sub-Button Entry (Including Setting)';
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
 }
 
 function editSubButton(id) {
@@ -1805,7 +1893,7 @@ function editSubButton(id) {
   $('mbSubOrder').value = s.sort_order;
   $('mbSubActive').checked = !!s.is_active;
   $('mbSubHeading').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-[#3c8dbc]"></i>Edit Sub-Button';
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
 }
 
 async function handleSaveSubButton(e) {
@@ -1818,7 +1906,7 @@ async function handleSaveSubButton(e) {
     button_type: 'SUB',
     parent_id: parentId,
     title: $('mbSubTitle').value.trim(),
-    icon_name: 'chevrons-right',
+    icon_name: 'file-text',
     form_url: $('mbSubUrl').value.trim(),
     sort_order: Number($('mbSubOrder').value || 1),
     is_active: $('mbSubActive').checked,
@@ -1939,7 +2027,7 @@ function resetImsUserForm() {
   $('umPhotoFile').value = '';
   $('umPhotoPreview').src = 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
   $('umFormHeading').innerHTML = '<i data-lucide="user-plus" class="w-4 h-4 text-[#605ca8]"></i>User Registration (New Users Table)';
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
 }
 
 function editImsUser(uid) {
@@ -1958,7 +2046,7 @@ function editImsUser(uid) {
   $('umFormHeading').innerHTML = '<i data-lucide="pencil" class="w-4 h-4 text-[#3c8dbc]"></i>Edit User Account';
   $('umPermUserSelect').value = u.id;
   loadUserPermissionsMatrix(u.id);
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
 }
 
 async function handleSaveImsUser(e) {
@@ -2034,7 +2122,7 @@ function renderImsUsersTable() {
         </td>
       </tr>`;
   }).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">No users found.</td></tr>';
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
 }
 
 async function deleteImsUser(uid) {
@@ -2073,7 +2161,6 @@ async function loadUserPermissionsMatrix(uid) {
     });
   });
 
-  // Also allow permissions for Custom Setting Sub-Buttons
   const settingSubs = g_menuButtons.filter(s => s.button_type === 'SUB' && !s.parent_id);
   if (settingSubs.length) {
     html += `
@@ -2087,13 +2174,13 @@ async function loadUserPermissionsMatrix(uid) {
   }
 
   $('umPermMatrixBody').innerHTML = html || '<tr><td colspan="8" class="p-6 text-center text-slate-400">Create Menu &amp; Sub-Buttons first to assign permissions.</td></tr>';
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
 }
 
 function renderPermSubRow(groupKey, s, sp, disabledAttr, rowDimClass) {
   return `
     <tr class="perm-sub-row-${groupKey} ${rowDimClass}" data-sub-btn="${s.id}">
-      <td class="px-4 py-2 pl-8"><span class="inline-flex items-center gap-2"><i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
+      <td class="px-4 py-2 pl-8"><span class="inline-flex items-center gap-2"><i data-lucide="file-text" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
       <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_show" ${sp.can_show ? 'checked' : ''} ${disabledAttr} /></td>
       <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_add" ${sp.can_add ? 'checked' : ''} ${disabledAttr} /></td>
       <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_edit" ${sp.can_edit ? 'checked' : ''} ${disabledAttr} /></td>
@@ -2161,7 +2248,7 @@ async function saveUserPermissionsMatrix() {
 }
 
 // ========================================================
-// 7. BUILT-IN FORM 3: USER ACTIVITY LOGS (public.ims_user_logs)
+// 7. BUILT-IN FORM 3: USER ACTIVITY LOGS
 // ========================================================
 async function openUserLogsView() {
   showInternalView('view-user-logs', 'Setting', 'User Activity Logs');
@@ -2277,8 +2364,6 @@ function printUserLogsReport() {
 // ========================================================
 // 8. QUICK UTILITIES (SEARCH, PROFILE, REPLIES, LOGOUT)
 // ========================================================
-let g_searchSessions = [], g_defaultSession = '', g_studentSessionCache = {}, allStudentsData = [];
-
 async function fetchHeaderStatsDirect() {
   if (!imsSupabase) return;
   try {
@@ -2479,7 +2564,7 @@ async function logout() {
 }
 
 window.addEventListener('DOMContentLoaded', () => {
-  lucide?.createIcons();
+  if (window.lucide) lucide.createIcons();
   initCloudConnection();
 });
 </script>
