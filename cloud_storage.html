@@ -4,11 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cloud Storage Configuration | Enterprise Admin</title>
-  <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-  <!-- Inter & JetBrains Mono Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <!-- Optional Shared Bridge (Safe if missing) -->
   <script src="../ims-bridge.js" onerror="void 0"></script>
 
   <style>
@@ -28,12 +25,7 @@
       --danger: #dc2626;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-canvas);
@@ -43,7 +35,6 @@
       line-height: 1.5;
     }
 
-    /* Top Flat Enterprise Header */
     .topbar {
       background-color: var(--bg-surface);
       border-bottom: 1px solid var(--border-light);
@@ -54,349 +45,69 @@
       flex-wrap: wrap;
       gap: 12px;
     }
-
-    .topbar-left {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
+    .topbar-left { display: flex; align-items: center; gap: 14px; }
     .brand-icon {
-      width: 40px;
-      height: 40px;
-      background-color: var(--accent-primary);
-      color: #ffffff;
-      border-radius: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
+      width: 40px; height: 40px; background-color: var(--accent-primary);
+      color: #ffffff; border-radius: 4px; display: flex; align-items: center;
+      justify-content: center; font-size: 18px; flex-shrink: 0;
     }
-
-    .topbar-title h1 {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .topbar-title p {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 2px;
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .topbar-title h1 { font-size: 18px; font-weight: 700; color: var(--text-primary); }
+    .topbar-title p { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 12px;
-      background: var(--accent-soft);
-      color: var(--accent-primary);
-      border: 1px solid #bfdbfe;
-      border-radius: 3px;
-      font-size: 12px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+      background: var(--accent-soft); color: var(--accent-primary);
+      border: 1px solid #bfdbfe; border-radius: 3px; font-size: 12px; font-weight: 600;
     }
-
-    .status-badge.loaded {
-      background: #ecfdf5;
-      color: #065f46;
-      border-color: #a7f3d0;
-    }
-
+    .status-badge.loaded { background: #ecfdf5; color: #065f46; border-color: #a7f3d0; }
     .perm-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      background: #f8fafc;
-      color: var(--text-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: 3px;
-      font-size: 11px;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+      background: #f8fafc; color: var(--text-secondary);
+      border: 1px solid var(--border-color); border-radius: 3px; font-size: 11px; font-weight: 600;
     }
 
-    /* Centered Full-Width Workspace */
-    .content {
-      padding: 28px 32px 60px;
-      max-width: 1240px;
-      margin: 0 auto;
-      width: 100%;
-    }
+    .content { padding: 28px 32px 60px; max-width: 1240px; margin: 0 auto; width: 100%; }
+    .panel-section { background-color: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 4px; margin-bottom: 20px; }
+    .panel-header { padding: 14px 20px; background-color: var(--bg-subtle); border-bottom: 1px solid var(--border-light); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .panel-header h2 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-primary); display: flex; align-items: center; gap: 8px; }
+    .panel-header h2 i { color: var(--accent-primary); font-size: 14px; }
+    .panel-subtitle { font-size: 12px; color: var(--text-muted); }
+    .panel-body { padding: 20px; }
 
-    /* Flat Panel Section */
-    .panel-section {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 4px;
-      margin-bottom: 20px;
-    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 24px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 12px; font-weight: 600; color: var(--text-secondary); display: flex; align-items: center; }
+    .required-mark { color: var(--danger); margin-left: 4px; }
 
-    .panel-header {
-      padding: 14px 20px;
-      background-color: var(--bg-subtle);
-      border-bottom: 1px solid var(--border-light);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .input-group { display: flex; align-items: stretch; border: 1px solid var(--border-color); border-radius: 3px; background-color: var(--bg-surface); transition: border-color 0.15s; }
+    .input-group:focus-within { border-color: var(--accent-primary); outline: 2px solid #dbeafe; }
+    .input-icon { width: 40px; display: flex; align-items: center; justify-content: center; background-color: var(--bg-subtle); border-right: 1px solid var(--border-light); color: var(--text-muted); font-size: 13px; flex-shrink: 0; }
+    .input-group input { flex: 1; border: none; outline: none; padding: 10px 12px; font-size: 13px; font-family: 'JetBrains Mono', monospace; color: var(--text-primary); background: transparent; min-width: 0; }
+    .input-group input[readonly] { background-color: #f8fafc; color: #475569; cursor: not-allowed; }
+    .input-group input::placeholder { color: #94a3b8; font-family: 'Inter', sans-serif; }
+    .input-action-btn { border: none; border-left: 1px solid var(--border-light); background: var(--bg-subtle); color: var(--text-secondary); padding: 0 12px; cursor: pointer; font-size: 13px; transition: background 0.15s; }
+    .input-action-btn:hover { background: #e2e8f0; color: var(--text-primary); }
 
-    .panel-header h2 {
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--text-primary);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .form-actions { background-color: var(--bg-surface); border: 1px solid var(--border-light); border-radius: 4px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .meta-info { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+    .btn-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; font-size: 13px; font-weight: 600; border-radius: 3px; cursor: pointer; border: 1px solid transparent; transition: background 0.15s, border-color 0.15s; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background-color: var(--accent-primary); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background-color: var(--accent-hover); }
+    .btn-secondary { background-color: var(--bg-surface); border-color: var(--border-color); color: var(--text-secondary); }
+    .btn-secondary:hover:not(:disabled) { background-color: var(--bg-subtle); color: var(--text-primary); }
 
-    .panel-header h2 i {
-      color: var(--accent-primary);
-      font-size: 14px;
-    }
+    .alert-banner { display: none; padding: 12px 16px; margin-bottom: 18px; border-radius: 3px; font-size: 13px; font-weight: 500; align-items: center; gap: 10px; border: 1px solid; }
+    .alert-success { display: flex; background-color: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .alert-error { display: flex; background-color: #fef2f2; border-color: #fecaca; color: #991b1b; }
+    .alert-info { display: flex; background-color: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
 
-    .panel-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    .panel-body {
-      padding: 20px;
-    }
-
-    /* Grid Layout */
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px 24px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .form-group label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      display: flex;
-      align-items: center;
-    }
-
-    .required-mark {
-      color: var(--danger);
-      margin-left: 4px;
-    }
-
-    /* Flat Input Group with Icon */
-    .input-group {
-      display: flex;
-      align-items: stretch;
-      border: 1px solid var(--border-color);
-      border-radius: 3px;
-      background-color: var(--bg-surface);
-      transition: border-color 0.15s;
-    }
-
-    .input-group:focus-within {
-      border-color: var(--accent-primary);
-      outline: 2px solid #dbeafe;
-    }
-
-    .input-icon {
-      width: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--bg-subtle);
-      border-right: 1px solid var(--border-light);
-      color: var(--text-muted);
-      font-size: 13px;
-      flex-shrink: 0;
-    }
-
-    .input-group input {
-      flex: 1;
-      border: none;
-      outline: none;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-family: 'JetBrains Mono', monospace;
-      color: var(--text-primary);
-      background: transparent;
-      min-width: 0;
-    }
-
-    .input-group input[readonly] {
-      background-color: #f8fafc;
-      color: #475569;
-      cursor: not-allowed;
-    }
-
-    .input-group input::placeholder {
-      color: #94a3b8;
-      font-family: 'Inter', sans-serif;
-    }
-
-    .input-action-btn {
-      border: none;
-      border-left: 1px solid var(--border-light);
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      padding: 0 12px;
-      cursor: pointer;
-      font-size: 13px;
-      transition: background 0.15s;
-    }
-
-    .input-action-btn:hover {
-      background: #e2e8f0;
-      color: var(--text-primary);
-    }
-
-    /* Flat Action Bar */
-    .form-actions {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-light);
-      border-radius: 4px;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .meta-info {
-      font-size: 12px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 18px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 3px;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background 0.15s, border-color 0.15s;
-    }
-
-    .btn:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background-color: var(--accent-primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--accent-hover);
-    }
-
-    .btn-secondary {
-      background-color: var(--bg-surface);
-      border-color: var(--border-color);
-      color: var(--text-secondary);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background-color: var(--bg-subtle);
-      color: var(--text-primary);
-    }
-
-    /* Notification Banner */
-    .alert-banner {
-      display: none;
-      padding: 12px 16px;
-      margin-bottom: 18px;
-      border-radius: 3px;
-      font-size: 13px;
-      font-weight: 500;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid;
-    }
-
-    .alert-success {
-      display: flex;
-      background-color: #ecfdf5;
-      border-color: #a7f3d0;
-      color: #065f46;
-    }
-
-    .alert-error {
-      display: flex;
-      background-color: #fef2f2;
-      border-color: #fecaca;
-      color: #991b1b;
-    }
-
-    .alert-info {
-      display: flex;
-      background-color: #eff6ff;
-      border-color: #bfdbfe;
-      color: #1e40af;
-    }
-
-    /* Access Denied Panel */
-    .access-denied-box {
-      display: none;
-      background: #ffffff;
-      border: 1px solid #fecaca;
-      border-top: 4px solid #dc2626;
-      border-radius: 4px;
-      padding: 48px 24px;
-      text-align: center;
-    }
-
-    .access-denied-box i {
-      font-size: 42px;
-      color: #dc2626;
-      margin-bottom: 12px;
-    }
-
-    .access-denied-box h2 {
-      font-size: 18px;
-      color: #991b1b;
-      margin-bottom: 6px;
-    }
-
-    .access-denied-box p {
-      font-size: 13px;
-      color: #475569;
-    }
+    .access-denied-box { display: none; background: #ffffff; border: 1px solid #fecaca; border-top: 4px solid #dc2626; border-radius: 4px; padding: 48px 24px; text-align: center; }
+    .access-denied-box i { font-size: 42px; color: #dc2626; margin-bottom: 12px; }
+    .access-denied-box h2 { font-size: 18px; color: #991b1b; margin-bottom: 6px; }
+    .access-denied-box p { font-size: 13px; color: #475569; }
 
     @media (max-width: 820px) {
       .topbar { padding: 14px 18px; }
@@ -417,28 +128,21 @@
 
   <header class="topbar">
     <div class="topbar-left">
-      <div class="brand-icon">
-        <i class="fa-solid fa-server"></i>
-      </div>
+      <div class="brand-icon"><i class="fa-solid fa-server"></i></div>
       <div class="topbar-title">
         <h1>Cloud Storage & Directory Path Configuration</h1>
         <p>Single-record system configuration for storage API credentials and directory paths.</p>
       </div>
     </div>
     <div class="topbar-right">
-      <div id="permBadge" class="perm-badge">
-        <i class="fa-solid fa-shield-halved"></i> Checking Rights...
-      </div>
-      <div id="statusBadge" class="status-badge">
-        <i class="fa-solid fa-spinner fa-spin"></i> Checking Configuration...
-      </div>
+      <div id="permBadge" class="perm-badge"><i class="fa-solid fa-shield-halved"></i> Checking Rights...</div>
+      <div id="statusBadge" class="status-badge"><i class="fa-solid fa-spinner fa-spin"></i> Checking Configuration...</div>
     </div>
   </header>
 
   <main class="content">
     <div id="alertBox" class="alert-banner"></div>
 
-    <!-- Access Denied View (Shown when canView = false) -->
     <div id="accessDeniedBox" class="access-denied-box">
       <i class="fa-solid fa-lock"></i>
       <h2>Access Denied</h2>
@@ -446,7 +150,6 @@
     </div>
 
     <form id="storageConfigForm">
-
       <!-- Section 1: Core API Credentials -->
       <section class="panel-section">
         <div class="panel-header">
@@ -487,26 +190,15 @@
           <div class="form-grid">
             <div class="form-group">
               <label for="institution_data_url">Institution Data URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-school"></i></span>
-                <input type="url" id="institution_data_url" name="institution_data_url" placeholder="https://storage.yourdomain.com/.../Institution%20Data/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-school"></i></span><input type="url" id="institution_data_url" name="institution_data_url" placeholder="https://storage.yourdomain.com/.../Institution%20Data/" /></div>
             </div>
-
             <div class="form-group">
               <label for="user_pictures_url">User Pictures URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-circle-user"></i></span>
-                <input type="url" id="user_pictures_url" name="user_pictures_url" placeholder="https://storage.yourdomain.com/.../User%20Pictures/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-circle-user"></i></span><input type="url" id="user_pictures_url" name="user_pictures_url" placeholder="https://storage.yourdomain.com/.../User%20Pictures/" /></div>
             </div>
-
             <div class="form-group">
               <label for="advertisement_pictures_url">Advertisement Pictures URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-bullhorn"></i></span>
-                <input type="url" id="advertisement_pictures_url" name="advertisement_pictures_url" placeholder="https://storage.yourdomain.com/.../Advertisement%20Pictures/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-bullhorn"></i></span><input type="url" id="advertisement_pictures_url" name="advertisement_pictures_url" placeholder="https://storage.yourdomain.com/.../Advertisement%20Pictures/" /></div>
             </div>
           </div>
         </div>
@@ -522,34 +214,19 @@
           <div class="form-grid">
             <div class="form-group">
               <label for="student_pictures_url">Student Pictures URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-id-badge"></i></span>
-                <input type="url" id="student_pictures_url" name="student_pictures_url" placeholder="https://storage.yourdomain.com/.../Student%20Pictures/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-id-badge"></i></span><input type="url" id="student_pictures_url" name="student_pictures_url" placeholder="https://storage.yourdomain.com/.../Student%20Pictures/" /></div>
             </div>
-
             <div class="form-group">
               <label for="students_documents_url">Students Documents URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-folder-open"></i></span>
-                <input type="url" id="students_documents_url" name="students_documents_url" placeholder="https://storage.yourdomain.com/.../Students%20Documents/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-folder-open"></i></span><input type="url" id="students_documents_url" name="students_documents_url" placeholder="https://storage.yourdomain.com/.../Students%20Documents/" /></div>
             </div>
-
             <div class="form-group">
               <label for="students_scan_picture_url">Students Scan Picture URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-qrcode"></i></span>
-                <input type="url" id="students_scan_picture_url" name="students_scan_picture_url" placeholder="https://storage.yourdomain.com/.../Students%20Scan%20Picture/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-qrcode"></i></span><input type="url" id="students_scan_picture_url" name="students_scan_picture_url" placeholder="https://storage.yourdomain.com/.../Students%20Scan%20Picture/" /></div>
             </div>
-
             <div class="form-group">
               <label for="scholarship_students_pictures_url">Scholarship Students Pictures URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-award"></i></span>
-                <input type="url" id="scholarship_students_pictures_url" name="scholarship_students_pictures_url" placeholder="https://storage.yourdomain.com/.../Scholarship%20Students%20Pictures/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-award"></i></span><input type="url" id="scholarship_students_pictures_url" name="scholarship_students_pictures_url" placeholder="https://storage.yourdomain.com/.../Scholarship%20Students%20Pictures/" /></div>
             </div>
           </div>
         </div>
@@ -565,26 +242,15 @@
           <div class="form-grid">
             <div class="form-group">
               <label for="employees_pictures_url">Employees Pictures URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-user-tie"></i></span>
-                <input type="url" id="employees_pictures_url" name="employees_pictures_url" placeholder="https://storage.yourdomain.com/.../Employees%20Pictures/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-user-tie"></i></span><input type="url" id="employees_pictures_url" name="employees_pictures_url" placeholder="https://storage.yourdomain.com/.../Employees%20Pictures/" /></div>
             </div>
-
             <div class="form-group">
               <label for="employees_documents_url">Employees Documents URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-file-contract"></i></span>
-                <input type="url" id="employees_documents_url" name="employees_documents_url" placeholder="https://storage.yourdomain.com/.../Employees%20Documents/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-file-contract"></i></span><input type="url" id="employees_documents_url" name="employees_documents_url" placeholder="https://storage.yourdomain.com/.../Employees%20Documents/" /></div>
             </div>
-
             <div class="form-group">
               <label for="employee_scan_picture_url">Employee Scan Picture URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-fingerprint"></i></span>
-                <input type="url" id="employee_scan_picture_url" name="employee_scan_picture_url" placeholder="https://storage.yourdomain.com/.../Employee%20Scan%20Picture/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-fingerprint"></i></span><input type="url" id="employee_scan_picture_url" name="employee_scan_picture_url" placeholder="https://storage.yourdomain.com/.../Employee%20Scan%20Picture/" /></div>
             </div>
           </div>
         </div>
@@ -600,34 +266,19 @@
           <div class="form-grid">
             <div class="form-group">
               <label for="exam_papers_url">Exam Papers URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-file-lines"></i></span>
-                <input type="url" id="exam_papers_url" name="exam_papers_url" placeholder="https://storage.yourdomain.com/.../Exam%20Papers/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-file-lines"></i></span><input type="url" id="exam_papers_url" name="exam_papers_url" placeholder="https://storage.yourdomain.com/.../Exam%20Papers/" /></div>
             </div>
-
             <div class="form-group">
               <label for="half_leave_applications_url">Half Leave Applications URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-clock-rotate-left"></i></span>
-                <input type="url" id="half_leave_applications_url" name="half_leave_applications_url" placeholder="https://storage.yourdomain.com/.../Half%20Leave%20Applications/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-clock-rotate-left"></i></span><input type="url" id="half_leave_applications_url" name="half_leave_applications_url" placeholder="https://storage.yourdomain.com/.../Half%20Leave%20Applications/" /></div>
             </div>
-
             <div class="form-group">
               <label for="whatsapp_sent_attachments_url">Whatsapp Sent Attachments URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-brands fa-whatsapp"></i></span>
-                <input type="url" id="whatsapp_sent_attachments_url" name="whatsapp_sent_attachments_url" placeholder="https://storage.yourdomain.com/.../Whatsapp%20Sent%20Attachments/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-brands fa-whatsapp"></i></span><input type="url" id="whatsapp_sent_attachments_url" name="whatsapp_sent_attachments_url" placeholder="https://storage.yourdomain.com/.../Whatsapp%20Sent%20Attachments/" /></div>
             </div>
-
             <div class="form-group">
               <label for="email_sent_attachments_url">Email Sent Attachments URL</label>
-              <div class="input-group">
-                <span class="input-icon"><i class="fa-solid fa-envelope-open-text"></i></span>
-                <input type="url" id="email_sent_attachments_url" name="email_sent_attachments_url" placeholder="https://storage.yourdomain.com/.../Email%20Sent%20Attachments/" />
-              </div>
+              <div class="input-group"><span class="input-icon"><i class="fa-solid fa-envelope-open-text"></i></span><input type="url" id="email_sent_attachments_url" name="email_sent_attachments_url" placeholder="https://storage.yourdomain.com/.../Email%20Sent%20Attachments/" /></div>
             </div>
           </div>
         </div>
@@ -661,16 +312,63 @@
 
   <script>
     // ========================================================
-    // PERMISSIONS ENGINE (Add / Edit / View / Delete / Print)
+    // 1. PERMISSIONS + USER ACTIVITY LOGGING (ims_user_logs)
     // ========================================================
     let formPerms = readInitialPermissions();
+
+    function getSharedUserContext() {
+      const qs = new URLSearchParams(window.location.search);
+      let shared = {};
+      try { shared = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || '{}'); } catch (_) {}
+      const u = window.imsUser || shared.user || {};
+      return {
+        id: u.id || null,
+        name: u.name || null,
+        email: u.email || qs.get('userEmail') || 'unknown@system',
+        role: u.role || null
+      };
+    }
+
+    async function logCloudFormActivity(actionType, recordRef, details) {
+      if (typeof window.imsLogActivity === 'function') {
+        try {
+          await window.imsLogActivity('Cloud Storage Config', actionType, recordRef, details);
+          return;
+        } catch (_) {}
+      }
+
+      const u = getSharedUserContext();
+      const creds = getActiveCredentials();
+      if (!creds.storage_url || !creds.api_key || !u.email) return;
+
+      const ua = navigator.userAgent || '';
+      const browser = ua.includes('Edg/') ? 'Edge' : ua.includes('Chrome/') ? 'Chrome' : ua.includes('Firefox/') ? 'Firefox' : 'Browser';
+      const device = /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : 'Desktop';
+
+      try {
+        await fetch(`${creds.storage_url.replace(/\/+$/, '')}/rest/v1/ims_user_logs`, {
+          method: 'POST',
+          headers: buildHeaders(creds.api_key, true),
+          body: JSON.stringify({
+            user_id: u.id,
+            user_name: u.name,
+            user_email: u.email,
+            user_role: u.role,
+            module_name: 'Cloud Storage Config',
+            action_type: actionType,
+            record_ref: recordRef ? String(recordRef) : null,
+            details: details ? String(details) : null,
+            browser_info: browser,
+            device_info: device
+          })
+        });
+      } catch (_) {}
+    }
 
     function readInitialPermissions() {
       const qs = new URLSearchParams(window.location.search);
       let shared = {};
-      try {
-        shared = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || '{}');
-      } catch (_) {}
+      try { shared = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || '{}'); } catch (_) {}
 
       const hasQs = qs.has('canView') || qs.has('canAdd') || qs.has('canEdit') || qs.has('canDelete') || qs.has('canPrint');
       if (hasQs) {
@@ -694,7 +392,6 @@
         };
       }
 
-      // Default full rights when opened directly outside Main Menu
       return { canView: true, canAdd: true, canEdit: true, canDelete: true, canPrint: true };
     }
 
@@ -713,7 +410,6 @@
       if (formPerms.canPrint) activeLabels.push('Print');
       permBadge.innerHTML = `<i class="fa-solid fa-shield-halved"></i> Rights: ${activeLabels.length ? activeLabels.join(' • ') : 'None'}`;
 
-      // 1. View Check
       if (!formPerms.canView) {
         form.style.display = 'none';
         deniedBox.style.display = 'block';
@@ -722,34 +418,26 @@
       form.style.display = 'block';
       deniedBox.style.display = 'none';
 
-      // 2. Add vs Edit Check (ID: 1 exists => Edit, otherwise => Add)
       const canModify = hasExistingRecord ? !!formPerms.canEdit : !!formPerms.canAdd;
-
       saveBtn.style.display = canModify ? 'inline-flex' : 'none';
       saveBtn.disabled = !canModify;
 
-      form.querySelectorAll('input').forEach(inp => {
-        inp.readOnly = !canModify;
-      });
-
+      form.querySelectorAll('input').forEach(inp => { inp.readOnly = !canModify; });
       if (!canModify) {
         showAlert('Read-Only Mode: You only have View permission and cannot modify or save this configuration.', 'info');
       }
 
-      // 3. Print Check
       if (printBtn) {
         printBtn.style.display = formPerms.canPrint ? 'inline-flex' : 'none';
         printBtn.disabled = !formPerms.canPrint;
       }
 
-      // 4. Delete Check (for any delete elements)
       document.querySelectorAll('[data-perm="delete"], .btn-delete').forEach(el => {
         el.style.display = formPerms.canDelete ? 'inline-flex' : 'none';
         el.disabled = !formPerms.canDelete;
       });
     }
 
-    // Listen to live permission/context sync from Main Menu
     window.addEventListener('message', function (e) {
       if (!e.data) return;
       const p = e.data.permissions;
@@ -770,7 +458,7 @@
     }
 
     // ========================================================
-    // CLOUD STORAGE CONFIG LOGIC
+    // 2. CLOUD STORAGE CONFIG LOGIC
     // ========================================================
     const DEFAULT_CONNECTION = {
       storage_url: 'https://mhbsvgqmwcsttqkzdmjc.supabase.co',
@@ -804,11 +492,7 @@
 
     function showAlert(message, type = 'success') {
       const alertBox = document.getElementById('alertBox');
-      const iconMap = {
-        success: 'fa-circle-check',
-        error: 'fa-triangle-exclamation',
-        info: 'fa-circle-info'
-      };
+      const iconMap = { success: 'fa-circle-check', error: 'fa-triangle-exclamation', info: 'fa-circle-info' };
       alertBox.className = `alert-banner alert-${type}`;
       alertBox.innerHTML = `<i class="fa-solid ${iconMap[type] || 'fa-circle-info'}"></i><span>${message}</span>`;
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -883,7 +567,6 @@
           method: 'GET',
           headers: buildHeaders(apiKey)
         });
-
         if (!response.ok) {
           const errData = await response.json().catch(() => ({}));
           throw new Error(errData.message || `HTTP Error ${response.status}`);
@@ -898,7 +581,12 @@
             api_key: record.api_key
           }));
           updateRecordUIState(record);
-          if (showFeedback) showAlert('Existing configuration record loaded successfully.', 'info');
+          if (showFeedback) {
+            showAlert('Existing configuration record loaded successfully.', 'info');
+            await logCloudFormActivity('VIEW', 'ID: 1', 'Reloaded Cloud Storage Configuration record');
+          } else {
+            await logCloudFormActivity('VIEW', 'ID: 1', 'Opened Cloud Storage Configuration form');
+          }
         } else {
           if (!document.getElementById('storage_url').value) document.getElementById('storage_url').value = baseUrl;
           if (!document.getElementById('api_key').value) document.getElementById('api_key').value = apiKey;
@@ -938,6 +626,7 @@
           throw new Error(errData.message || `HTTP Error ${response.status}`);
         }
         showAlert('Connection verified successfully. The storage endpoint and table are accessible.', 'success');
+        await logCloudFormActivity('TEST', baseUrl, 'Verified Supabase storage endpoint & cloud_storage_config table');
       } catch (err) {
         showAlert(`Connection failed: ${err.message}`, 'error');
       } finally {
@@ -946,18 +635,18 @@
       }
     }
 
-    function printConfiguration() {
+    async function printConfiguration() {
       if (!formPerms.canPrint) {
         showAlert('Access Denied: You do not have Print permission.', 'error');
         return;
       }
+      await logCloudFormActivity('PRINT', 'ID: 1', 'Printed Cloud Storage Configuration');
       window.print();
     }
 
     document.getElementById('storageConfigForm').addEventListener('submit', async function (e) {
       e.preventDefault();
 
-      // Strict Add / Edit Permission Enforcement
       if (hasExistingRecord && !formPerms.canEdit) {
         showAlert('Access Denied: You do not have Edit permission to update this record.', 'error');
         return;
@@ -1003,6 +692,12 @@
 
         const wasExisting = hasExistingRecord;
         updateRecordUIState(savedRecord);
+        await logCloudFormActivity(
+          wasExisting ? 'UPDATE' : 'INSERT',
+          'ID: 1',
+          wasExisting ? 'Updated Cloud Storage Configuration & directory paths' : 'Saved initial Cloud Storage Configuration'
+        );
+
         showAlert(
           wasExisting
             ? 'Configuration record (ID: 1) has been updated successfully.'
