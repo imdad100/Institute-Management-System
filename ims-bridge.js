@@ -34,6 +34,41 @@
     return false;
   };
 
+  // Global Activity Logger for all child forms -> writes directly to public.ims_user_logs
+  window.imsLogActivity = async function (moduleName, actionType, recordRef, details) {
+    const u = window.imsUser || {};
+    const ua = navigator.userAgent || '';
+    const browser = ua.includes('Edg/') ? 'Edge' : ua.includes('Chrome/') ? 'Chrome' : ua.includes('Firefox/') ? 'Firefox' : 'Browser';
+    const device = /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : 'Desktop';
+
+    if (window.imsSupabase && u.email) {
+      try {
+        await window.imsSupabase.from('ims_user_logs').insert({
+          user_id: u.id || null,
+          user_name: u.name || null,
+          user_email: u.email,
+          user_role: u.role || null,
+          module_name: moduleName || document.title || 'Form',
+          action_type: actionType || 'ACTION',
+          record_ref: recordRef ? String(recordRef) : null,
+          details: details ? String(details) : null,
+          browser_info: browser,
+          device_info: device
+        });
+        return;
+      } catch (_) {}
+    }
+
+    if (window.parent && window.parent !== window) {
+      try {
+        window.parent.postMessage({
+          type: 'IMS_LOG_ACTIVITY',
+          moduleName, actionType, recordRef, details
+        }, '*');
+      } catch (_) {}
+    }
+  };
+
   function initChildSupabase(cfg) {
     if (!cfg || !cfg.storage_url || !cfg.api_key || !window.supabase) return;
     window.imsCloudConfig = cfg;
@@ -53,34 +88,6 @@
     if (/^https?:\/\//i.test(baseVal)) return `${baseVal.replace(/\/+$/, '')}/${cleanPath}`;
     const origin = (cfg.storage_url || '').replace(/\/+$/, '');
     return `${origin}/storage/v1/object/public/${encodeURIComponent(baseVal)}/${cleanPath}`;
-  };
-
-  // Global User Activity Logger for ALL child forms (Writes to public.ims_user_logs)
-  window.imsLogActivity = async function (moduleName, actionType, details = '', recordRef = '') {
-    try {
-      const client = window.imsSupabase;
-      const usr = window.imsUser || {};
-      if (!client || !usr.email) return;
-
-      const ua = navigator.userAgent || '';
-      const browser = ua.includes('Edg/') ? 'Edge' : ua.includes('Chrome/') ? 'Chrome' : ua.includes('Firefox/') ? 'Firefox' : 'Browser';
-      const device = /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : 'Desktop';
-
-      await client.from('ims_user_logs').insert({
-        user_id: usr.id || null,
-        user_name: usr.name || '',
-        user_email: usr.email,
-        user_role: usr.role || '',
-        module_name: moduleName,
-        action_type: actionType,
-        record_ref: recordRef ? String(recordRef) : null,
-        details: details || null,
-        browser_info: browser,
-        device_info: device
-      });
-    } catch (err) {
-      console.warn('imsLogActivity skipped:', err);
-    }
   };
 
   function enforceDomPermissions(p) {
