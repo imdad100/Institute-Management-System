@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Viewer Dashboard — IMS V2.0</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root { --psa-primary: #3c8dbc; --psa-primary-hover: #367fa9; --psa-accent: #00a65a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #ecf0f5; color: #333333; font-size: 13.5px; }
+
+    .bisep-box { background: #ffffff; border: 1px solid #d2d6de; border-top: 3px solid var(--psa-primary); border-radius: 3px; box-shadow: 0 1px 1px rgba(0,0,0,0.08); }
+    .bisep-box-success { border-top-color: #00a65a !important; }
+    .bisep-box-warning { border-top-color: #f39c12 !important; }
+    .bisep-box-danger  { border-top-color: #dd4b39 !important; }
+    .bisep-box-info    { border-top-color: #00c0ef !important; }
+    .bisep-box-purple  { border-top-color: #605ca8 !important; }
+    .bisep-box-header { background: #ffffff; color: #333333; border-bottom: 1px solid #f0f0f0; padding: 11px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .bisep-info-box { background: #ffffff; border: 1px solid #d9dee4; border-radius: 2px; box-shadow: 0 1px 1px rgba(0,0,0,0.08); display: flex; min-height: 88px; overflow: hidden; transition: transform .15s ease, box-shadow .15s ease; }
+    .bisep-info-box:hover { transform: translateY(-2px); box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .bisep-info-icon { width: 78px; display: flex; align-items: center; justify-content: center; color: #ffffff; flex-shrink: 0; }
+    .bisep-info-content { flex: 1; padding: 9px 14px; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+    .bisep-info-bar { height: 2px; width: 100%; margin-top: 6px; opacity: 0.65; }
+
+    .psa-btn-primary { background: var(--psa-primary); color: #ffffff; border-radius: 2px; transition: background .15s; }
+    .psa-btn-primary:hover:not(:disabled) { background: var(--psa-primary-hover); }
+    .psa-btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .section-heading { font-size: 15px; font-weight: 700; color: #333333; display: flex; align-items: center; gap: 8px; border-left: 4px solid var(--psa-primary); padding-left: 10px; margin: 4px 0 10px 0; text-transform: uppercase; letter-spacing: 0.3px; }
+    .list-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: #f9fafc; border: 1px solid #e5e7eb; border-radius: 2px; margin-bottom: 8px; transition: background .15s; }
+    .list-row:hover { background: #eef5fa; }
+
+    .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: #00a65a; display: inline-block; }
+    .sync-dot.syncing { background: #f39c12; animation: blinkDot 0.9s infinite; }
+    @keyframes blinkDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-5 space-y-5">
+
+  <!-- LOADER -->
+  <div id="dashLoader" class="fixed inset-0 z-[100] hidden bg-slate-900/55 backdrop-blur-[1px] flex items-center justify-center">
+    <div class="bg-white rounded-[3px] p-6 shadow-2xl flex flex-col items-center gap-3 border border-slate-300">
+      <div class="relative w-14 h-14 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border-4 border-sky-100 border-t-[#3c8dbc] animate-spin"></div>
+        <div class="w-9 h-9 rounded-full bg-[#3c8dbc] text-white font-black text-xs flex items-center justify-center">IMS</div>
+      </div>
+      <div id="dashLoaderText" class="text-sm font-bold text-slate-700">Loading Viewer Dashboard...</div>
+    </div>
+  </div>
+
+  <!-- ACCESS DENIED -->
+  <div id="accessDeniedView" class="hidden max-w-lg mx-auto mt-16 bisep-box bisep-box-danger p-8 text-center space-y-3">
+    <i data-lucide="lock" class="w-12 h-12 text-[#dd4b39] mx-auto"></i>
+    <h2 class="text-xl font-bold text-[#dd4b39]">Access Denied</h2>
+    <p class="text-sm text-slate-600">You do not have View permission for the Viewer Dashboard.</p>
+  </div>
+
+  <!-- MAIN UI -->
+  <div id="mainDashboardUI" class="space-y-5">
+
+    <!-- HEADER BAR -->
+    <div class="bisep-box bisep-box-info px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 rounded-[2px] flex items-center justify-center text-white shrink-0 bg-[#00c0ef]">
+          <i data-lucide="monitor" class="w-6 h-6"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-lg sm:text-xl font-bold text-slate-800 truncate leading-tight">Viewer Dashboard</h1>
+          <div class="text-xs sm:text-[13px] text-slate-500 truncate">
+            <span id="schoolName" class="font-semibold text-slate-700">Viewing General Operations</span>
+            <span class="mx-1.5">|</span>
+            Session: <b id="sessionLabel" class="text-[#3c8dbc]">—</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="waApiBadge" class="px-2.5 py-1.5 rounded-[2px] text-xs font-bold bg-slate-100 border border-slate-300 text-slate-600 inline-flex items-center gap-1.5">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WA API: Checking...
+        </span>
+        <span class="px-3 py-1.5 rounded-[2px] text-xs font-semibold bg-[#f9fafc] border border-[#d2d6de] text-slate-700 inline-flex items-center gap-2">
+          <span id="syncDot" class="sync-dot"></span>
+          <span id="syncText">Ready</span>
+        </span>
+        <button type="button" onclick="syncDashboardData()" class="psa-btn-primary px-4 py-1.5 text-xs sm:text-[13px] font-semibold inline-flex items-center gap-1.5">
+          <i id="syncSpinIcon" data-lucide="refresh-cw" class="w-4 h-4"></i> Sync Now
+        </button>
+      </div>
+    </div>
+
+    <!-- 1. STUDENT OVERVIEW -->
+    <div>
+      <div class="section-heading"><i data-lucide="graduation-cap" class="w-4 h-4 text-[#3c8dbc]"></i> Student Overview</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bisep-info-box">
+          <div class="bisep-info-icon bg-[#00a65a]"><i data-lucide="user-check" class="w-8 h-8"></i></div>
+          <div class="bisep-info-content">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Active Students</div>
+            <div id="s-active" class="text-2xl font-bold text-slate-800">0</div>
+            <div class="text-xs text-slate-600 font-semibold">Male: <b id="s-male">0</b> | Female: <b id="s-female">0</b></div>
+            <div class="bisep-info-bar bg-[#00a65a]"></div>
+          </div>
+        </div>
+        <div class="bisep-info-box">
+          <div class="bisep-info-icon bg-[#f39c12]"><i data-lucide="user-minus" class="w-8 h-8"></i></div>
+          <div class="bisep-info-content">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Withdrawn</div>
+            <div id="s-with" class="text-2xl font-bold text-slate-800">0</div>
+            <div class="text-xs text-slate-600 font-semibold">Male: <b id="s-with-m">0</b> | Female: <b id="s-with-f">0</b></div>
+            <div class="bisep-info-bar bg-[#f39c12]"></div>
+          </div>
+        </div>
+        <div class="bisep-info-box">
+          <div class="bisep-info-icon bg-[#dd4b39]"><i data-lucide="user-x" class="w-8 h-8"></i></div>
+          <div class="bisep-info-content">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Struck Off</div>
+            <div id="s-struck" class="text-2xl font-bold text-slate-800">0</div>
+            <div class="text-xs text-slate-600 font-semibold">Male: <b id="s-struck-m">0</b> | Female: <b id="s-struck-f">0</b></div>
+            <div class="bisep-info-bar bg-[#dd4b39]"></div>
+          </div>
+        </div>
+        <div class="bisep-info-box">
+          <div class="bisep-info-icon bg-[#00c0ef]"><i data-lucide="user-plus" class="w-8 h-8"></i></div>
+          <div class="bisep-info-content">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">New Admissions</div>
+            <div id="s-new" class="text-2xl font-bold text-slate-800">0</div>
+            <div class="text-xs text-slate-600 font-semibold">Male: <b id="s-new-m">0</b> | Female: <b id="s-new-f">0</b></div>
+            <div class="bisep-info-bar bg-[#00c0ef]"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 mt-4">
+        <section class="bisep-box bisep-box-info lg:col-span-8">
+          <div class="bisep-box-header"><h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="bar-chart-3" class="w-4 h-4 text-[#00c0ef]"></i> Class Distribution (Male/Female)</h3></div>
+          <div class="p-4" style="height: 280px;"><canvas id="classChart"></canvas></div>
+        </section>
+
+        <section class="bisep-box bisep-box-purple lg:col-span-4 flex flex-col">
+          <div class="bisep-box-header">
+            <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="cake" class="w-4 h-4 text-[#605ca8]"></i> Birthdays Today (<span id="bdayCount">0</span>)</h3>
+            <button id="btnSendAllBday" type="button" onclick="sendAllBirthdaysAuto()" class="hidden px-2.5 py-1 rounded-[2px] text-[11px] font-bold bg-[#00a65a] hover:bg-[#008d4c] text-white inline-flex items-center gap-1">
+              <i data-lucide="send" class="w-3 h-3"></i> Send All (API)
+            </button>
+          </div>
+          <div id="birthday-list" class="p-3 overflow-y-auto flex-1" style="max-height: 280px;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 2. MANAGEMENT & STAFF OVERVIEW -->
+    <div>
+      <div class="section-heading"><i data-lucide="users" class="w-4 h-4 text-[#605ca8]"></i> Management &amp; Staff Overview</div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div class="bisep-info-box">
+          <div class="bisep-info-icon bg-[#3c8dbc] !w-14"><i data-lucide="handshake" class="w-6 h-6"></i></div>
+          <div class="bisep-info-content">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Meetings</div>
+            <div id="m-count" class="text-xl font-bold text-slate-800">0</div>
+            <div class="text-[11px] text-slate-500">Session Total</div>
+          </div>
+        </div>
+        <div class="bisep-info-box">
+          <div class="bisep-info-icon bg-[#605ca8] !w-14"><i data-lucide="bell" class="w-6 h-6"></i></div>
+          <div class="bisep-info-content">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Reminders</div>
+            <div id="r-count" class="text-xl font-bold text-slate-800">0</div>
+            <div class="text-[11px] text-slate-500">Upcoming Tasks</div>
+          </div>
+        </div>
+        <div class="bisep-info-box">
+          <div class="bisep-info-icon bg-[#00c0ef] !w-14"><i data-lucide="mail-open" class="w-6 h-6"></i></div>
+          <div class="bisep-info-content">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Applications</div>
+            <div id="att-app" class="text-xl font-bold text-slate-800">0</div>
+            <div class="text-[11px] text-slate-500">Received Today</div>
+          </div>
+        </div>
+        <div class="bisep-box bisep-box-success sm:col-span-3 p-4 flex flex-col justify-between">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2 mb-2">
+            <span class="text-sm font-bold text-slate-700 uppercase">Total Active Staff</span>
+            <span id="e-total" class="text-2xl font-bold text-[#00a65a]">0</span>
+          </div>
+          <div class="grid grid-cols-2 text-center divide-x divide-slate-200">
+            <div class="pr-2">
+              <div class="text-[11px] font-bold text-[#00a65a] uppercase">Teaching</div>
+              <div id="e-teach" class="text-xl font-bold text-slate-800">0</div>
+              <div class="text-xs text-slate-600 font-semibold">Male: <b id="e-tm">0</b> | Female: <b id="e-tf">0</b></div>
+            </div>
+            <div class="pl-2">
+              <div class="text-[11px] font-bold text-[#3c8dbc] uppercase">Non-Teaching</div>
+              <div id="e-non" class="text-xl font-bold text-slate-800">0</div>
+              <div class="text-xs text-slate-600 font-semibold">Male: <b id="e-nm">0</b> | Female: <b id="e-nf">0</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. ATTENDANCE OVERVIEW -->
+    <div>
+      <div class="section-heading"><i data-lucide="calendar-check" class="w-4 h-4 text-[#00a65a]"></i> Attendance Overview</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bisep-info-box">
+          <div class="bisep-info-icon bg-[#00a65a]"><i data-lucide="check-circle-2" class="w-8 h-8"></i></div>
+          <div class="bisep-info-content">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Present</div>
+            <div id="att-p" class="text-2xl font-bold text-slate-800">0</div>
+            <div class="text-xs text-slate-600 font-semibold">Male: <b id="att-pm">0</b> | Female: <b id="att-pf">0</b></div>
+          </div>
+        </div>
+        <div class="bisep-info-box">
+          <div class="bisep-info-icon bg-[#dd4b39]"><i data-lucide="x-circle" class="w-8 h-8"></i></div>
+          <div class="bisep-info-content">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Absent</div>
+            <div id="att-a" class="text-2xl font-bold text-slate-800">0</div>
+            <div class="text-xs text-slate-600 font-semibold">Male: <b id="att-am">0</b> | Female: <b id="att-af">0</b></div>
+          </div>
+        </div>
+        <div class="bisep-info-box">
+          <div class="bisep-info-icon bg-[#f39c12]"><i data-lucide="clock" class="w-8 h-8"></i></div>
+          <div class="bisep-info-content">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Leave</div>
+            <div id="att-l" class="text-2xl font-bold text-slate-800">0</div>
+            <div class="text-xs text-slate-600 font-semibold">Male: <b id="att-lm">0</b> | Female: <b id="att-lf">0</b></div>
+          </div>
+        </div>
+        <div class="bisep-info-box">
+          <div class="bisep-info-icon bg-[#3c8dbc]"><i data-lucide="hourglass" class="w-8 h-8"></i></div>
+          <div class="bisep-info-content">
+            <div class="text-[11px] uppercase font-semibold text-slate-500">Half Leaves Today</div>
+            <div id="att-hl" class="text-2xl font-bold text-slate-800">0</div>
+            <div class="text-xs text-slate-500 font-semibold">Students</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-4">
+        <section class="bisep-box bisep-box-danger">
+          <div class="bisep-box-header"><h3 class="text-sm font-bold text-[#dd4b39] flex items-center gap-2"><i data-lucide="user-x" class="w-4 h-4"></i> Absent Students</h3></div>
+          <div id="abs-std-list" class="p-3 overflow-y-auto" style="max-height: 260px;"></div>
+        </section>
+        <section class="bisep-box">
+          <div class="bisep-box-header"><h3 class="text-sm font-bold text-[#3c8dbc] flex items-center gap-2"><i data-lucide="user-cog" class="w-4 h-4"></i> Absent Staff</h3></div>
+          <div id="abs-emp-list" class="p-3 overflow-y-auto" style="max-height: 260px;"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 4. TASK CALENDAR -->
+    <div>
+      <div class="section-heading"><i data-lucide="calendar-days" class="w-4 h-4 text-[#3c8dbc]"></i> Task Calendar</div>
+      <section class="bisep-box p-2">
+        <iframe src="https://calendar.google.com/calendar/embed?src=primary&ctz=Asia%2FKarachi&showTitle=0&showNav=1&showDate=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0" class="w-full border-0" height="540" scrolling="no"></iframe>
+      </section>
+    </div>
+
+  </div>
+
+  <!-- WHATSAPP MODAL -->
+  <div id="waModal" class="fixed inset-0 z-[95] hidden bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-[3px] border border-slate-300 shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 bg-[#00a65a] text-white flex justify-between items-center">
+        <h3 class="font-bold text-sm flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> Send Birthday Wish</h3>
+        <button type="button" onclick="closeWaModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-3">
+        <div class="p-3 bg-[#f9fafc] border border-[#d2d6de] text-xs space-y-1">
+          <div><b>Student:</b> <span id="waModalStudent"></span></div>
+          <div><b>WhatsApp No:</b> <span id="waModalPhone" class="font-mono font-bold text-[#00a65a]"></span></div>
+        </div>
+        <div id="waModalMsgPreview" class="p-3 bg-emerald-50 border border-[#00a65a] text-xs text-slate-800 whitespace-pre-line text-right" dir="rtl"></div>
+        <button id="btnWaDirectApi" type="button" onclick="sendBirthdayViaWaSenderApi()" class="w-full py-2.5 rounded-[2px] bg-[#00a65a] hover:bg-[#008d4c] text-white font-bold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i> Send Direct via WhatsApp API
+        </button>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="processWaManual('web')" class="py-2 rounded-[2px] border border-[#00a65a] text-[#00a65a] hover:bg-emerald-50 font-semibold text-xs flex items-center justify-center gap-1.5">
+            <i data-lucide="globe" class="w-3.5 h-3.5"></i> WhatsApp Web
+          </button>
+          <button type="button" onclick="processWaManual('app')" class="py-2 rounded-[2px] border border-[#3c8dbc] text-[#3c8dbc] hover:bg-sky-50 font-semibold text-xs flex items-center justify-center gap-1.5">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i> WhatsApp App
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const BOOTSTRAP_DB = {
+  url: 'https://mhbsvgqmwcsttqkzdmjc.supabase.co',
+  key: 'sb_publishable_IMYB4RCSNqQS44h8NHftxQ_2Cu-xBpC'
+};
+const WASENDER_SEND_ENDPOINT = 'https://www.wasenderapi.com/api/send-message';
+const VIEWER_CACHE_KEY = 'IMS_VIEWER_DASH_BISEP_V1';
+const BOOTSTRAP_KEY = 'ims_cloud_bootstrap';
+const MSG_DELAY_MS = 3000;
+
+const THEMES = {
+  'bisep-blue':    { primary: '#3c8dbc', hover: '#367fa9', accent: '#00a65a' },
+  'psa-emerald':   { primary: '#00a65a', hover: '#008d4c', accent: '#00c0ef' },
+  'royal-navy':    { primary: '#1d4ed8', hover: '#1e40af', accent: '#3b82f6' },
+  'slate-gold':    { primary: '#b45309', hover: '#92400e', accent: '#f39c12' },
+  'crimson-sport': { primary: '#dd4b39', hover: '#c23321', accent: '#f39c12' }
+};
+
+let supabaseClient = null, g_cloudConfig = null, g_dashData = null, g_classChart = null, g_waToken = '', g_curBirthday = null, g_sentBdayIds = new Set();
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+
+function applyTheme(name) {
+  const t = THEMES[name] || THEMES['bisep-blue'];
+  document.documentElement.style.setProperty('--psa-primary', t.primary);
+  document.documentElement.style.setProperty('--psa-primary-hover', t.hover);
+  document.documentElement.style.setProperty('--psa-accent', t.accent);
+}
+applyTheme(localStorage.getItem('ims_psa_theme') || 'bisep-blue');
+
+function checkViewPermission() {
+  const qs = new URLSearchParams(window.location.search);
+  let shared = {};
+  try { shared = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || '{}'); } catch (_) {}
+  const canView = qs.has('canView') ? qs.get('canView') !== '0' : (shared.activePerms ? !!shared.activePerms.canView : true);
+  $('mainDashboardUI').classList.toggle('hidden', !canView);
+  $('accessDeniedView').classList.toggle('hidden', canView);
+  return canView;
+}
+
+async function logActivity(actionType, recordRef, details) {
+  if (!supabaseClient) return;
+  try {
+    const shared = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || '{}');
+    const qs = new URLSearchParams(window.location.search);
+    const u = shared.user || { email: qs.get('userEmail') || '' };
+    if (!u.email) return;
+    const ua = navigator.userAgent || '';
+    await supabaseClient.from('ims_user_logs').insert({
+      user_id: u.id || null, user_name: u.name || null, user_email: u.email, user_role: u.role || null,
+      module_name: 'Viewer Dashboard', action_type: actionType,
+      record_ref: recordRef ? String(recordRef) : null, details: details ? String(details) : null,
+      browser_info: ua.includes('Edg/') ? 'Edge' : ua.includes('Chrome/') ? 'Chrome' : ua.includes('Firefox/') ? 'Firefox' : 'Browser',
+      device_info: /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : 'Desktop'
+    });
+  } catch (_) {}
+}
+
+function initSupabaseFromConfig(cfg) {
+  g_cloudConfig = cfg;
+  supabaseClient = window.supabase.createClient(String(cfg.storage_url || '').trim().replace(/\/+$/, ''), String(cfg.api_key || '').trim());
+}
+
+async function fetchCloudConfigAndInit(bootstrapUrl, bootstrapKey) {
+  $('dashLoaderText').textContent = 'Loading Cloud Config...';
+  $('dashLoader').classList.remove('hidden');
+  try {
+    const tmp = window.supabase.createClient(bootstrapUrl, bootstrapKey);
+    const { data, error } = await tmp.from('cloud_storage_config').select('storage_url,api_key,student_pictures_url,institution_data_url').eq('id', 1).eq('is_active', true).single();
+    if (error) throw error;
+    initSupabaseFromConfig(data);
+  } catch (_) {
+    initSupabaseFromConfig({ storage_url: bootstrapUrl, api_key: bootstrapKey, student_pictures_url: 'Students Pictures' });
+  }
+  await startDashboardLifecycle();
+}
+
+async function resolveCloudConfigAndStart() {
+  if (!checkViewPermission()) { if (window.lucide) lucide.createIcons(); return; }
+  try {
+    const shared = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || '{}');
+    if (shared?.cloudConfig?.storage_url && shared?.cloudConfig?.api_key) {
+      initSupabaseFromConfig(shared.cloudConfig);
+      return await startDashboardLifecycle();
+    }
+  } catch (_) {}
+  let url = BOOTSTRAP_DB.url, key = BOOTSTRAP_DB.key;
+  try {
+    const saved = JSON.parse(localStorage.getItem(BOOTSTRAP_KEY) || 'null');
+    if (saved?.url && saved?.key) { url = saved.url; key = saved.key; }
+  } catch (_) {}
+  await fetchCloudConfigAndInit(url, key);
+}
+
+window.addEventListener('message', function (e) {
+  if (!e.data) return;
+  if (e.data.type === 'IMS_THEME_CHANGE' && e.data.theme) applyTheme(e.data.theme);
+  if (e.data.type === 'IMS_CONTEXT_SYNC') {
+    if (e.data.theme) applyTheme(e.data.theme);
+    if (e.data.cloudConfig?.storage_url && e.data.cloudConfig?.api_key && !supabaseClient) {
+      initSupabaseFromConfig(e.data.cloudConfig);
+      startDashboardLifecycle();
+    }
+  }
+});
+
+function detectDateOrder(rows, fieldName) {
+  let mm = 0, dd = 0;
+  for (let i = 0; i < (rows || []).length; i++) {
+    const m = String(rows[i][fieldName] || '').trim().match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})/);
+    if (m) { const p1 = +m[1], p2 = +m[2]; if (p1 > 12 && p2 <= 12) dd++; else if (p2 > 12 && p1 <= 12) mm++; }
+  }
+  return mm > dd;
+}
+
+function parseDateToYMD(val, preferMM) {
+  if (!val) return '';
+  let s = String(val).trim();
+  let dateOnly = s.split('T')[0].trim();
+  if (/^\d{1,4}[-\/][A-Za-z0-9]{1,3}[-\/]\d{1,4}\s+/.test(dateOnly)) dateOnly = dateOnly.split(/\s+/)[0];
+  const iso = dateOnly.match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})$/);
+  if (iso) return `${iso[1]}-${iso[2].padStart(2,'0')}-${iso[3].padStart(2,'0')}`;
+  const dmy = dateOnly.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+  if (dmy) {
+    const a = +dmy[1], b = +dmy[2], y = dmy[3];
+    let m, d;
+    if (a > 12 && b <= 12) { d = a; m = b; } else if (b > 12 && a <= 12) { m = a; d = b; } else if (preferMM) { m = a; d = b; } else { d = a; m = b; }
+    if (m >= 1 && m <= 12 && d >= 1 && d <= 31) return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  }
+  const months = { jan:1, feb:2, mar:3, apr:4, may:5, jun:6, jul:7, aug:8, sep:9, oct:10, nov:11, dec:12 };
+  const mmm = s.match(/^(\d{1,2})[-\/\s]+([A-Za-z]{3,9})[-\/\s,]+(\d{4})/);
+  if (mmm && months[mmm[2].substring(0,3).toLowerCase()]) {
+    return `${mmm[3]}-${String(months[mmm[2].substring(0,3).toLowerCase()]).padStart(2,'0')}-${String(+mmm[1]).padStart(2,'0')}`;
+  }
+  const dt = new Date(s);
+  if (!isNaN(dt.getTime())) {
+    try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(dt); } catch (_) { return dt.toISOString().substring(0, 10); }
+  }
+  return '';
+}
+
+function resolveStudentPhotoUrl(photoVal) {
+  if (!photoVal) return '';
+  const url = String(photoVal).trim();
+  if (!url || url.startsWith('data:image')) return url;
+  if (/^https?:\/\//i.test(url)) {
+    if (url.includes('drive.google.com')) {
+      const m = url.match(/id=([a-zA-Z0-9_-]{20,})/) || url.match(/\/d\/([a-zA-Z0-9_-]{20,})/);
+      if (m) return `https://lh3.googleusercontent.com/d/${m[1]}`;
+    }
+    return url;
+  }
+  const cfgVal = g_cloudConfig?.student_pictures_url ? String(g_cloudConfig.student_pictures_url).trim() : 'Students Pictures';
+  const encodedPath = url.replace(/^\/+/, '').split('/').map(p => encodeURIComponent(p)).join('/');
+  if (/^https?:\/\//i.test(cfgVal)) return `${cfgVal.replace(/\/+$/, '')}/${encodedPath}`;
+  return `${String(g_cloudConfig?.storage_url || '').replace(/\/+$/, '')}/storage/v1/object/public/${encodeURIComponent(cfgVal)}/${encodedPath}`;
+}
+
+async function fetchTablesDirectParallel(specs) {
+  const PAGE_SIZE = 1000;
+  const firstResults = await Promise.all(specs.map(spec => {
+    let q = supabaseClient.from(spec.table).select(spec.select, { count: 'exact' });
+    if (spec.orderCol) q = q.order(spec.orderCol, { ascending: spec.ascending !== false });
+    return q.range(0, (spec.limit ? Math.min(spec.limit, PAGE_SIZE) : PAGE_SIZE) - 1);
+  }));
+  const output = {}, extraPromises = [], extraKeys = [];
+  for (let i = 0; i < specs.length; i++) {
+    const spec = specs[i], res = firstResults[i];
+    if (res.error) { output[spec.key] = []; continue; }
+    const rows = res.data || [];
+    output[spec.key] = rows;
+    if (spec.limit && rows.length >= spec.limit) continue;
+    const eff = Math.min(res.count || 0, spec.maxRows || 25000);
+    if (eff > rows.length && rows.length > 0) {
+      for (let off = rows.length; off < eff; off += PAGE_SIZE) {
+        let q2 = supabaseClient.from(spec.table).select(spec.select);
+        if (spec.orderCol) q2 = q2.order(spec.orderCol, { ascending: spec.ascending !== false });
+        extraPromises.push(q2.range(off, Math.min(off + PAGE_SIZE - 1, eff - 1)));
+        extraKeys.push(spec.key);
+      }
+    }
+  }
+  if (extraPromises.length) {
+    const extraRes = await Promise.all(extraPromises);
+    for (let j = 0; j < extraRes.length; j++) if (!extraRes[j].error && Array.isArray(extraRes[j].data)) output[extraKeys[j]] = output[extraKeys[j]].concat(extraRes[j].data);
+  }
+  return output;
+}
+
+async function fetchAndProcessViewerDirect() {
+  const now = new Date();
+  const todayStr = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Karachi' }).format(now);
+  const todayMMDD = todayStr.substring(5, 10);
+  const syncedAt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Karachi', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).format(now);
+
+  const db = await fetchTablesDirectParallel([
+    { key: 'inst', table: 'Institute_Data', select: 'instituteName,waToken,whatsapp', orderCol: 'id', ascending: true, limit: 1 },
+    { key: 'sess', table: 'Session_Sheet', select: 'id,session,startDate', orderCol: 'id', ascending: true },
+    { key: 'std', table: 'Student _Enrollment', select: 'id,studentID,studentName,fatherName,session,class,status,dateOfBirth,admissionDate,gender,photo', orderCol: 'id', ascending: true },
+    { key: 'guard', table: 'Guardian_Details', select: 'studentID,whatsAppNo,contactNo', orderCol: 'id', ascending: true },
+    { key: 'emp', table: 'Employee_Sheet', select: 'emp_id,emp_name,gender,designation,emp_status,status', orderCol: 'id', ascending: true },
+    { key: 'stdAttn', table: 'Student_Attendance_Sheet', select: 'student_id,attn_date,attn_status', orderCol: 'id', ascending: false, maxRows: 5000 },
+    { key: 'empAttn', table: 'Employee_Attendance_Sheet', select: 'emp_id,attn_status,attn_date', orderCol: 'id', ascending: false, maxRows: 3000 },
+    { key: 'halfLeave', table: 'Half_Leave_Sheet', select: 'date', orderCol: 'app_no', ascending: false, maxRows: 3000 },
+    { key: 'apps', table: 'Application_Sheet', select: 'date0', orderCol: 'id', ascending: false, maxRows: 3000 },
+    { key: 'meetings', table: 'Meetings', select: 'meeting_date', orderCol: 'id', ascending: true },
+    { key: 'reminders', table: 'Reminders', select: 'ReminderDate', orderCol: 'id', ascending: true }
+  ]);
+
+  const instRow = db.inst[0] || {};
+  g_waToken = instRow.waToken ? String(instRow.waToken).trim() : '';
+  const sessRow = db.sess.length ? db.sess[db.sess.length - 1] : null;
+  const currentSession = sessRow?.session ? String(sessRow.session).trim() : '';
+  const sessionStartYMD = sessRow?.startDate ? (parseDateToYMD(sessRow.startDate, detectDateOrder(db.sess, 'startDate')) || '2000-01-01') : '2000-01-01';
+
+  const guardMap = {};
+  db.guard.forEach(g => { if (g.studentID != null) guardMap[String(g.studentID)] = String(g.whatsAppNo || g.contactNo || ''); });
+
+  const stdMap = {}, birthdays = [], classCounts = {};
+  let sActive = 0, sMale = 0, sFemale = 0, sStruck = 0, sStruckM = 0, sStruckF = 0, sWithdraw = 0, sWithdrawM = 0, sWithdrawF = 0, newAdm = 0, newAdmM = 0, newAdmF = 0;
+  const dobPreferMM = detectDateOrder(db.std, 'dateOfBirth'), admPreferMM = detectDateOrder(db.std, 'admissionDate'), curSessLower = currentSession.toLowerCase();
+
+  db.std.forEach(row => {
+    if (!row.studentID) return;
+    const id = String(row.studentID), name = row.studentName || '', fname = row.fatherName || '';
+    const cls = String(row.class || 'Unassigned').trim() || 'Unassigned';
+    const st = String(row.status || '').trim().toLowerCase();
+    const isMale = String(row.gender || '').trim().toLowerCase() === 'male';
+    const dobYMD = parseDateToYMD(row.dateOfBirth, dobPreferMM);
+    const admYMD = parseDateToYMD(row.admissionDate, admPreferMM);
+    stdMap[id] = { name, class: cls, gender: isMale ? 'Male' : 'Female' };
+
+    if (!curSessLower || String(row.session || '').trim().toLowerCase() === curSessLower) {
+      if (st === 'active' && dobYMD.length >= 10 && dobYMD.substring(5, 10) === todayMMDD) {
+        birthdays.push({ id: row.studentID, name, fname, class: cls, photo: resolveStudentPhotoUrl(row.photo), whatsapp: guardMap[id] || '' });
+      }
+      if (st === 'active') {
+        sActive++; isMale ? sMale++ : sFemale++;
+        if (!classCounts[cls]) classCounts[cls] = { m: 0, f: 0, t: 0 };
+        classCounts[cls].t++; isMale ? classCounts[cls].m++ : classCounts[cls].f++;
+      } else if (st === 'struck off') { sStruck++; isMale ? sStruckM++ : sStruckF++; }
+      else if (st === 'withdraw' || st === 'withdrawn') { sWithdraw++; isMale ? sWithdrawM++ : sWithdrawF++; }
+      if (admYMD && admYMD >= sessionStartYMD && admYMD <= todayStr) { newAdm++; isMale ? newAdmM++ : newAdmF++; }
+    }
+  });
+
+  const classOrder = ['Play Group', 'Nursery', 'Prep', '1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th'];
+  const sortedClassCounts = {};
+  Object.keys(classCounts).sort((a, b) => {
+    const ia = classOrder.indexOf(a), ib = classOrder.indexOf(b);
+    if (ia === -1 && ib === -1) return a.localeCompare(b);
+    return ia === -1 ? 1 : (ib === -1 ? -1 : ia - ib);
+  }).forEach(k => sortedClassCounts[k] = classCounts[k]);
+
+  const empMap = {}, employees = { teaching: { m: 0, f: 0, t: 0 }, nonTeaching: { m: 0, f: 0, t: 0 }, total: 0 };
+  db.emp.forEach(row => {
+    if (!row.emp_id) return;
+    empMap[String(row.emp_id)] = { name: row.emp_name || '', designation: row.designation || '' };
+    if (String(row.status || '').trim().toLowerCase() === 'active') {
+      employees.total++;
+      const isMale = String(row.gender || '').trim().toLowerCase() === 'male';
+      if (row.emp_status === 'Teaching') { employees.teaching.t++; isMale ? employees.teaching.m++ : employees.teaching.f++; }
+      else { employees.nonTeaching.t++; isMale ? employees.nonTeaching.m++ : employees.nonTeaching.f++; }
+    }
+  });
+
+  const stdStats = { p: 0, pm: 0, pf: 0, a: 0, am: 0, af: 0, l: 0, lm: 0, lf: 0 }, absStudents = [], absEmps = [];
+  const stdAttnPM = detectDateOrder(db.stdAttn, 'attn_date');
+  db.stdAttn.forEach(r => {
+    if (r.attn_date && parseDateToYMD(r.attn_date, stdAttnPM) === todayStr) {
+      const s = stdMap[String(r.student_id)] || { gender: 'Unknown' };
+      if (r.attn_status === 'Present') { stdStats.p++; s.gender === 'Male' ? stdStats.pm++ : stdStats.pf++; }
+      else if (r.attn_status === 'Absent') { stdStats.a++; s.gender === 'Male' ? stdStats.am++ : stdStats.af++; absStudents.push({ id: r.student_id, name: s.name || '?', class: s.class || '-' }); }
+      else if (r.attn_status === 'Leave') { stdStats.l++; s.gender === 'Male' ? stdStats.lm++ : stdStats.lf++; }
+    }
+  });
+  const empAttnPM = detectDateOrder(db.empAttn, 'attn_date');
+  db.empAttn.forEach(r => {
+    if (r.attn_date && parseDateToYMD(r.attn_date, empAttnPM) === todayStr && r.attn_status === 'Absent') {
+      const e = empMap[String(r.emp_id)] || {};
+      absEmps.push({ id: r.emp_id, name: e.name || r.emp_id, designation: e.designation || 'Staff' });
+    }
+  });
+
+  const halfPM = detectDateOrder(db.halfLeave, 'date'), appPM = detectDateOrder(db.apps, 'date0');
+  const meetPM = detectDateOrder(db.meetings, 'meeting_date'), remPM = detectDateOrder(db.reminders, 'ReminderDate');
+
+  return {
+    schoolName: instRow.instituteName || 'Viewing General Operations',
+    currentSession, today: todayStr, syncedAt, birthdays, employees,
+    students: { active: sActive, male: sMale, female: sFemale, struck: sStruck, struckM: sStruckM, struckF: sStruckF, withdraw: sWithdraw, withM: sWithdrawM, withF: sWithdrawF, newTotal: newAdm, newMale: newAdmM, newFemale: newAdmF, classData: sortedClassCounts },
+    attendance: { stdStats, halfLeavesToday: db.halfLeave.filter(r => parseDateToYMD(r.date, halfPM) === todayStr).length, appCount: db.apps.filter(r => parseDateToYMD(r.date0, appPM) === todayStr).length, absStudents, absEmps },
+    meetingsCount: db.meetings.filter(r => { const y = parseDateToYMD(r.meeting_date, meetPM); return y && y >= sessionStartYMD; }).length,
+    remindersCount: db.reminders.filter(r => { const y = parseDateToYMD(r.ReminderDate, remPM); return y && y >= todayStr; }).length
+  };
+}
+
+function formatWaPhone(num) {
+  const c = String(num || '').replace(/\D/g, '');
+  if (!c) return '';
+  if (c.startsWith('03')) return '+92' + c.substring(1);
+  if (c.length === 10 && c.startsWith('3')) return '+92' + c;
+  return c.startsWith('92') ? '+' + c : '+' + c;
+}
+function buildBirthdayWishText(b) {
+  return `محترم ${b.fname} آج آپ کے بچے / بچی ${b.name} کی سالگرہ ہے۔ آپ کے بچے / بچی کو انتظامیہ کی طرف سالگرہ بہت بہت مبارک ہو!\n\nRegards:\n${g_dashData?.schoolName || ''}`;
+}
+async function sendWhatsAppDirectWaSender(toPhone, text) {
+  if (!g_waToken) return { status: 'error', message: 'WhatsApp API Key (waToken) is missing in Institute_Data!' };
+  const to = formatWaPhone(toPhone);
+  if (!to) return { status: 'error', message: 'Invalid or missing WhatsApp number.' };
+  try {
+    const res = await fetch(WASENDER_SEND_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + g_waToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ to, text })
+    });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.success !== false) return { status: 'success' };
+    return { status: 'error', message: json.message || `HTTP ${res.status}` };
+  } catch (err) {
+    return { status: 'error', message: `Network/CORS Error: ${err.message}. Use WhatsApp Web/App if browser blocks direct API.` };
+  }
+}
+function openWaModalByIdx(idx) {
+  const b = g_dashData?.birthdays?.[idx]; if (!b) return;
+  g_curBirthday = b;
+  $('waModalStudent').textContent = `${b.name} (${b.class} | ID: ${b.id})`;
+  $('waModalPhone').textContent = formatWaPhone(b.whatsapp) || 'Missing';
+  $('waModalMsgPreview').textContent = buildBirthdayWishText(b);
+  $('btnWaDirectApi').disabled = !g_waToken;
+  $('waModal').classList.remove('hidden');
+  if (window.lucide) lucide.createIcons();
+}
+const closeWaModal = () => $('waModal').classList.add('hidden');
+async function sendBirthdayViaWaSenderApi() {
+  if (!g_curBirthday) return;
+  const btn = $('btnWaDirectApi'); btn.disabled = true; btn.innerHTML = 'Sending via API...';
+  const res = await sendWhatsAppDirectWaSender(g_curBirthday.whatsapp, buildBirthdayWishText(g_curBirthday));
+  btn.disabled = false; btn.innerHTML = '<i data-lucide="send" class="w-4 h-4"></i> Send Direct via WhatsApp API';
+  if (window.lucide) lucide.createIcons();
+  if (res.status === 'success') {
+    g_sentBdayIds.add(String(g_curBirthday.id)); renderBirthdayList(g_dashData.birthdays);
+    await logActivity('WHATSAPP_SENT', g_curBirthday.id, `Sent birthday wish to ${g_curBirthday.name}`);
+    closeWaModal(); Swal.fire('Sent!', `Birthday wish sent to ${g_curBirthday.name}.`, 'success');
+  } else Swal.fire('API Send Failed', res.message, 'error');
+}
+async function sendAllBirthdaysAuto() {
+  if (!g_waToken) return Swal.fire('Missing Token', 'Save waToken in Institute_Data first.', 'warning');
+  const pending = (g_dashData?.birthdays || []).filter(b => b.whatsapp && !g_sentBdayIds.has(String(b.id)));
+  if (!pending.length) return Swal.fire('Done', 'All birthdays already sent.', 'info');
+  const ok = await Swal.fire({ title: `Send ${pending.length} Birthday Wish(es)?`, icon: 'question', showCancelButton: true });
+  if (!ok.isConfirmed) return;
+  let sent = 0, failed = 0;
+  for (let i = 0; i < pending.length; i++) {
+    const b = pending[i];
+    $('dashLoaderText').textContent = `Sending ${i + 1}/${pending.length}: ${b.name}...`;
+    $('dashLoader').classList.remove('hidden');
+    const r = await sendWhatsAppDirectWaSender(b.whatsapp, buildBirthdayWishText(b));
+    if (r.status === 'success') { sent++; g_sentBdayIds.add(String(b.id)); await logActivity('WHATSAPP_SENT', b.id, `Batch birthday wish sent to ${b.name}`); }
+    else failed++;
+    if (i < pending.length - 1) await new Promise(x => setTimeout(x, MSG_DELAY_MS));
+  }
+  $('dashLoader').classList.add('hidden');
+  renderBirthdayList(g_dashData.birthdays);
+  Swal.fire('Completed', `Sent: ${sent} | Failed: ${failed}`, failed ? 'warning' : 'success');
+}
+function processWaManual(type) {
+  if (!g_curBirthday?.whatsapp) return Swal.fire('Missing Number', 'No WhatsApp number found.', 'warning');
+  const p = formatWaPhone(g_curBirthday.whatsapp).replace(/^\+/, '');
+  const text = encodeURIComponent(buildBirthdayWishText(g_curBirthday));
+  window.open(type === 'web' ? `https://web.whatsapp.com/send?phone=${p}&text=${text}` : `https://wa.me/${p}?text=${text}`, '_blank');
+  logActivity('WHATSAPP_OPEN', g_curBirthday.id, `Opened WhatsApp (${type}) for ${g_curBirthday.name}`);
+  closeWaModal();
+}
+
+function setSyncState(isSyncing, timeStr) {
+  $('syncDot').classList.toggle('syncing', isSyncing);
+  $('syncSpinIcon')?.classList.toggle('animate-spin', isSyncing);
+  $('syncText').textContent = isSyncing ? 'Syncing...' : (timeStr ? `Synced • ${timeStr}` : 'Ready');
+}
+
+function renderBirthdayList(list) {
+  const arr = list || [];
+  $('bdayCount').textContent = arr.length;
+  $('btnSendAllBday').classList.toggle('hidden', !(arr.length > 0 && g_waToken));
+  if (!arr.length) { $('birthday-list').innerHTML = '<div class="text-center text-slate-400 py-10 text-xs font-semibold">No Birthdays Today</div>'; return; }
+  $('birthday-list').innerHTML = arr.map((b, idx) => {
+    const isSent = g_sentBdayIds.has(String(b.id));
+    const avatar = b.photo
+      ? `<img src="${esc(b.photo)}" class="w-10 h-10 rounded-full object-cover border border-[#605ca8] shrink-0" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'" />`
+      : `<div class="w-10 h-10 rounded-full bg-slate-100 border flex items-center justify-center text-[#605ca8] shrink-0"><i data-lucide="user" class="w-5 h-5"></i></div>`;
+    return `<div class="list-row border-l-4 ${isSent ? 'border-l-[#00a65a]' : 'border-l-[#605ca8]'}">${avatar}<div class="flex-1 min-w-0"><div class="font-bold text-slate-800 truncate">${esc(b.name)}</div><div class="text-xs text-slate-500 truncate">${esc(b.class)} • ID: ${esc(b.id)} • ${esc(b.fname)}</div></div>${isSent ? '<span class="px-2 py-1 text-[10px] font-bold bg-[#00a65a] text-white rounded-[2px]">Sent</span>' : `<button type="button" onclick="openWaModalByIdx(${idx})" class="w-9 h-9 rounded-[2px] bg-[#00a65a] hover:bg-[#008d4c] text-white flex items-center justify-center shrink-0"><i data-lucide="message-circle" class="w-4 h-4"></i></button>`}</div>`;
+  }).join('');
+  if (window.lucide) lucide.createIcons();
+}
+
+function render(data) {
+  if (!data) return;
+  g_dashData = data;
+  $('schoolName').textContent = data.schoolName || 'Viewing General Operations';
+  $('sessionLabel').textContent = data.currentSession || '—';
+
+  const waBadge = $('waApiBadge');
+  waBadge.className = g_waToken
+    ? 'px-2.5 py-1.5 rounded-[2px] text-xs font-bold bg-emerald-50 border border-[#00a65a] text-[#00a65a] inline-flex items-center gap-1.5'
+    : 'px-2.5 py-1.5 rounded-[2px] text-xs font-bold bg-amber-50 border border-[#f39c12] text-amber-800 inline-flex items-center gap-1.5';
+  waBadge.innerHTML = g_waToken
+    ? '<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> WA API Ready'
+    : '<i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i> WA Token Missing';
+
+  const setNum = (id, v) => { $(id).textContent = (Number(v) || 0).toLocaleString(); };
+  setNum('s-active', data.students.active); setNum('s-male', data.students.male); setNum('s-female', data.students.female);
+  setNum('s-with', data.students.withdraw); setNum('s-with-m', data.students.withM); setNum('s-with-f', data.students.withF);
+  setNum('s-struck', data.students.struck); setNum('s-struck-m', data.students.struckM); setNum('s-struck-f', data.students.struckF);
+  setNum('s-new', data.students.newTotal); setNum('s-new-m', data.students.newMale); setNum('s-new-f', data.students.newFemale);
+
+  setNum('m-count', data.meetingsCount); setNum('r-count', data.remindersCount); setNum('att-app', data.attendance.appCount);
+
+  setNum('e-total', data.employees.total);
+  setNum('e-teach', data.employees.teaching.t); setNum('e-tm', data.employees.teaching.m); setNum('e-tf', data.employees.teaching.f);
+  setNum('e-non', data.employees.nonTeaching.t); setNum('e-nm', data.employees.nonTeaching.m); setNum('e-nf', data.employees.nonTeaching.f);
+
+  setNum('att-p', data.attendance.stdStats.p); setNum('att-pm', data.attendance.stdStats.pm); setNum('att-pf', data.attendance.stdStats.pf);
+  setNum('att-a', data.attendance.stdStats.a); setNum('att-am', data.attendance.stdStats.am); setNum('att-af', data.attendance.stdStats.af);
+  setNum('att-l', data.attendance.stdStats.l); setNum('att-lm', data.attendance.stdStats.lm); setNum('att-lf', data.attendance.stdStats.lf);
+  setNum('att-hl', data.attendance.halfLeavesToday);
+
+  renderBirthdayList(data.birthdays);
+
+  const renderAbs = (list, id, color) => {
+    const el = $(id);
+    if (!list || !list.length) { el.innerHTML = '<div class="text-center p-6 text-slate-400 text-xs font-semibold">Everyone Present</div>'; return; }
+    el.innerHTML = list.map(i => `<div class="list-row" style="border-left: 4px solid ${color};"><b>${esc(i.name)}</b> <span class="text-xs text-slate-500">| ID: ${esc(i.id)} | ${esc(i.class || i.designation)}</span></div>`).join('');
+  };
+  renderAbs(data.attendance.absStudents, 'abs-std-list', '#dd4b39');
+  renderAbs(data.attendance.absEmps, 'abs-emp-list', '#3c8dbc');
+
+  const clsLabels = Object.keys(data.students.classData || {});
+  const clsMale = Object.values(data.students.classData || {}).map(v => v.m);
+  const clsFemale = Object.values(data.students.classData || {}).map(v => v.f);
+
+  if (g_classChart) {
+    g_classChart.data.labels = clsLabels; g_classChart.data.datasets[0].data = clsMale; g_classChart.data.datasets[1].data = clsFemale; g_classChart.update('none');
+  } else {
+    g_classChart = new Chart($('classChart'), {
+      type: 'bar',
+      data: { labels: clsLabels, datasets: [{ label: 'Male', data: clsMale, backgroundColor: '#00a65a' }, { label: 'Female', data: clsFemale, backgroundColor: '#f39c12' }] },
+      options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true } } }
+    });
+  }
+  if (window.lucide) lucide.createIcons();
+}
+
+async function syncDashboardData() {
+  if (!supabaseClient) return;
+  setSyncState(true);
+  try {
+    const freshData = await fetchAndProcessViewerDirect();
+    try { localStorage.setItem(VIEWER_CACHE_KEY, JSON.stringify(freshData)); } catch (_) {}
+    render(freshData);
+    setSyncState(false, freshData.syncedAt);
+    await logActivity('SYNC', 'Viewer Dashboard', 'Refreshed viewer dashboard data');
+  } catch (err) {
+    console.error('Sync error:', err);
+    setSyncState(false, 'Cached');
+  } finally {
+    $('dashLoader').classList.add('hidden');
+  }
+}
+
+async function startDashboardLifecycle() {
+  let hasCache = false;
+  try {
+    const c = JSON.parse(localStorage.getItem(VIEWER_CACHE_KEY) || 'null');
+    if (c && c.students) { render(c); hasCache = true; }
+  } catch (_) {}
+  if (!hasCache) $('dashLoader').classList.remove('hidden');
+  await syncDashboardData();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (window.lucide) lucide.createIcons();
+  resolveCloudConfigAndStart();
+});
+</script>
+</body>
+</html>
