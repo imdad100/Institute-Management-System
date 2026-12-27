@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guardian Entry — IMS V2.0</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <style>
+    :root { --psa-primary: #3c8dbc; --psa-primary-hover: #367fa9; --psa-accent: #00a65a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Source Sans 3', 'Source Sans Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; background: #ecf0f5; color: #333333; font-size: 13.5px; }
+
+    .bisep-box { background: #ffffff; border: 1px solid #d2d6de; border-top: 3px solid var(--psa-primary); border-radius: 3px; box-shadow: 0 1px 1px rgba(0,0,0,0.08); }
+    .bisep-box-success { border-top-color: #00a65a !important; }
+    .bisep-box-warning { border-top-color: #f39c12 !important; }
+    .bisep-box-danger  { border-top-color: #dd4b39 !important; }
+    .bisep-box-info    { border-top-color: #00c0ef !important; }
+    .bisep-box-header { background: #ffffff; color: #333333; border-bottom: 1px solid #f0f0f0; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    .bisep-ig { display: flex; align-items: stretch; width: 100%; position: relative; }
+    .bisep-ig-addon { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; padding: 0 9px; background: #f9fafc; color: #555; border: 1px solid #d2d6de; border-right: 0; border-radius: 2px 0 0 2px; flex-shrink: 0; }
+    .bisep-ig > input, .bisep-ig > select { border-radius: 0 2px 2px 0 !important; flex: 1 1 0%; min-width: 0; width: 100%; }
+    input:not([type="checkbox"]), select { border: 1px solid #d2d6de !important; border-radius: 2px !important; box-shadow: none !important; color: #333; }
+    input:not([type="checkbox"]):focus, select:focus { outline: none !important; border-color: var(--psa-primary) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--psa-primary) 18%, transparent) !important; }
+    input[readonly] { background: #f4f6f9 !important; }
+
+    .bisep-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .bisep-table thead th { background: #f9fafc; color: #333; font-weight: 700; border: 1px solid #e5e7eb; padding: 9px 10px; }
+    .bisep-table tbody td { border: 1px solid #e5e7eb; padding: 8px 10px; vertical-align: middle; }
+    .bisep-table tbody tr:hover { background: #f5f9fc; }
+
+    .psa-btn-primary { background: var(--psa-primary); color: #fff; border-radius: 2px; transition: background .15s; }
+    .psa-btn-primary:hover:not(:disabled) { background: var(--psa-primary-hover); }
+
+    #print-section { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body > *:not(#print-section) { display: none !important; }
+      #print-section { display: block !important; background: #fff; color: #000; padding: 10px; font-family: Arial, sans-serif; }
+      #print-section table, #print-section th, #print-section td { border: 1px solid #000 !important; border-collapse: collapse !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-5 space-y-5">
+
+  <!-- LOADER -->
+  <div id="loader" class="fixed inset-0 z-[120] hidden bg-slate-900/55 backdrop-blur-[1px] flex items-center justify-center">
+    <div class="bg-white rounded-[3px] p-5 shadow-2xl flex flex-col items-center gap-3 border border-slate-300">
+      <div class="relative w-14 h-14 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border-4 border-sky-100 border-t-[#3c8dbc] animate-spin"></div>
+        <div class="w-9 h-9 rounded-full bg-[#3c8dbc] text-white font-black text-xs flex items-center justify-center">IMS</div>
+      </div>
+      <div id="loaderText" class="text-sm font-bold text-slate-700">Please wait...</div>
+    </div>
+  </div>
+
+  <!-- ACCESS DENIED -->
+  <div id="accessDeniedView" class="hidden max-w-lg mx-auto mt-16 bisep-box bisep-box-danger p-8 text-center space-y-3">
+    <i data-lucide="lock" class="w-12 h-12 text-[#dd4b39] mx-auto"></i>
+    <h2 class="text-xl font-bold text-[#dd4b39]">Access Denied</h2>
+    <p class="text-sm text-slate-600">You do not have View permission for Guardian Entry.</p>
+  </div>
+
+  <!-- MAIN UI -->
+  <div id="mainUI" class="space-y-5">
+
+    <!-- HEADER BAR -->
+    <div class="bisep-box px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-[2px] flex items-center justify-center text-white" style="background: var(--psa-primary);">
+          <i data-lucide="users" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold text-slate-800 leading-tight">Guardian Entry Management</h1>
+          <p class="text-xs text-slate-500">Search guardians, link active students, manage portal passwords &amp; send WhatsApp credentials</p>
+        </div>
+      </div>
+      <button type="button" data-perm="add" onclick="openGuardianModal(true)" class="psa-btn-primary px-4 py-2 text-xs sm:text-[13px] font-semibold inline-flex items-center gap-1.5">
+        <i data-lucide="user-plus" class="w-4 h-4"></i> Add New Guardian
+      </button>
+    </div>
+
+    <!-- SEARCH BOX -->
+    <section class="bisep-box bisep-box-info">
+      <div class="bisep-box-header">
+        <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="search" class="w-4 h-4 text-[#00c0ef]"></i> Search Guardian Records</h3>
+        <span class="text-xs text-slate-500">Type in any box and press <b>ENTER</b></span>
+      </div>
+      <div class="p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-bold mb-1">Search By Name</label>
+          <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="user" class="w-4 h-4"></i></span><input id="searchName" type="text" placeholder="Enter Name & press Enter" onkeydown="handleSearchKey(event, 'name')" class="px-3 py-2 text-sm" /></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Search By CNIC</label>
+          <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="credit-card" class="w-4 h-4"></i></span><input id="searchCNIC" type="text" placeholder="12345-1234567-1 & Enter" oninput="formatCNIC(this)" onkeydown="handleSearchKey(event, 'cnic')" class="px-3 py-2 text-sm font-mono" /></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1 text-[#3c8dbc]">Search By Student ID</label>
+          <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="hash" class="w-4 h-4 text-[#3c8dbc]"></i></span><input id="searchStudID" type="number" placeholder="Enter Student ID & press Enter" onkeydown="handleSearchKey(event, 'id')" class="px-3 py-2 text-sm" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS TABLE -->
+    <section class="bisep-box overflow-hidden">
+      <div class="bisep-box-header">
+        <h3 class="text-sm font-bold flex items-center gap-2"><i data-lucide="list" class="w-4 h-4 text-[#3c8dbc]"></i> Guardian Directory</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="bisep-table text-left">
+          <thead>
+            <tr>
+              <th class="w-12 text-center">S.No</th>
+              <th>Guardian Name</th>
+              <th>CNIC</th>
+              <th>Contact</th>
+              <th class="text-center">Status</th>
+              <th>Related Students (ID - Name - Father - Class - Status)</th>
+              <th class="text-center w-44">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="guardian_table_body">
+            <tr><td colspan="7" class="text-center text-slate-400 py-10">Enter a search value above and press <b>ENTER</b> to load guardian records...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ADD / EDIT GUARDIAN MODAL -->
+  <div id="guardianModal" class="fixed inset-0 z-[90] hidden bg-slate-900/60 flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white w-full max-w-4xl rounded-[3px] border border-slate-300 shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="px-5 py-3 text-white flex justify-between items-center" style="background: var(--psa-primary);">
+        <h3 id="modalTitle" class="font-bold text-base flex items-center gap-2"><i data-lucide="user-plus" class="w-5 h-5"></i> Guardian Entry</h3>
+        <button type="button" onclick="closeGuardianModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4 bg-[#ecf0f5] flex-1">
+        <input type="hidden" id="oldCNIC" />
+
+        <div class="bisep-box bisep-box-success p-4 space-y-3">
+          <h4 class="text-sm font-bold text-slate-700 border-b border-slate-200 pb-2 flex items-center gap-2"><i data-lucide="user-circle" class="w-4 h-4 text-[#00a65a]"></i> Guardian Information</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div><label class="block text-xs font-bold mb-1">Guardian CNIC *</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="credit-card" class="w-4 h-4"></i></span><input id="gCNIC" type="text" maxlength="15" oninput="formatCNIC(this)" placeholder="00000-0000000-0" class="px-3 py-2 text-sm font-mono" /></div></div>
+            <div><label class="block text-xs font-bold mb-1">Guardian Name *</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="user" class="w-4 h-4"></i></span><input id="gName" type="text" placeholder="Full Name" class="px-3 py-2 text-sm" /></div></div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div><label class="block text-xs font-bold mb-1">Contact No</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="phone" class="w-4 h-4"></i></span><input id="gContact" type="text" class="px-3 py-2 text-sm" /></div></div>
+            <div><label class="block text-xs font-bold mb-1">WhatsApp No</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="message-circle" class="w-4 h-4 text-[#00a65a]"></i></span><input id="gWhatsApp" type="text" class="px-3 py-2 text-sm" /></div></div>
+            <div><label class="block text-xs font-bold mb-1">Status</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="flag" class="w-4 h-4"></i></span><select id="gStatus" class="px-3 py-2 text-sm bg-white"><option>Active</option><option>De-Active</option></select></div></div>
+          </div>
+          <div><label class="block text-xs font-bold mb-1">Current Address</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="map-pin" class="w-4 h-4"></i></span><input id="gCurr" type="text" class="px-3 py-2 text-sm" /></div></div>
+          <div><label class="block text-xs font-bold mb-1">Permanent Address</label><div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="home" class="w-4 h-4"></i></span><input id="gPerm" type="text" class="px-3 py-2 text-sm" /></div></div>
+          <div class="max-w-sm">
+            <label class="block text-xs font-bold mb-1">Password (For Parent App)</label>
+            <div class="bisep-ig relative">
+              <span class="bisep-ig-addon"><i data-lucide="key-round" class="w-4 h-4"></i></span>
+              <input id="gPass" type="password" class="pl-3 pr-9 py-2 text-sm" />
+              <button type="button" onclick="togglePass()" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"><i id="passIcon" data-lucide="eye" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bisep-box bisep-box-info p-4 space-y-3">
+          <h4 class="text-sm font-bold text-slate-700 border-b border-slate-200 pb-2 flex items-center gap-2"><i data-lucide="graduation-cap" class="w-4 h-4 text-[#00c0ef]"></i> Related Students &amp; Portal Passwords</h4>
+          <div class="flex flex-wrap sm:flex-nowrap gap-2">
+            <div class="bisep-ig"><span class="bisep-ig-addon"><i data-lucide="hash" class="w-4 h-4"></i></span><input id="newStudID" type="number" placeholder="Enter Active Student ID" class="px-3 py-2 text-sm" /></div>
+            <button type="button" onclick="addStudentToList()" class="px-4 py-2 rounded-[2px] bg-[#00a65a] hover:bg-[#008d4c] text-white text-xs font-bold whitespace-nowrap inline-flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> Add Student
+            </button>
+          </div>
+          <div id="studentListContainer" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 bg-white border-t border-slate-200 flex justify-end gap-2">
+        <button type="button" onclick="closeGuardianModal()" class="px-4 py-2 rounded-[2px] text-xs font-semibold bg-[#f4f4f4] border border-[#ddd]">Close</button>
+        <button type="button" id="btnSaveGuardian" onclick="saveRecord()" class="psa-btn-primary px-5 py-2 text-xs font-bold inline-flex items-center gap-1.5">
+          <i data-lucide="save" class="w-4 h-4"></i> Save / Update Record
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP MODAL -->
+  <div id="waModal" class="fixed inset-0 z-[100] hidden bg-slate-900/60 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-[3px] border border-slate-300 shadow-2xl overflow-hidden">
+      <div class="px-4 py-3 bg-[#00a65a] text-white flex justify-between items-center">
+        <h3 class="font-bold text-sm flex items-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> Send WhatsApp Notification</h3>
+        <button type="button" onclick="closeWaModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-3 text-center">
+        <p id="waModalHeading" class="font-bold text-[#00a65a] text-sm">Record Saved! Send App Details to Guardian?</p>
+        <div id="waPhoneDisplay" class="text-xs font-mono font-bold text-slate-600 bg-[#f9fafc] border p-2"></div>
+        <button type="button" onclick="sendGuardianViaApi()" class="w-full py-2.5 rounded-[2px] bg-[#00a65a] hover:bg-[#008d4c] text-white font-bold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i> Send Direct via WhatsApp API
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <a id="waDesktop" href="#" target="_blank" class="py-2 rounded-[2px] border border-[#00a65a] text-[#00a65a] font-semibold text-xs flex items-center justify-center gap-1.5"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Desktop / App</a>
+          <a id="waWeb" href="#" target="_blank" class="py-2 rounded-[2px] border border-[#3c8dbc] text-[#3c8dbc] font-semibold text-xs flex items-center justify-center gap-1.5"><i data-lucide="globe" class="w-3.5 h-3.5"></i> WhatsApp Web</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRINT AREA -->
+  <div id="print-section"></div>
+
+<script>
+const BOOTSTRAP_DB = {
+  url: 'https://mhbsvgqmwcsttqkzdmjc.supabase.co',
+  key: 'sb_publishable_IMYB4RCSNqQS44h8NHftxQ_2Cu-xBpC'
+};
+const WASENDER_ENDPOINT = 'https://www.wasenderapi.com/api/send-message';
+const CACHE_KEY = 'GUARDIAN_ENTRY_BISEP_INIT_V1';
+
+const THEMES = {
+  'bisep-blue':    { primary: '#3c8dbc', hover: '#367fa9', accent: '#00a65a' },
+  'psa-emerald':   { primary: '#00a65a', hover: '#008d4c', accent: '#00c0ef' },
+  'royal-navy':    { primary: '#1d4ed8', hover: '#1e40af', accent: '#3b82f6' },
+  'slate-gold':    { primary: '#b45309', hover: '#92400e', accent: '#f39c12' },
+  'crimson-sport': { primary: '#dd4b39', hover: '#c23321', accent: '#f39c12' }
+};
+
+let supabaseClient = null, g_cloudConfig = null, g_inst = {}, g_appLink = 'Link not available';
+let g_currentStudents = [], g_loadedGuardians = [], g_lastSearchType = '', g_lastSearchValue = '';
+let g_userName = 'Unknown User', g_isEditMode = false, g_waPending = null;
+let formPerms = readPerms();
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+const showLoader = (t = 'Please wait...') => { $('loaderText').textContent = t; $('loader').classList.remove('hidden'); };
+const hideLoader = () => $('loader').classList.add('hidden');
+
+function applyTheme(n) {
+  const t = THEMES[n] || THEMES['bisep-blue'];
+  document.documentElement.style.setProperty('--psa-primary', t.primary);
+  document.documentElement.style.setProperty('--psa-primary-hover', t.hover);
+  document.documentElement.style.setProperty('--psa-accent', t.accent);
+}
+applyTheme(localStorage.getItem('ims_psa_theme') || 'bisep-blue');
+
+function readPerms() {
+  const qs = new URLSearchParams(window.location.search);
+  let sh = {}; try { sh = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || '{}'); } catch (_) {}
+  if (qs.has('canView') || qs.has('canAdd') || qs.has('canEdit')) {
+    return { canView: qs.get('canView') !== '0', canAdd: qs.get('canAdd') !== '0', canEdit: qs.get('canEdit') !== '0', canDelete: qs.get('canDelete') !== '0', canPrint: qs.get('canPrint') !== '0' };
+  }
+  if (sh.activePerms) return { ...sh.activePerms };
+  return { canView: true, canAdd: true, canEdit: true, canDelete: true, canPrint: true };
+}
+
+function enforcePerms() {
+  $('mainUI').classList.toggle('hidden', !formPerms.canView);
+  $('accessDeniedView').classList.toggle('hidden', formPerms.canView);
+  document.querySelectorAll('[data-perm="add"]').forEach(el => el.style.display = formPerms.canAdd ? 'inline-flex' : 'none');
+  document.querySelectorAll('[data-perm="edit"]').forEach(el => el.style.display = formPerms.canEdit ? 'inline-flex' : 'none');
+  document.querySelectorAll('[data-perm="print"]').forEach(el => el.style.display = formPerms.canPrint ? 'inline-flex' : 'none');
+}
+
+async function logActivity(actionType, recordRef, details) {
+  if (!supabaseClient) return;
+  try {
+    const sh = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || '{}');
+    const qs = new URLSearchParams(window.location.search);
+    const u = sh.user || { email: qs.get('userEmail') || g_userName };
+    if (!u.email) return;
+    const ua = navigator.userAgent || '';
+    await supabaseClient.from('ims_user_logs').insert({
+      user_id: u.id || null, user_name: u.name || g_userName, user_email: u.email, user_role: u.role || null,
+      module_name: 'Guardian Entry', action_type: actionType,
+      record_ref: recordRef ? String(recordRef) : null, details: details ? String(details) : null,
+      browser_info: ua.includes('Edg/') ? 'Edge' : ua.includes('Chrome/') ? 'Chrome' : ua.includes('Firefox/') ? 'Firefox' : 'Browser',
+      device_info: /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : 'Desktop'
+    });
+  } catch (_) {}
+}
+
+function resolveStorageUrl(val) {
+  if (!val) return '';
+  const s = String(val).trim();
+  if (!s) return '';
+  if (s.includes('drive.google.com')) {
+    const m = s.match(/id=([a-zA-Z0-9_-]{20,})/) || s.match(/\/d\/([a-zA-Z0-9_-]{20,})/);
+    if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1000`;
+  }
+  if (/^https?:\/\//i.test(s)) return s;
+  const base = g_cloudConfig?.institution_data_url || 'Institution Data';
+  const clean = s.replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
+  return /^https?:\/\//i.test(base) ? `${base.replace(/\/+$/, '')}/${clean}` : `${String(g_cloudConfig?.storage_url || '').replace(/\/+$/, '')}/storage/v1/object/public/${encodeURIComponent(base)}/${clean}`;
+}
+
+async function initCloudAndData() {
+  enforcePerms();
+  if (!formPerms.canView) { if (window.lucide) lucide.createIcons(); return; }
+
+  let sh = {}; try { sh = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || '{}'); } catch (_) {}
+  if (sh.user?.name) g_userName = sh.user.name;
+  else { const qs = new URLSearchParams(window.location.search); if (qs.get('userEmail')) g_userName = qs.get('userEmail'); }
+
+  if (sh.cloudConfig?.storage_url && sh.cloudConfig?.api_key) {
+    g_cloudConfig = sh.cloudConfig;
+    supabaseClient = window.supabase.createClient(g_cloudConfig.storage_url.replace(/\/+$/, ''), g_cloudConfig.api_key);
+  } else {
+    try {
+      const tmp = window.supabase.createClient(BOOTSTRAP_DB.url, BOOTSTRAP_DB.key);
+      const { data } = await tmp.from('cloud_storage_config').select('*').eq('id', 1).eq('is_active', true).single();
+      g_cloudConfig = data || { storage_url: BOOTSTRAP_DB.url, api_key: BOOTSTRAP_DB.key };
+    } catch (_) {
+      g_cloudConfig = { storage_url: BOOTSTRAP_DB.url, api_key: BOOTSTRAP_DB.key };
+    }
+    supabaseClient = window.supabase.createClient(g_cloudConfig.storage_url.replace(/\/+$/, ''), g_cloudConfig.api_key);
+  }
+
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    if (cached) { g_inst = cached.institute || {}; g_appLink = cached.appLink || g_appLink; }
+  } catch (_) {}
+
+  try {
+    const [resInst, resLink] = await Promise.all([
+      supabaseClient.from('Institute_Data').select('*').order('id', { ascending: true }).limit(1),
+      supabaseClient.from('Parent_App_Link').select('Link').limit(1)
+    ]);
+    if (resInst.data?.length) {
+      const r = resInst.data[0];
+      g_inst = { name: r.instituteName, address: r.address, phone: r.phone, whatsapp: r.whatsapp, waToken: r.waToken ? String(r.waToken).trim() : '', email: r.email, boardReg: r.boardRegNo, psraReg: r.psraRegNo, logo: resolveStorageUrl(r.schoolLogo) };
+    }
+    if (resLink.data?.length && resLink.data[0].Link) g_appLink = resLink.data[0].Link;
+    localStorage.setItem(CACHE_KEY, JSON.stringify({ institute: g_inst, appLink: g_appLink }));
+  } catch (_) {}
+
+  logActivity('VIEW', 'Guardian Entry', 'Opened Guardian Entry form');
+  if (window.lucide) lucide.createIcons();
+}
+
+window.addEventListener('message', e => {
+  if (!e.data) return;
+  if (e.data.type === 'IMS_THEME_CHANGE' && e.data.theme) applyTheme(e.data.theme);
+  if (e.data.type === 'IMS_CONTEXT_SYNC' && e.data.permissions) {
+    formPerms = { canView: !!e.data.permissions.canView, canAdd: !!e.data.permissions.canAdd, canEdit: !!e.data.permissions.canEdit, canDelete: !!e.data.permissions.canDelete, canPrint: !!e.data.permissions.canPrint };
+    enforcePerms();
+  }
+});
+
+function formatCNIC(input) {
+  let v = input.value.replace(/\D/g, '').slice(0, 13);
+  if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5);
+  if (v.length > 13) v = v.slice(0, 13) + '-' + v.slice(13);
+  input.value = v;
+}
+
+function togglePass() {
+  const x = $('gPass'), i = $('passIcon');
+  const show = x.type === 'password';
+  x.type = show ? 'text' : 'password';
+  i.setAttribute('data-lucide', show ? 'eye-off' : 'eye');
+  if (window.lucide) lucide.createIcons();
+}
+function toggleStudentPass(idx) {
+  const x = $('sPass_' + idx), i = $('sPassIcon_' + idx); if (!x) return;
+  const show = x.type === 'password';
+  x.type = show ? 'text' : 'password';
+  if (i) { i.setAttribute('data-lucide', show ? 'eye-off' : 'eye'); if (window.lucide) lucide.createIcons(); }
+}
+
+function handleSearchKey(e, type) {
+  if (e.key !== 'Enter') return;
+  const val = e.target.value.trim();
+  if (!val) return;
+  if (type !== 'name') $('searchName').value = '';
+  if (type !== 'cnic') $('searchCNIC').value = '';
+  if (type !== 'id') $('searchStudID').value = '';
+  performSearch(type, val);
+}
+
+async function performSearch(type, value) {
+  const sv = String(value || '').toLowerCase().trim();
+  if (!sv) return renderTable([]);
+  showLoader('Searching...');
+  g_lastSearchType = type; g_lastSearchValue = value;
+  try {
+    let q = supabaseClient.from('Guardian_Details').select('cnic');
+    if (type === 'id') { if (isNaN(Number(sv))) { hideLoader(); return renderTable([]); } q = q.eq('studentID', Number(sv)); }
+    else if (type === 'cnic') q = q.ilike('cnic', `%${sv}%`);
+    else q = q.ilike('guardianName', `%${sv}%`);
+
+    const { data: gData, error: gErr } = await q;
+    if (gErr) throw gErr;
+    const cnics = [...new Set((gData || []).map(r => r.cnic && String(r.cnic).trim()).filter(Boolean))];
+    if (!cnics.length) { hideLoader(); return renderTable([]); }
+
+    let allG = [];
+    for (let i = 0; i < cnics.length; i += 100) {
+      const { data: ch, error } = await supabaseClient.from('Guardian_Details').select('*').in('cnic', cnics.slice(i, i + 100));
+      if (error) throw error;
+      allG = allG.concat(ch || []);
+    }
+
+    const sids = [...new Set(allG.map(r => Number(r.studentID)).filter(n => !isNaN(n) && n > 0))];
+    const studMap = {};
+    for (let i = 0; i < sids.length; i += 100) {
+      const { data: sd } = await supabaseClient.from('Student _Enrollment').select('id,studentID,studentName,fatherName,class,section,status').in('studentID', sids.slice(i, i + 100)).order('id', { ascending: true });
+      (sd || []).forEach(s => { studMap[String(s.studentID)] = { name: s.studentName, fatherName: s.fatherName, class: s.class, sec: s.section, status: s.status || 'Active' }; });
+    }
+
+    const map = {};
+    allG.forEach(r => {
+      const cnic = String(r.cnic).trim();
+      if (!map[cnic]) map[cnic] = { cnic, name: r.guardianName || '', currAdd: r.currentAddres || '', permAdd: r.permanentAddress || '', contact: r.contactNo || '', whatsapp: r.whatsAppNo || '', password: r.password || '', status: r.Status || 'Active', students: [] };
+      const sid = String(r.studentID);
+      if (!map[cnic].students.some(st => st.id === sid)) {
+        const si = studMap[sid] || { name: 'Unknown', fatherName: '', class: '-', sec: '-', status: 'Unknown' };
+        map[cnic].students.push({ id: sid, ...si });
+      }
+    });
+
+    g_loadedGuardians = Object.values(map).map(g => ({ ...g, students: g.students.sort((a, b) => Number(a.id) - Number(b.id)) })).sort((a, b) => a.name.localeCompare(b.name));
+    renderTable(g_loadedGuardians);
+  } catch (err) { Swal.fire('Error', err.message, 'error'); } finally { hideLoader(); }
+}
+
+function renderTable(data) {
+  if (!data || !data.length) {
+    $('guardian_table_body').innerHTML = '<tr><td colspan="7" class="text-center text-slate-400 py-8 font-semibold">No records found matching your search.</td></tr>';
+    return;
+  }
+  $('guardian_table_body').innerHTML = data.map((g, i) => {
+    const sList = g.students.map(s => {
+      const badge = s.status === 'Active' ? '<span class="text-[#00a65a] font-bold">(Active)</span>' : '<span class="text-[#dd4b39] font-bold">(Inactive)</span>';
+      const hl = (g_lastSearchType === 'id' && s.id == g_lastSearchValue) ? 'bg-amber-100 px-1 rounded' : '';
+      return `<div class="${hl} text-xs"><b>${esc(s.id)}</b> - ${esc(s.name)} (${esc(s.fatherName)}) - ${esc(s.class)} ${badge}</div>`;
+    }).join('');
+    const stBadge = g.status === 'Active' ? '<span class="px-2 py-0.5 bg-[#00a65a] text-white text-[11px] font-bold rounded-[2px]">Active</span>' : '<span class="px-2 py-0.5 bg-[#dd4b39] text-white text-[11px] font-bold rounded-[2px]">De-Active</span>';
+    return `
+      <tr>
+        <td class="text-center font-bold">${i + 1}</td>
+        <td class="font-bold text-[#00a65a] uppercase">${esc(g.name)}</td>
+        <td class="font-mono whitespace-nowrap">${esc(g.cnic)}</td>
+        <td class="whitespace-nowrap">${esc(g.contact)}</td>
+        <td class="text-center">${stBadge}</td>
+        <td>${sList}</td>
+        <td class="text-center whitespace-nowrap space-x-1">
+          <button type="button" onclick="sendRowWaByIndex(${i})" title="WhatsApp" class="px-2 py-1 bg-[#00a65a] text-white rounded-[2px] text-xs font-bold">WA</button>
+          ${formPerms.canEdit ? `<button type="button" onclick="editRowByIndex(${i})" class="px-2 py-1 bg-[#3c8dbc] text-white rounded-[2px] text-xs font-bold">Edit</button>` : ''}
+          ${formPerms.canPrint ? `<button type="button" onclick="printRowByIndex(${i})" class="px-2 py-1 bg-[#222d32] text-white rounded-[2px] text-xs font-bold">Print</button>` : ''}
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+function openGuardianModal(isNew) {
+  if (isNew && !formPerms.canAdd) return Swal.fire('Access Denied', 'No Add permission.', 'error');
+  g_isEditMode = !isNew;
+  g_currentStudents = [];
+  if (isNew) {
+    $('modalTitle').innerHTML = '<i data-lucide="user-plus" class="w-5 h-5"></i> Add New Guardian';
+    ['oldCNIC','gName','gCNIC','gContact','gWhatsApp','gCurr','gPerm','gPass'].forEach(id => $(id).value = '');
+    $('gStatus').value = 'Active';
+    renderStudentList();
+    $('guardianModal').classList.remove('hidden');
+    if (window.lucide) lucide.createIcons();
+  }
+}
+const closeGuardianModal = () => $('guardianModal').classList.add('hidden');
+const closeWaModal = () => $('waModal').classList.add('hidden');
+
+async function fetchStudentAccountPasswords(arr) {
+  const sids = arr.map(s => Number(s.id)).filter(n => !isNaN(n));
+  if (!sids.length) return;
+  const { data } = await supabaseClient.from('Student_Accounts').select('id,student_id,password').in('student_id', sids);
+  const m = {}; (data || []).forEach(a => { m[String(a.student_id)] = a; });
+  arr.forEach(s => { const a = m[String(s.id)]; s.password = a?.password || '1234'; s.accountId = a?.id || null; });
+}
+
+async function editRowByIndex(idx) {
+  if (!formPerms.canEdit) return Swal.fire('Access Denied', 'No Edit permission.', 'error');
+  const g = g_loadedGuardians[idx]; if (!g) return;
+  g_isEditMode = true;
+  $('modalTitle').innerHTML = '<i data-lucide="pencil" class="w-5 h-5"></i> Edit Guardian';
+  $('oldCNIC').value = g.cnic; $('gName').value = g.name; $('gCNIC').value = g.cnic;
+  $('gContact').value = g.contact; $('gWhatsApp').value = g.whatsapp;
+  $('gCurr').value = g.currAdd; $('gPerm').value = g.permAdd; $('gPass').value = g.password; $('gStatus').value = g.status;
+  g_currentStudents = JSON.parse(JSON.stringify(g.students || []));
+  if (g_currentStudents.length) { showLoader('Loading Accounts...'); await fetchStudentAccountPasswords(g_currentStudents); hideLoader(); }
+  renderStudentList();
+  $('guardianModal').classList.remove('hidden');
+  if (window.lucide) lucide.createIcons();
+}
+
+function renderStudentList() {
+  if (!g_currentStudents.length) { $('studentListContainer').innerHTML = '<div class="text-center text-slate-400 text-xs py-3">No students linked. Add via Student ID above.</div>'; return; }
+  $('studentListContainer').innerHTML = g_currentStudents.map((s, idx) => `
+    <div class="p-2.5 bg-[#f9fafc] border border-[#d2d6de] flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div><b>ID: ${esc(s.id)}</b> — <b>${esc(s.name)}</b> <span class="text-slate-500">(s/o ${esc(s.fatherName)})</span> <span class="px-1.5 py-0.5 bg-slate-200 font-bold">${esc(s.class)}-${esc(s.sec)}</span></div>
+      <div class="flex items-center gap-2">
+        <div class="bisep-ig w-44">
+          <span class="bisep-ig-addon"><i data-lucide="key" class="w-3.5 h-3.5 text-[#00a65a]"></i></span>
+          <input id="sPass_${idx}" type="password" value="${esc(s.password || '1234')}" oninput="g_currentStudents[${idx}].password=this.value" class="px-2 py-1 text-xs" />
+          <button type="button" onclick="toggleStudentPass(${idx})" class="px-2 border border-l-0 border-[#d2d6de] bg-white"><i id="sPassIcon_${idx}" data-lucide="eye" class="w-3.5 h-3.5"></i></button>
+        </div>
+        <button type="button" onclick="g_currentStudents.splice(${idx},1); renderStudentList();" class="p-1.5 bg-[#dd4b39] text-white rounded-[2px]"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+      </div>
+    </div>`).join('');
+  if (window.lucide) lucide.createIcons();
+}
+
+async function addStudentToList() {
+  const id = $('newStudID').value.trim();
+  const curCNIC = $('gCNIC').value.trim();
+  if (!id || isNaN(Number(id))) return Swal.fire('Wait', 'Enter valid numeric Student ID.', 'warning');
+  if (g_currentStudents.some(s => String(s.id) === id)) return Swal.fire('Info', 'Student already in list.', 'info');
+  showLoader('Checking Student...');
+  try {
+    const sid = Number(id);
+    const [sRes, gRes, aRes] = await Promise.all([
+      supabaseClient.from('Student _Enrollment').select('*').eq('studentID', sid).order('id', { ascending: false }).limit(1),
+      supabaseClient.from('Guardian_Details').select('cnic,guardianName').eq('studentID', sid).limit(1),
+      supabaseClient.from('Student_Accounts').select('id,password').eq('student_id', sid).limit(1)
+    ]);
+    if (!sRes.data?.length) return Swal.fire('Not Found', 'Student ID not found.', 'error');
+    const st = sRes.data[0];
+    if (st.status !== 'Active') return Swal.fire('Not Active', `Student status is ${st.status}.`, 'error');
+    if (gRes.data?.length) {
+      const rc = String(gRes.data[0].cnic || '').trim();
+      const cmp = ($('oldCNIC').value || curCNIC || '').trim();
+      if (rc !== curCNIC && rc !== cmp) return Swal.fire('Conflict', `Already linked with ${gRes.data[0].guardianName} (${rc}).`, 'error');
+    }
+    g_currentStudents.push({ id: String(st.studentID), name: st.studentName, fatherName: st.fatherName, class: st.class, sec: st.section, status: st.status, password: aRes.data?.[0]?.password || '1234', accountId: aRes.data?.[0]?.id || null });
+    renderStudentList(); $('newStudID').value = '';
+  } catch (err) { Swal.fire('Error', err.message, 'error'); } finally { hideLoader(); }
+}
+
+async function saveRecord() {
+  if (g_isEditMode && !formPerms.canEdit) return Swal.fire('Access Denied', 'No Edit permission.', 'error');
+  if (!g_isEditMode && !formPerms.canAdd) return Swal.fire('Access Denied', 'No Add permission.', 'error');
+
+  const name = $('gName').value.trim(), cnic = $('gCNIC').value.trim(), phone = $('gWhatsApp').value.trim(), password = $('gPass').value.trim(), status = $('gStatus').value;
+  if (!name || !cnic) return Swal.fire('Error', 'Name and CNIC are required.', 'error');
+  if (!g_currentStudents.length) return Swal.fire('Wait', 'Link at least one student.', 'warning');
+
+  const ok = await Swal.fire({ title: 'Confirm Save?', text: 'This will update records for all linked students and their portal accounts.', icon: 'question', showCancelButton: true });
+  if (!ok.isConfirmed) return;
+
+  showLoader('Saving Guardian...');
+  try {
+    const oldCNIC = $('oldCNIC').value.trim(), ts = new Date().toISOString();
+    if (oldCNIC !== cnic) {
+      const { data: chk } = await supabaseClient.from('Guardian_Details').select('guardianName').eq('cnic', cnic).limit(1);
+      if (chk?.length) { hideLoader(); return Swal.fire('Duplicate CNIC', `Already registered against [${chk[0].guardianName}].`, 'error'); }
+    }
+    if (oldCNIC) await supabaseClient.from('Guardian_Details').delete().eq('cnic', oldCNIC);
+
+    const baseId = Date.now();
+    const rows = g_currentStudents.map((s, idx) => ({
+      id: baseId + idx, studentID: Number(s.id), guardianName: name, cnic,
+      currentAddres: $('gCurr').value, permanentAddress: $('gPerm').value, contactNo: $('gContact').value, whatsAppNo: phone,
+      savedBy: g_userName, savedDateTime: ts, password, Status: status
+    }));
+    const { error: iErr } = await supabaseClient.from('Guardian_Details').insert(rows);
+    if (iErr) throw iErr;
+
+    for (let i = 0; i < g_currentStudents.length; i++) {
+      const st = g_currentStudents[i], sNum = Number(st.id), stPass = (st.password || '1234').trim();
+      const { data: ac } = await supabaseClient.from('Student_Accounts').select('id').eq('student_id', sNum).limit(1);
+      if (ac?.length) await supabaseClient.from('Student_Accounts').update({ password: stPass }).eq('id', ac[0].id);
+      else await supabaseClient.from('Student_Accounts').insert({ id: baseId + 1000 + i, student_id: sNum, password: stPass, created_at: ts });
+    }
+
+    await logActivity(g_isEditMode ? 'UPDATE' : 'INSERT', cnic, `${g_isEditMode ? 'Updated' : 'Added'} guardian ${name} (${g_currentStudents.length} students)`);
+    closeGuardianModal();
+    if (g_lastSearchType && g_lastSearchValue) performSearch(g_lastSearchType, g_lastSearchValue);
+
+    if (status === 'Active') {
+      $('waModalHeading').textContent = 'Record Saved! Send App Details to Guardian?';
+      showWhatsAppModal(cnic, password, name, phone, g_currentStudents);
+    } else Swal.fire('Success', 'Record saved successfully.', 'success');
+  } catch (err) { Swal.fire('Error', err.message, 'error'); } finally { hideLoader(); }
+}
+
+async function sendRowWaByIndex(idx) {
+  const g = g_loadedGuardians[idx]; if (!g) return;
+  const copy = JSON.parse(JSON.stringify(g.students || []));
+  if (copy.length) { showLoader('Loading...'); await fetchStudentAccountPasswords(copy); hideLoader(); }
+  $('waModalHeading').textContent = `Send App & Portal Details to ${g.name}?`;
+  showWhatsAppModal(g.cnic, g.password, g.name, g.whatsapp || g.contact || '', copy);
+}
+
+function showWhatsAppModal(cnic, password, name, phone, students) {
+  let stTxt = '';
+  if (students?.length) {
+    stTxt = '\n━━━━━━━━━━━━━━━━━━━━\n*طلباء لاگ ان تفصیلات (Student Portal / App):*\n\n' +
+      students.map(s => `طالب علم: ${s.name}\nUser ID: ${s.id}\nPassword: ${s.password || '1234'}\n`).join('\n') +
+      '\nنوٹ: بائی ڈیفالٹ پاسورڈ 1234 ہے، لاگ ان کے بعد تبدیل کیا جا سکتا ہے۔\n━━━━━━━━━━━━━━━━━━━━\n\n';
+  }
+  const msg = `معزز سرپرست ${name}! پیرنٹ ایپ اور سٹوڈنٹ پورٹل کے لیے آپ کی رجسٹریشن مکمل ہو چکی ہے۔\n\n*گارڈین لاگ ان:*\nUser Name: *${cnic}*\nPassword: *${password}*\n${stTxt}لنک: ${g_appLink}\n\nRegards:\n${g_inst.name || 'School Admin'}`;
+  let cp = String(phone || '').replace(/\D/g, '');
+  if (cp.startsWith('03') && cp.length === 11) cp = '92' + cp.substring(1);
+  else if (cp.startsWith('3') && cp.length === 10) cp = '92' + cp;
+  g_waPending = { phone: cp ? '+' + cp : '', cleanPhone: cp, msg, name };
+  $('waPhoneDisplay').textContent = `WhatsApp: ${cp || 'Not Found'}`;
+  $('waDesktop').href = `https://api.whatsapp.com/send?phone=${cp}&text=${encodeURIComponent(msg)}`;
+  $('waWeb').href = `https://web.whatsapp.com/send?phone=${cp}&text=${encodeURIComponent(msg)}`;
+  $('waModal').classList.remove('hidden');
+  if (window.lucide) lucide.createIcons();
+}
+
+async function sendGuardianViaApi() {
+  if (!g_waPending?.phone) return Swal.fire('Error', 'WhatsApp number missing.', 'error');
+  if (!g_inst.waToken) return Swal.fire('Missing API Key', 'Save waToken in Institute Details first.', 'error');
+  closeWaModal(); showLoader('Sending WhatsApp...');
+  try {
+    const res = await fetch(WASENDER_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + g_inst.waToken, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ to: g_waPending.phone, text: g_waPending.msg })
+    });
+    const json = await res.json().catch(() => ({}));
+    if (res.ok && json.success !== false) {
+      await logActivity('WHATSAPP_SENT', g_waPending.phone, `Sent credentials to ${g_waPending.name}`);
+      Swal.fire('Sent!', `WhatsApp sent to ${g_waPending.name}.`, 'success');
+    } else Swal.fire('Failed', json.message || `HTTP ${res.status}`, 'error');
+  } catch (err) {
+    Swal.fire('Network/CORS Error', `${err.message}. You can use WhatsApp Web/App buttons.`, 'error');
+  } finally { hideLoader(); }
+}
+
+function printRowByIndex(idx) {
+  if (!formPerms.canPrint) return Swal.fire('Access Denied', 'No Print permission.', 'error');
+  const g = g_loadedGuardians[idx]; if (!g) return;
+  logActivity('PRINT', g.cnic, `Printed guardian details for ${g.name}`);
+  const d = new Date(), dateStr = `${String(d.getDate()).padStart(2,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${d.getFullYear()}`;
+  const logo = g_inst.logo ? `<img src="${g_inst.logo}" style="height:75px;width:auto;max-width:95px;object-fit:contain;" />` : '';
+  $('print-section').innerHTML = `
+    <table style="width:100%;border-bottom:2px solid #000;margin-bottom:10px;border:none;">
+      <tr><td style="width:12%;text-align:center;border:none;">${logo}</td>
+      <td style="text-align:center;border:none;"><div style="font-size:20px;font-weight:900;text-transform:uppercase;">${esc(g_inst.name || 'SCHOOL NAME')}</div>
+      <div style="font-size:11px;">${esc(g_inst.address || '')} | Ph: ${esc(g_inst.phone || '')} | WA: ${esc(g_inst.whatsapp || '')}<br>Email: ${esc(g_inst.email || '')} | Reg#: ${esc(g_inst.boardReg || '')} | PSRA#: ${esc(g_inst.psraReg || '')}</div></td></tr>
+    </table>
+    <div style="border:1px solid #000;padding:8px;margin-bottom:10px;background:#f4f4f4;font-size:12px;">
+      <h4 style="margin:0 0 6px 0;text-align:center;text-decoration:underline;">GUARDIAN &amp; RELATED STUDENTS DETAILS</h4>
+      <b>Guardian:</b> ${esc(g.name)} &nbsp;|&nbsp; <b>CNIC:</b> ${esc(g.cnic)} &nbsp;|&nbsp; <b>WhatsApp:</b> ${esc(g.whatsapp)}<br><b>Address:</b> ${esc(g.currAdd)}
+    </div>
+    <table style="width:100%;font-size:11px;">
+      <thead><tr style="background:#eee;"><th>#</th><th>ID</th><th>Student Name</th><th>Father Name</th><th>Class</th><th>Status</th></tr></thead>
+      <tbody>${g.students.map((s, i) => `<tr><td style="padding:4px;text-align:center;">${i+1}</td><td style="padding:4px;text-align:center;">${esc(s.id)}</td><td style="padding:4px;">${esc(s.name)}</td><td style="padding:4px;">${esc(s.fatherName)}</td><td style="padding:4px;text-align:center;">${esc(s.class)}-${esc(s.sec)}</td><td style="padding:4px;text-align:center;">${esc(s.status)}</td></tr>`).join('')}</tbody>
+    </table>
+    <div style="margin-top:18px;display:flex;justify-content:space-between;font-size:10px;border-top:1px solid #000;padding-top:5px;">
+      <span>User: ${esc(g_userName)}</span><span>IK-CREATIONS (IMDAD KHAN)</span><span>Date: ${dateStr}</span>
+    </div>`;
+  window.print();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  if (window.lucide) lucide.createIcons();
+  initCloudAndData();
+});
+</script>
+</body>
+</html>
