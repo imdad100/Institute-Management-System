@@ -6,7 +6,7 @@
   <title>Institute Management System V2.0</title>
   <link id="appFavicon" rel="icon" type="image/png" href="https://mhbsvgqmwcsttqkzdmjc.supabase.co/storage/v1/object/public/Developer%20Info/My%20Logo.png" />
 
-  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
@@ -40,7 +40,7 @@
 
     .bisep-topbar-brand { background: var(--psa-primary-hover); color: #ffffff; }
     .bisep-topbar-nav { background: var(--psa-primary); color: #ffffff; }
-    .psa-sidebar { background: var(--psa-sidebar-bg); color: var(--psa-sidebar-text); transition: width .22s ease, transform .22s ease; }
+    .psa-sidebar { background: var(--psa-sidebar-bg); color: var(--psa-sidebar-text); transition: width .24s ease, transform .24s ease; }
     .psa-btn-primary { background: var(--psa-primary); color: #ffffff; border-radius: 2px !important; transition: all .15s; }
     .psa-btn-primary:hover:not(:disabled) { background: var(--psa-primary-hover); }
     .psa-btn-primary:disabled { opacity: .6; cursor: not-allowed; }
@@ -87,7 +87,7 @@
     .bisep-table tbody tr:hover { background-color: #f5f9fc; }
 
     /* ============================================================
-       BISEP PESHAWAR STYLE SIDEBAR (270px WIDE, UNIFORM 14px TEXT)
+       BISEP PESHAWAR STYLE SIDEBAR (SMOOTH SLIDE, COMPACT >> SUBS)
        ============================================================ */
     #appSidebar { width: 270px; }
     #appSidebar.sidebar-collapsed { width: 4rem; }
@@ -107,19 +107,19 @@
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.05em;
-      padding: 11px 16px;
+      padding: 10px 16px;
       text-transform: uppercase;
     }
 
-    /* Main Buttons: 14px, bright #b8c7ce, white on hover/active */
+    /* Main Buttons: Slightly Bigger 15px Caption */
     .bisep-nav-item {
       border-left: 3px solid transparent;
       color: #b8c7ce;
       transition: background .15s, color .15s, border-color .15s;
       cursor: pointer;
-      font-size: 14px;
-      font-weight: 400;
-      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 500;
+      padding: 10px 16px;
     }
     .bisep-nav-item:hover,
     .bisep-nav-item.is-active {
@@ -132,22 +132,27 @@
       color: #ffffff;
     }
 
-    /* Sub-Buttons: EXACT SAME 14px SIZE, dimmed #8aa4af, crisp WHITE on hover/active */
+    /* Smooth Vertical Slide Animation */
     .nav-submenu {
       max-height: 0;
       overflow: hidden;
-      transition: max-height .28s ease;
+      opacity: 0;
+      transition: max-height 0.38s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s ease;
       background: #2c3b41;
     }
-    .nav-submenu.open { max-height: 1600px; }
+    .nav-submenu.open {
+      opacity: 1;
+    }
 
+    /* Compact Sub-Buttons with >> Icon */
     .nav-sub-item {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 16px 8px 24px;
+      gap: 8px;
+      padding: 5px 14px 5px 24px;
+      line-height: 1.35;
       color: #8aa4af;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 400;
       cursor: pointer;
       border-left: 3px solid transparent;
@@ -181,13 +186,13 @@
       border-radius: 0 3px 3px 0;
     }
     .flyout-sub-item {
-      padding: 8px 16px;
-      font-size: 14px;
+      padding: 6px 15px;
+      font-size: 13.5px;
       color: #8aa4af;
       cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       transition: color .15s, background .15s;
     }
     .flyout-sub-item:hover {
@@ -360,7 +365,7 @@
     <div class="flex-1 flex min-h-0 overflow-hidden relative">
       <div id="sidebarOverlay" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-slate-900/50 z-30 hidden lg:hidden"></div>
 
-      <!-- FIXED SIDEBAR (270px BISEP DARK STRIP) -->
+      <!-- FIXED SIDEBAR -->
       <aside id="appSidebar" class="psa-sidebar fixed lg:static inset-y-0 left-0 top-[54px] lg:top-0 z-40 transform -translate-x-full lg:translate-x-0 flex flex-col justify-between shrink-0 shadow-lg min-h-0">
         <div class="flex-1 flex flex-col min-h-0">
           <div class="sidebar-user-panel p-3.5 flex items-center gap-3 border-b border-black/20 shrink-0">
@@ -546,7 +551,7 @@
                       </div>
                       <div class="pt-4">
                         <span class="text-xs px-3 py-1.5 bg-[#f9fafc] border border-[#d2d6de] inline-flex items-center gap-1.5">
-                          <i data-lucide="file-text" class="w-4 h-4 text-[#00a65a]"></i> Uniform Sub-Icon Applied
+                          <i data-lucide="chevrons-right" class="w-4 h-4 text-[#00a65a]"></i> Uniform &gt;&gt; Icon Applied
                         </span>
                       </div>
                     </div>
@@ -1284,7 +1289,7 @@ async function forgotPassPopup() {
 }
 
 // ========================================================
-// 3. APP SHELL, BISEP SIDEBAR & COLLAPSED FLYOUT
+// 3. APP SHELL, BISEP SIDEBAR & SMOOTH SLIDE ACCORDION
 // ========================================================
 function enterAppShell() {
   $('authView').classList.add('hidden');
@@ -1345,15 +1350,15 @@ function renderDynamicSidebarMenu() {
             <i data-lucide="${esc(m.icon_name || 'folder')}" class="w-4 h-4 shrink-0"></i>
             <span class="nav-label truncate">${esc(m.title)}</span>
           </div>
-          <i data-lucide="chevron-left" class="nav-arrow w-4 h-4 shrink-0 transition-transform"></i>
+          <i data-lucide="chevron-left" class="nav-arrow w-4 h-4 shrink-0 transition-transform duration-300"></i>
         </div>
         <div class="nav-submenu">
           ${subs.length ? subs.map(s => `
             <div onclick="setSubActive(this); openDynamicSubForm('${s.id}')" class="nav-sub-item" data-sub-id="${s.id}" data-title="${esc(s.title)}">
-              <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+              <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0"></i>
               <span class="truncate">${esc(s.title)}</span>
             </div>
-          `).join('') : '<div class="px-8 py-2 text-sm text-[#8aa4af]">No sub-buttons</div>'}
+          `).join('') : '<div class="px-8 py-2 text-xs text-[#8aa4af]">No sub-buttons</div>'}
         </div>
       </div>`;
   });
@@ -1371,24 +1376,24 @@ function renderDynamicSidebarMenu() {
             <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
             <span class="nav-label truncate">Setting</span>
           </div>
-          <i data-lucide="chevron-left" class="nav-arrow w-4 h-4 shrink-0 transition-transform"></i>
+          <i data-lucide="chevron-left" class="nav-arrow w-4 h-4 shrink-0 transition-transform duration-300"></i>
         </div>
         <div class="nav-submenu">
           <div onclick="setSubActive(this); openMenuBuilderView()" class="nav-sub-item" data-title="Menu & Sub-Buttons">
-            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+            <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0"></i>
             <span>Menu &amp; Sub-Buttons</span>
           </div>
           <div onclick="setSubActive(this); openUserManagerView()" class="nav-sub-item" data-title="Users & Permissions">
-            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+            <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0"></i>
             <span>Users &amp; Permissions</span>
           </div>
           <div onclick="setSubActive(this); openUserLogsView()" class="nav-sub-item" data-title="User Activity Logs">
-            <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+            <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0"></i>
             <span>User Activity Logs</span>
           </div>
           ${customSettingSubs.map(s => `
             <div onclick="setSubActive(this); openDynamicSubForm('${s.id}')" class="nav-sub-item" data-sub-id="${s.id}" data-title="${esc(s.title)}">
-              <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+              <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0"></i>
               <span class="truncate">${esc(s.title)}</span>
             </div>
           `).join('')}
@@ -1413,17 +1418,27 @@ function toggleSidebarGroup(btnEl) {
   const arrow = btnEl.querySelector('.nav-arrow');
   const isOpen = sub.classList.contains('open');
 
+  // Smoothly close any other open submenu
   document.querySelectorAll('#dynamicNavMenu .nav-submenu.open').forEach(el => {
     if (el !== sub) {
+      el.style.maxHeight = null;
       el.classList.remove('open');
       el.previousElementSibling?.classList.remove('is-active');
       el.previousElementSibling?.querySelector('.nav-arrow')?.classList.remove('-rotate-90');
     }
   });
 
-  sub.classList.toggle('open', !isOpen);
-  btnEl.classList.toggle('is-active', !isOpen);
-  arrow?.classList.toggle('-rotate-90', !isOpen);
+  if (isOpen) {
+    sub.style.maxHeight = null;
+    sub.classList.remove('open');
+    btnEl.classList.remove('is-active');
+    arrow?.classList.remove('-rotate-90');
+  } else {
+    sub.classList.add('open');
+    sub.style.maxHeight = sub.scrollHeight + 'px';
+    btnEl.classList.add('is-active');
+    arrow?.classList.add('-rotate-90');
+  }
 }
 
 function showCollapsedFlyout(btnEl) {
@@ -1443,7 +1458,7 @@ function showCollapsedFlyout(btnEl) {
     <div class="py-1">
       ${subItems.length ? subItems.map(s => `
         <div onclick="${s.getAttribute('onclick')}; $('collapsedFlyout').classList.add('hidden');" class="flyout-sub-item">
-          <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
+          <i data-lucide="chevrons-right" class="w-3.5 h-3.5 shrink-0"></i>
           <span>${esc(s.dataset.title || s.innerText)}</span>
         </div>
       `).join('') : '<div class="px-4 py-2 text-sm text-[#8aa4af]">No sub-buttons</div>'}
@@ -1485,8 +1500,13 @@ function filterSidebarMenu() {
     const mainOk = !q || (grp.dataset.title || '').toLowerCase().includes(q) || matches > 0;
     grp.style.display = mainOk ? '' : 'none';
     const subWrap = grp.querySelector('.nav-submenu');
-    if (q && matches > 0) subWrap.classList.add('open');
-    else if (!q) subWrap.classList.remove('open');
+    if (q && matches > 0) {
+      subWrap.classList.add('open');
+      subWrap.style.maxHeight = subWrap.scrollHeight + 'px';
+    } else if (!q) {
+      subWrap.classList.remove('open');
+      subWrap.style.maxHeight = null;
+    }
   });
 }
 
@@ -1786,7 +1806,7 @@ function renderMenuBuilderTables() {
         <tr>
           <td class="px-4 py-2 pl-7 text-slate-500">${m.sort_order}.${s.sort_order}</td>
           <td class="px-4 py-2"><span class="px-2 py-0.5 bg-[#00a65a] text-white text-[10px] rounded-[2px]">SUB</span></td>
-          <td class="px-4 py-2 pl-7"><span class="inline-flex items-center gap-2"><i data-lucide="file-text" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
+          <td class="px-4 py-2 pl-7"><span class="inline-flex items-center gap-2"><i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
           <td class="px-4 py-2 max-w-[280px] truncate font-mono text-[11px] text-slate-600" title="${esc(s.form_url)}">${esc(s.form_url)}</td>
           <td class="px-4 py-2 text-center"><input type="checkbox" ${s.is_active ? 'checked' : ''} onchange="toggleMenuActive('${s.id}', this.checked)" class="w-4 h-4 accent-[#00a65a] cursor-pointer" /></td>
           <td class="px-4 py-2 text-right whitespace-nowrap space-x-1">
@@ -1811,7 +1831,7 @@ function renderMenuBuilderTables() {
         <tr>
           <td class="px-4 py-2 pl-7 text-slate-500">S.${s.sort_order}</td>
           <td class="px-4 py-2"><span class="px-2 py-0.5 bg-[#00a65a] text-white text-[10px] rounded-[2px]">SUB</span></td>
-          <td class="px-4 py-2 pl-7"><span class="inline-flex items-center gap-2"><i data-lucide="file-text" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
+          <td class="px-4 py-2 pl-7"><span class="inline-flex items-center gap-2"><i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
           <td class="px-4 py-2 max-w-[280px] truncate font-mono text-[11px] text-slate-600" title="${esc(s.form_url)}">${esc(s.form_url)}</td>
           <td class="px-4 py-2 text-center"><input type="checkbox" ${s.is_active ? 'checked' : ''} onchange="toggleMenuActive('${s.id}', this.checked)" class="w-4 h-4 accent-[#00a65a] cursor-pointer" /></td>
           <td class="px-4 py-2 text-right whitespace-nowrap space-x-1">
@@ -1906,7 +1926,7 @@ async function handleSaveSubButton(e) {
     button_type: 'SUB',
     parent_id: parentId,
     title: $('mbSubTitle').value.trim(),
-    icon_name: 'file-text',
+    icon_name: 'chevrons-right',
     form_url: $('mbSubUrl').value.trim(),
     sort_order: Number($('mbSubOrder').value || 1),
     is_active: $('mbSubActive').checked,
@@ -2180,7 +2200,7 @@ async function loadUserPermissionsMatrix(uid) {
 function renderPermSubRow(groupKey, s, sp, disabledAttr, rowDimClass) {
   return `
     <tr class="perm-sub-row-${groupKey} ${rowDimClass}" data-sub-btn="${s.id}">
-      <td class="px-4 py-2 pl-8"><span class="inline-flex items-center gap-2"><i data-lucide="file-text" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
+      <td class="px-4 py-2 pl-8"><span class="inline-flex items-center gap-2"><i data-lucide="chevrons-right" class="w-3.5 h-3.5 text-[#00a65a]"></i>${esc(s.title)}</span></td>
       <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_show" ${sp.can_show ? 'checked' : ''} ${disabledAttr} /></td>
       <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_add" ${sp.can_add ? 'checked' : ''} ${disabledAttr} /></td>
       <td class="px-3 py-2 text-center"><input type="checkbox" class="perm-cb perm-sub-${groupKey}" data-btn-id="${s.id}" data-field="can_edit" ${sp.can_edit ? 'checked' : ''} ${disabledAttr} /></td>
