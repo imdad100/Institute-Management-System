@@ -1,0 +1,2375 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <?!= include('ReportHeader'); ?>
+
+  <style>
+    /* --- MAIN MENU (IK-IMS V2.0 / BISEP) DESIGN SYSTEM --- */
+    :root {
+      --psa-primary: #2563eb;
+      --psa-primary-hover: #1d4ed8;
+      --psa-sidebar-bg: #0f172a;
+      --psa-accent: #10b981;
+      --btn-bg: #2563eb;
+      --btn-hover: #1d4ed8;
+      --btn-text: #ffffff;
+      --cap-bg: #2563eb;
+      --cap-hover: #1d4ed8;
+      --cap-text: #ffffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background: #eef2f6;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      font-size: 13.5px;
+      min-height: 100vh;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* PAGE HEADER (MATCHING IK-IMS TOP HERO STRIP) */
+    .page-header {
+      background: linear-gradient(135deg, var(--psa-sidebar-bg) 0%, var(--psa-primary) 100%);
+      color: #ffffff;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 14px 16px 14px 16px;
+      border-radius: 6px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-title {
+      margin: 0;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #ffffff;
+    }
+
+    .header-icon-box {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 36px;
+      height: 36px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    /* TABS (CRISP BISEP WORKSPACE TABS) */
+    .nav-tabs {
+      border-bottom: 1.5px solid #cbd5e1;
+      background: transparent;
+      padding: 0 16px;
+      position: relative;
+      z-index: 2;
+      gap: 6px;
+    }
+    .nav-link {
+      color: #334155 !important;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1.5px solid #cbd5e1 !important;
+      border-bottom: none !important;
+      border-radius: 5px 5px 0 0 !important;
+      transition: all 0.16s ease;
+      background: #f8fafc !important;
+      padding: 9px 16px;
+    }
+    .nav-link:hover {
+      background-color: #ffffff !important;
+      color: var(--psa-primary) !important;
+      border-color: #94a3b8 !important;
+    }
+    .nav-link.active {
+      background: linear-gradient(135deg, var(--btn-bg), var(--btn-hover)) !important;
+      color: var(--btn-text) !important;
+      border-color: var(--btn-bg) !important;
+      box-shadow: 0 -2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .nav-link i { margin-right: 6px; }
+
+    /* CARDS & BOXES (MATCHING .bisep-box) */
+    .card-custom {
+      border: 1.5px solid #cbd5e1 !important;
+      border-top: 3.5px solid var(--psa-primary) !important;
+      border-radius: 6px !important;
+      background: #ffffff !important;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04) !important;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-header-custom {
+      background: #ffffff;
+      color: #0f172a;
+      border-bottom: 1.5px solid #cbd5e1;
+      padding: 11px 16px;
+      margin: -16px -16px 16px -16px;
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card-header-custom i {
+      color: var(--psa-primary);
+    }
+
+    .section-title {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--psa-primary);
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 12px;
+      margin-top: 14px;
+      margin-bottom: 14px;
+      color: #0f172a;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* LABELS & INPUTS (MATCHING .bisep-ig) */
+    .form-label {
+      font-size: 11.5px;
+      color: #334155;
+      font-weight: 700;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .form-label i {
+      color: var(--psa-primary);
+    }
+
+    .input-group {
+      border-radius: 5px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1.5px solid #64748b;
+      box-shadow: none;
+      padding: 0;
+      transition: all 0.16s ease;
+    }
+    .input-group:focus-within {
+      border-color: var(--psa-primary);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--psa-primary) 20%, transparent);
+    }
+
+    .input-group-text {
+      background-color: #f1f5f9 !important;
+      color: #334155;
+      border: none;
+      border-right: 1.5px solid #94a3b8;
+      border-radius: 0;
+      font-weight: 700;
+      min-width: 38px;
+      justify-content: center;
+    }
+    .input-group:focus-within .input-group-text {
+      color: var(--psa-primary);
+      background-color: color-mix(in srgb, var(--psa-primary) 8%, #f8fafc) !important;
+    }
+
+    .form-control, .form-select {
+      font-size: 13.5px;
+      border: none;
+      background: transparent;
+      font-weight: 500;
+      color: #0f172a;
+      padding: 8px 11px;
+      border-radius: 0;
+    }
+
+    .form-control:focus, .form-select:focus {
+      box-shadow: none;
+      background: transparent;
+      border-color: transparent;
+      color: #0f172a;
+    }
+
+    .form-select {
+      appearance: auto !important;
+      -webkit-appearance: menulist !important;
+      -moz-appearance: menulist !important;
+    }
+
+    .readonly-field {
+      background-color: #f1f5f9 !important;
+      cursor: not-allowed;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* DUAL BUTTONS (MATCHING .psa-btn-primary & .tbl-btn) */
+    .btn-dual {
+      display: inline-flex;
+      align-items: center;
+      padding: 0;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      color: #ffffff;
+      border-radius: 4px !important;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      height: 36px;
+      transition: all 0.15s ease;
+      text-decoration: none;
+      width: auto;
+      justify-content: start;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .btn-dual:hover:not(:disabled) {
+      filter: brightness(1.08);
+      color: #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
+    }
+    .btn-dual:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-dual:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn-dual-text {
+      padding: 0 10px;
+      font-weight: 700;
+      text-align: center;
+      flex: 1;
+    }
+    .btn-dual-icon {
+      width: 30px;
+      min-width: 30px;
+      background: rgba(0, 0, 0, 0.15);
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      border-radius: 3px 0 0 3px;
+    }
+
+    .bg-theme { background: linear-gradient(135deg, var(--btn-bg), var(--btn-hover)); color: var(--btn-text); }
+    .bg-theme:hover:not(:disabled) { color: var(--btn-text); }
+    .bg-blue { background: #2563eb; }
+    .bg-red { background: #dc2626; }
+    .bg-print { background: #7c3aed; }
+    .bg-amber { background: #f59e0b; color: #0f172a; }
+
+    /* TABLE (MATCHING .bisep-table) */
+    .table-header-theme {
+      background: linear-gradient(180deg, var(--cap-bg) 0%, var(--cap-hover) 100%) !important;
+      color: var(--cap-text) !important;
+      cursor: pointer;
+    }
+    .table-header-theme th {
+      vertical-align: middle;
+      position: relative;
+      padding: 11px 10px;
+      border-bottom: 2px solid var(--cap-hover) !important;
+      border-right: 1px solid rgba(255, 255, 255, 0.25) !important;
+      border-top: none !important;
+      border-left: none !important;
+      font-weight: 700;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      color: var(--cap-text) !important;
+      background: transparent !important;
+    }
+    .table-header-theme th:last-child { border-right: none !important; }
+    .table-header-theme th:hover { filter: brightness(1.08); }
+
+    .sort-icon { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); opacity: 0.78; font-size: 10px; }
+
+    .table-responsive {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 5px;
+      overflow-x: auto;
+    }
+    .custom-table th, .custom-table td {
+      vertical-align: middle;
+      font-size: 13px;
+      padding: 8px 10px;
+      border-bottom: 1px solid #cbd5e1 !important;
+      border-right: 1px solid #cbd5e1 !important;
+      border-left: none !important;
+      border-top: none !important;
+    }
+    .custom-table tbody td:last-child { border-right: none !important; }
+    .custom-table tbody tr { background: #ffffff; transition: background-color 0.14s ease; }
+    .custom-table tbody tr:hover td {
+      background-color: color-mix(in srgb, var(--psa-primary) 10%, #ffffff) !important;
+    }
+
+    /* PAGINATION */
+    .btn-page {
+      background-color: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      font-size: 12.5px;
+      padding: 6px 13px;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    }
+    .btn-page:hover:not(:disabled) {
+      background-color: var(--btn-bg);
+      border-color: var(--btn-bg);
+      color: var(--btn-text);
+    }
+    .btn-page:disabled {
+      background-color: #f1f5f9;
+      border-color: #cbd5e1;
+      color: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .page-info-text { font-weight: 700; font-size: 12.5px; color: #334155; margin: 0 12px; }
+
+    /* LOADER (MATCHING #imsLoader) */
+    #loader {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9999;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      padding: 24px 34px;
+      border-radius: 8px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+    }
+    .loader-wrapper {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .loader-orbit {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3.5px solid #e2e8f0;
+      border-top-color: var(--psa-primary);
+      animation: spin-orbit 0.9s linear infinite;
+      position: relative;
+    }
+    .loader-orbit::before { display: none; }
+    .loader-text {
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    @keyframes spin-orbit { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    .swal2-popup { border-radius: 8px !important; font-family: 'Plus Jakarta Sans', sans-serif !important; }
+    .swal2-confirm { background-color: var(--btn-bg) !important; color: var(--btn-text) !important; border-radius: 4px !important; }
+    .swal2-cancel { border-radius: 4px !important; }
+
+    /* PRINT MODAL SELECT */
+    #printPreviewModal .form-select-sm {
+      border: 1.5px solid #64748b !important;
+      border-radius: 4px !important;
+      padding: 4px 8px;
+      font-size: 12.5px;
+      background: #fff;
+    }
+
+    /* PRINT STYLES (UNCHANGED REPORTS & SLC) */
+    #print-container { display: none; }
+    @media print {
+      body::before, body::after { display: none !important; content: none !important; }
+      body * { visibility: hidden; }
+      body.printing-slc #print-container, body.printing-slc #print-container * { visibility: visible; }
+      body.printing-slc #print-container { display: block !important; position: absolute; top: 0; left: 0; width: 100%; background: white; z-index: 99999 !important; }
+      body.printing-slc @page { size: landscape; margin: 5mm; }
+
+      body.printing-list #printPreviewModal { display: block !important; position: absolute; top: 0; left: 0; width: 100%; height: auto !important; overflow: visible !important; background: white !important; z-index: 9999; }
+      body.printing-list #printPreviewModal .modal-dialog { margin: 0; width: 100%; max-width: 100%; }
+      body.printing-list #printPreviewModal .modal-content { border: none; box-shadow: none; }
+      body.printing-list #reportContent, body.printing-list #reportContent * { visibility: visible; }
+
+      body.printing-list.landscape @page { size: A4 landscape; margin: 10mm; }
+      body.printing-list.portrait @page { size: A4 portrait; margin: 10mm; }
+
+      .no-print, .modal-header, .modal-footer, .btn, .nav-tabs { display: none !important; }
+    }
+
+    /* --- SLC CERTIFICATE CSS (UNCHANGED) --- */
+    .cert-wrapper { display: flex; width: 100%; height: 98vh; justify-content: space-between; align-items: stretch; }
+    .cert-box.school { width: 32%; border-right: 1px dashed #000; padding-right: 15px; }
+    .cert-box.student { width: 64%; padding-left: 15px; }
+    .cert-box { position: relative; display: flex; flex-direction: column; }
+    .cert-box.school .std-pic { width: 20mm; height: 25mm; top: 65px; right: 0; }
+    .cert-box.student .std-pic { width: 25mm; height: 30mm; top: 75px; right: 0; }
+    .cert-box.student .sch-name { font-size: 18pt !important; }
+    .cert-box.student .sub-title { font-size: 12pt !important; }
+    .header-sec { display: flex; align-items: center; border-bottom: 2px solid #28a745; padding-bottom: 5px; margin-bottom: 5px; }
+    .logo-img { width: 60px; height: 60px; object-fit: contain; margin-right: 10px; }
+    .sch-details { text-align: left; width: 100%; }
+    .sch-name { color: #28a745; font-weight: 800; font-size: 12pt; text-transform: uppercase; line-height: 1.1; }
+    .sch-addr { font-size: 7.5pt; color: #000; }
+    .sch-meta { font-size: 7pt; font-weight: bold; margin-top: 1px; }
+    .title-bar { text-align: center; margin: 10px 0; }
+    .main-title { border: 2px solid #000; padding: 3px 10px; font-weight: 900; text-transform: uppercase; font-size: 10pt; box-shadow: 2px 2px 0 #ccc; display: inline-block; background: #fff; }
+    .sub-title { font-size: 10pt; font-weight: bold; text-transform: uppercase; text-decoration: underline; margin-top: 5px; }
+    .std-pic { position: absolute; border: 1px solid #000; background: #eee; } .std-pic img { width: 100%; height: 100%; object-fit: cover; }
+    .info-grid { font-size: 8.5pt; font-family: 'Arial', sans-serif; margin-top: 20px; }
+    .info-row { display: flex; margin-bottom: 10px; align-items: flex-end; }
+    .lbl { font-weight: bold; white-space: nowrap; margin-right: 5px; color: #000; }
+    .val { border-bottom: 1px dotted #000; flex: 1; padding-left: 5px; color: #000; font-weight: normal; }
+    .cert-text { font-size: 9pt; font-style: italic; margin-top: 20px; margin-bottom: 30px; }
+    .footer-sec { display: flex; justify-content: space-between; font-size: 9pt; font-weight: bold; margin-top: auto; }
+    .sign-line { border-top: 1px solid #000; width: 140px; text-align: center; padding-top: 2px; }
+    .dev-footer { font-size: 7pt; margin-top: 15px; border-top: 1px solid #ccc; padding-top: 2px; display: flex; justify-content: space-between; color: #555; }
+    .duplicate-mark { position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); font-size: 14pt; color: #555; border: 2px solid #555; padding: 5px 20px; font-weight: bold; text-transform: uppercase; letter-spacing: 2px; z-index:0; }
+  </style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-wrapper">
+    <div class="loader-orbit"></div>
+    <div class="loader-text">Please Wait...</div>
+  </div>
+</div>
+
+<input type="hidden" id="active_user_email_raw" value="<?= userEmail ?>">
+
+<!-- HEADER -->
+<div class="page-header no-print">
+  <div class="page-title">
+      <span class="header-icon-box"><i class="fas fa-user-slash"></i></span>
+      <span>Student Withdrawal</span>
+  </div>
+</div>
+
+<ul class="nav nav-tabs mt-2 no-print">
+  <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#entry" id="tabEntry"><i class="fas fa-edit"></i> Withdraw Student</a></li>
+  <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#list" id="tabList"><i class="fas fa-list"></i> Withdrawn List</a></li>
+  <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#bulk" id="tabBulk"><i class="fas fa-users-slash"></i> Bulk Withdraw</a></li>
+</ul>
+
+<div class="tab-content">
+  <!-- TAB 1: ENTRY -->
+  <div class="tab-pane fade show active" id="entry">
+    <div class="container-fluid px-3 mt-3">
+
+       <!-- SEARCH CARD -->
+       <div class="card card-custom p-3 no-print" id="searchPanel">
+          <div class="row align-items-end g-3">
+             <div class="col-md-4">
+                 <label class="form-label"><i class="fas fa-search"></i> Search Student ID</label>
+                 <div class="input-group">
+                     <span class="input-group-text"><i class="fas fa-search"></i></span>
+                     <input type="number" id="searchID" class="form-control" placeholder="Enter ID..." onkeydown="if(event.key==='Enter') { event.preventDefault(); searchData(); }">
+                 </div>
+             </div>
+             <div class="col-md-2">
+                 <button class="btn-dual bg-blue w-100 justify-content-center" style="height:36px;" onclick="searchData()">
+                     <span class="btn-dual-icon"><i class="fas fa-search"></i></span>
+                     <span class="btn-dual-text">Search</span>
+                 </button>
+             </div>
+             <div class="col-md-3 ms-auto text-end">
+                 <label class="form-label justify-content-end text-muted">Next SLC #</label>
+                 <h4 class="text-danger fw-bold m-0 font-monospace" id="nextSLC">...</h4>
+             </div>
+          </div>
+       </div>
+
+       <!-- FORM CARD -->
+       <div class="card card-custom p-3">
+          <div class="card-header-custom"><i class="fas fa-user-edit"></i>Withdrawal Form</div>
+
+          <form id="slcForm" onsubmit="event.preventDefault(); confirmSave();">
+             <input type="hidden" id="activeUser" value="Admin">
+             <input type="hidden" id="userEmail" value="<?= userEmail ?>">
+             <input type="hidden" id="h_photo"><input type="hidden" id="h_pob"><input type="hidden" id="h_religion"><input type="hidden" id="h_nation">
+             <input type="hidden" id="h_gender"><input type="hidden" id="h_whatsapp">
+             <input type="hidden" id="isEditMode" value="false"><input type="hidden" id="editSLC" value="">
+
+             <div class="section-title">Student Information</div>
+             <div class="row g-3">
+                <div class="col-md-2"><label class="form-label"><i class="fas fa-id-badge"></i> ID #</label><div class="input-group"><span class="input-group-text"><i class="fas fa-id-badge"></i></span><input type="text" id="stdID" class="form-control readonly-field" readonly></div></div>
+                <div class="col-md-4"><label class="form-label"><i class="fas fa-user"></i> Name</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user"></i></span><input type="text" id="stdName" class="form-control readonly-field" readonly></div></div>
+                <div class="col-md-4"><label class="form-label"><i class="fas fa-user-tie"></i> Father Name</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user-tie"></i></span><input type="text" id="fatherName" class="form-control readonly-field" readonly></div></div>
+                <div class="col-md-2"><label class="form-label"><i class="fas fa-chalkboard"></i> Current Class</label><div class="input-group"><span class="input-group-text"><i class="fas fa-chalkboard"></i></span><input type="text" id="currClass" class="form-control readonly-field" readonly></div></div>
+                <div class="col-md-2"><label class="form-label"><i class="fas fa-birthday-cake"></i> DOB</label><div class="input-group"><span class="input-group-text"><i class="fas fa-birthday-cake"></i></span><input type="date" id="dob" class="form-control readonly-field" readonly onchange="updateDOBWords()"></div></div>
+                <div class="col-md-4"><label class="form-label"><i class="fas fa-font"></i> In Words</label><div class="input-group"><span class="input-group-text"><i class="fas fa-font"></i></span><input type="text" id="dobTxt" class="form-control readonly-field" readonly></div></div>
+                <div class="col-md-2"><label class="form-label"><i class="fas fa-calendar-alt"></i> Adm. Date</label><div class="input-group"><span class="input-group-text"><i class="fas fa-calendar-alt"></i></span><input type="date" id="admDate" class="form-control readonly-field" readonly></div></div>
+                <div class="col-md-2"><label class="form-label"><i class="fas fa-door-open"></i> Adm. Class</label><div class="input-group"><span class="input-group-text"><i class="fas fa-door-open"></i></span><input type="text" id="admClass" class="form-control readonly-field" readonly></div></div>
+                <div class="col-md-2"><label class="form-label"><i class="fas fa-hashtag"></i> AWR #</label><div class="input-group"><span class="input-group-text"><i class="fas fa-hashtag"></i></span><input type="text" id="awrNo" class="form-control readonly-field" readonly></div></div>
+                <div class="col-md-8"><label class="form-label"><i class="fas fa-map-marker-alt"></i> Address</label><div class="input-group"><span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span><input type="text" id="address" class="form-control readonly-field" readonly></div></div>
+                <div class="col-md-2"><label class="form-label"><i class="fas fa-clipboard-check"></i> Attendance (%)</label><div class="input-group"><span class="input-group-text"><i class="fas fa-clipboard-check"></i></span><input type="text" id="attend" class="form-control readonly-field" value="0%" readonly></div></div>
+                <div class="col-md-2"><label class="form-label"><i class="fas fa-money-bill-wave"></i> Arrears</label><div class="input-group"><span class="input-group-text"><i class="fas fa-money-bill-wave"></i></span><input type="text" id="arrears" class="form-control readonly-field" value="0" readonly></div></div>
+             </div>
+
+             <div class="section-title">Withdrawal Details</div>
+             <div class="row g-3">
+                <div class="col-md-3"><label class="form-label"><i class="fas fa-calendar-check"></i> Leaving Date</label><div class="input-group"><span class="input-group-text"><i class="fas fa-calendar-check"></i></span><input type="date" id="leaveDate" class="form-control" required></div></div>
+                <div class="col-md-3"><label class="form-label"><i class="fas fa-star"></i> Conduct</label><div class="input-group"><span class="input-group-text"><i class="fas fa-star"></i></span><select id="conduct" class="form-select"><option>Good</option><option selected>Very Good</option><option>Excellent</option><option>Poor</option></select></div></div>
+                <div class="col-md-3"><label class="form-label"><i class="fas fa-list-ul"></i> Reason Type</label><div class="input-group"><span class="input-group-text"><i class="fas fa-list-ul"></i></span><select id="reasonType" class="form-select" onchange="document.getElementById('reasonText').value=this.value" required><option value="">Select...</option><option>Student has been migrated</option><option>Shifted to another school</option><option>Domestic Problem</option></select></div></div>
+                <div class="col-md-3"><label class="form-label"><i class="fas fa-comment-dots"></i> Leaving Reason (Text)</label><div class="input-group"><span class="input-group-text"><i class="fas fa-comment-dots"></i></span><input type="text" id="reasonText" class="form-control" required></div></div>
+             </div>
+
+             <div class="row mt-4 pt-3 border-top no-print g-2">
+                <div class="col-md-3 ms-auto">
+                    <button type="submit" id="btnSubmitForm" class="btn-dual bg-theme w-100 justify-content-center">
+                        <span class="btn-dual-icon"><i class="fas fa-save"></i></span>
+                        <span class="btn-dual-text" id="btnSaveText">Save</span>
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <button type="button" id="btnPrint" class="btn-dual bg-print w-100 justify-content-center d-none" onclick="generateCertificate()">
+                        <span class="btn-dual-icon"><i class="fas fa-print"></i></span>
+                        <span class="btn-dual-text">Print SLC</span>
+                    </button>
+                </div>
+             </div>
+          </form>
+       </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: LIST -->
+  <div class="tab-pane fade" id="list">
+    <div class="container-fluid px-3 mt-3">
+
+        <!-- FILTERS -->
+        <div class="card card-custom p-3 no-print">
+            <div class="card-header-custom"><i class="fas fa-filter"></i>Filter List</div>
+            <div class="row g-3 align-items-end">
+                <div class="col-md-2">
+                    <label class="form-label"><i class="fas fa-calendar-alt"></i> Session</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                        <select id="fSession" class="form-select" onchange="applyListFilters()"><option value="" selected disabled>--Select--</option><option value="">All</option></select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label"><i class="fas fa-chalkboard"></i> Class</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-chalkboard"></i></span>
+                        <select id="fClass" class="form-select" onchange="loadListSections(); applyListFilters()"><option value="" selected disabled>--Select--</option><option value="">All</option></select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label"><i class="fas fa-layer-group"></i> Section</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-layer-group"></i></span>
+                        <select id="fSection" class="form-select" onchange="applyListFilters()"><option value="" selected disabled>--Select--</option><option value="">All</option></select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label"><i class="fas fa-venus-mars"></i> Gender</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-venus-mars"></i></span>
+                        <select id="fGender" class="form-select" onchange="applyListFilters()">
+                             <option value="" selected>All</option>
+                             <option value="Male">Male</option>
+                             <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label class="form-label"><i class="fas fa-id-badge"></i> OR By ID</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-id-badge"></i></span>
+                        <input type="number" id="fID" class="form-control" onkeyup="applyListFilters()">
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <button class="btn-dual bg-print w-100 justify-content-center" style="height:36px;" onclick="printFilteredList()">
+                        <span class="btn-dual-icon"><i class="fas fa-print"></i></span>
+                        <span class="btn-dual-text">Print List</span>
+                    </button>
+                </div>
+            </div>
+            <!-- DATE RANGE -->
+            <div class="row g-3 mt-1 align-items-end">
+                 <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-calendar"></i> OR Issue Date Range</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                        <input type="date" id="fDateStart" class="form-control" onchange="applyListFilters()">
+                        <span class="input-group-text" style="border-left:1.5px solid #94a3b8;">To</span>
+                        <input type="date" id="fDateEnd" class="form-control" onchange="applyListFilters()">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="card card-custom p-3">
+            <div class="card-body p-0">
+                <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2 no-print">
+                    <div class="input-group" style="width: 215px;">
+                        <span class="input-group-text fw-bold" style="font-size: 11px; width: auto; padding: 0 10px;">Show Entries</span>
+                        <select id="rowsPerPage" class="form-select" onchange="changeRowsPerPage()">
+                            <option value="10">10</option><option value="20">20</option><option value="50">50</option>
+                        </select>
+                    </div>
+                    <div class="input-group" style="width: 280px;">
+                        <span class="input-group-text"><i class="fas fa-search"></i></span>
+                        <input type="text" id="listSearch" class="form-control" placeholder="Search (Name, Father)..." onkeyup="applyListFilters()">
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover custom-table mb-0 align-middle text-center">
+                        <thead class="table-header-theme">
+                            <tr>
+                                <th onclick="sortData('slc')">S.No <i class="fas fa-sort sort-icon"></i></th>
+                                <th onclick="sortData('slc')">SLC # <i class="fas fa-sort sort-icon"></i></th>
+                                <th onclick="sortData('id')">ID <i class="fas fa-sort sort-icon"></i></th>
+                                <th class="text-start" onclick="sortData('name')">Name <i class="fas fa-sort sort-icon"></i></th>
+                                <th class="text-start" onclick="sortData('fname')">Father Name <i class="fas fa-sort sort-icon"></i></th>
+                                <th width="8%">Adm. Date</th>
+                                <th width="7%">Leaving</th>
+                                <th width="7%">Issue</th>
+                                <th width="7%">Status</th>
+                                <th class="text-center no-print" width="28%">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="listBody"></tbody>
+                    </table>
+
+                    <div id="emptyState" class="text-center p-5 text-muted" style="display:none;">
+                        <i class="fas fa-folder-open fa-3x mb-3 text-secondary" style="opacity:0.5;"></i>
+                        <h6>No records found</h6>
+                        <p class="small">Use filters to load data.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top no-print flex-wrap gap-2">
+                    <div class="fw-bold small ms-1" style="color:var(--psa-primary);" id="pageInfo">Page 1 of 1</div>
+                    <div class="d-flex align-items-center gap-2">
+                        <button id="btnPrev" class="btn-page" onclick="prevPage()"><i class="fas fa-chevron-left"></i> Previous</button>
+                        <span id="pageCountInfo" class="page-info-text">Page 1 of 1</span>
+                        <button id="btnNext" class="btn-page" onclick="nextPage()">Next <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: BULK -->
+  <div class="tab-pane fade" id="bulk">
+    <div class="container-fluid px-3 mt-3">
+        <div class="card card-custom p-3 no-print">
+            <div class="card-header-custom"><i class="fas fa-users-slash"></i>Bulk Withdrawal</div>
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-calendar-alt"></i> Session</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                        <select id="bSession" class="form-select"><option value="" selected disabled>Select Session</option></select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-chalkboard"></i> Class</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-chalkboard"></i></span>
+                        <select id="bClass" class="form-select" onchange="loadBulkSections()"><option value="" selected disabled>Select Class</option></select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-layer-group"></i> Section</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-layer-group"></i></span>
+                        <select id="bSection" class="form-select"><option value="" selected disabled>Select Section</option></select>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label"><i class="fas fa-venus-mars"></i> Gender</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-venus-mars"></i></span>
+                        <select id="bGender" class="form-select" onchange="loadBulkData()">
+                             <option value="" selected disabled>-- Select to Load --</option>
+                             <option value="All">All</option>
+                             <option value="Male">Male</option>
+                             <option value="Female">Female</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-3 mt-1 align-items-end border-top pt-3">
+                <div class="col-md-4">
+                    <label class="form-label"><i class="fas fa-comment-alt"></i> Withdraw Reason</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="fas fa-comment-alt"></i></span>
+                        <select id="bReason" class="form-select">
+                            <option value="">Select Reason...</option>
+                            <option>Student Migrated to another school</option>
+                            <option>Student has been cleared SSC</option>
+                            <option>Student has been cleared HSSC</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <button class="btn-dual bg-theme w-100 justify-content-center" style="height:36px;" onclick="saveBulk()">
+                        <span class="btn-dual-icon"><i class="fas fa-save"></i></span>
+                        <span class="btn-dual-text">Withdraw Selected</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card card-custom p-3">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover custom-table mb-0 align-middle text-center">
+                        <thead class="table-header-theme">
+                            <tr>
+                                <th width="5%"><input type="checkbox" id="selectAll" onclick="toggleAll(this)" class="form-check-input" style="border:1.5px solid #fff;"></th>
+                                <th width="5%">S.No</th>
+                                <th width="10%">ID</th>
+                                <th class="text-start" width="20%">Name</th>
+                                <th class="text-start" width="20%">Father Name</th>
+                                <th width="15%">Class</th>
+                                <th width="10%">Session</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bulkBody">
+                            <tr><td colspan="7" class="text-center text-muted py-4">Please select Session, Class, Section and Gender to load students.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+<div id="print-container"></div>
+<div class="modal fade" id="printPreviewModal" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content" style="border-radius:8px; border:1.5px solid #cbd5e1; overflow:hidden;">
+      <div class="modal-header py-2.5 text-white" style="background:linear-gradient(135deg,var(--psa-sidebar-bg),var(--psa-primary));">
+        <h5 class="modal-title fw-bold" style="font-size:15px;"><i class="fas fa-print me-2"></i>Print Preview</h5>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <select id="printOrientation" class="form-select form-select-sm" style="width: 130px;" onchange="changeOrientation(this.value)">
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+          </select>
+          <button class="btn btn-light btn-sm fw-bold" style="border-radius:4px;" onclick="startListPrint()"><i class="fas fa-print me-1"></i> Print</button>
+          <button class="btn btn-danger btn-sm fw-bold" style="border-radius:4px;" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+      <div class="modal-body bg-white p-4"><div id="reportContent"></div></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // SUPABASE CONFIGURATION
+  const SUPABASE_PROJECT_URL = 'https://mhbsvgqmwcsttqkzdmjc.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_IMYB4RCSNqQS44h8NHftxQ_2Cu-xBpC';
+  const BUCKET_NAME = "Students Pictures";
+  const INST_BUCKET_NAME = "Institution Data";
+  const SCL_INIT_CACHE_KEY = 'scl_form_direct_init_v2';
+
+  let supabaseClient = null;
+  try {
+    if (typeof supabase !== 'undefined' && supabase.createClient) {
+      supabaseClient = supabase.createClient(SUPABASE_PROJECT_URL, SUPABASE_KEY);
+    } else if (window.supabase && window.supabase.createClient) {
+      supabaseClient = window.supabase.createClient(SUPABASE_PROJECT_URL, SUPABASE_KEY);
+    }
+  } catch(e) {
+    console.error("Supabase Init Error:", e);
+  }
+
+  let institute = {};
+  let currentSLC = 1;
+  let withdrawalData = [];
+  let filteredList = [];
+  let listClassData = {};
+  let sessionDataCache = [];
+  let currentPage = 1;
+  let rowsPerPage = 10;
+  let userPerms = { canAdd: "Yes", canEdit: "Yes", canDelete: "Yes" };
+  let sortOrder = { key:'', dir:1 };
+
+  function resolveBucketUrl(val, bucketName) {
+    if (!val) return "";
+    let s = String(val).trim();
+    if (!s) return "";
+    if (s.startsWith("data:image")) return s;
+    if (s.includes("drive.google.com")) {
+      let m = s.match(/id=([a-zA-Z0-9_-]{20,})/) || s.match(/\/d\/([a-zA-Z0-9_-]{20,})/);
+      if (m) return "https://drive.google.com/thumbnail?id=" + m[1] + "&sz=w400";
+    }
+    if (!/^https?:\/\//i.test(s)) {
+      let clean = s.replace(/^\/+/, "");
+      let prefix = bucketName.toLowerCase() + "/";
+      if (clean.toLowerCase().startsWith(prefix)) clean = clean.substring(prefix.length);
+      return SUPABASE_PROJECT_URL + "/storage/v1/object/public/" + encodeURIComponent(bucketName) + "/" + clean.split('/').map(encodeURIComponent).join('/');
+    }
+    return s;
+  }
+
+  function resolveStudentPhoto(val) { return resolveBucketUrl(val, BUCKET_NAME); }
+  function resolveLogoUrl(val) { return resolveBucketUrl(val, INST_BUCKET_NAME); }
+
+  function sortClasses(arr) {
+      const order = ["Play Group", "Nursery", "Prep", "KG", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "1st Year", "2nd Year"];
+      return arr.sort((a, b) => {
+          let ia = order.indexOf(a); let ib = order.indexOf(b);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1; if (ib !== -1) return 1;
+          return a.localeCompare(b);
+      });
+  }
+
+  function formatDisplayDate(d) {
+    if (!d) return "";
+    const dt = new Date(d);
+    if (isNaN(dt.getTime())) return String(d);
+    try {
+      const parts = new Intl.DateTimeFormat('en-GB').format(dt);
+      return parts.replace(/\//g, '-');
+    } catch (e) {
+      return String(d);
+    }
+  }
+
+  function toInputDate(d) {
+    if (!d) return "";
+    const s = String(d).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+    if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);
+    const parts = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+    if (parts) {
+      let a = parseInt(parts[1], 10), b = parseInt(parts[2], 10), y = parts[3];
+      if (a > 12) return y + "-" + String(b).padStart(2, '0') + "-" + String(a).padStart(2, '0');
+      return y + "-" + String(a).padStart(2, '0') + "-" + String(b).padStart(2, '0');
+    }
+    const dt = new Date(s);
+    if (isNaN(dt.getTime())) return "";
+    return dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, '0') + "-" + String(dt.getDate()).padStart(2, '0');
+  }
+
+  async function fetchAllDirect(table, selectCols, filterFn, orderCol) {
+    if (!supabaseClient) throw new Error("Database client not ready");
+    let countQuery = supabaseClient.from(table).select(selectCols, { count: 'exact', head: true });
+    if (filterFn) countQuery = filterFn(countQuery);
+    const resCount = await countQuery;
+    if (resCount.error) throw resCount.error;
+    const count = resCount.count;
+
+    if (count && count > 0) {
+      const promises = [];
+      for (let from = 0; from < count; from += 1000) {
+        let q = supabaseClient.from(table).select(selectCols);
+        if (filterFn) q = filterFn(q);
+        if (orderCol) q = q.order(orderCol, { ascending: true });
+        promises.push(q.range(from, from + 999));
+      }
+      const results = await Promise.all(promises);
+      let all = [];
+      for (let i = 0; i < results.length; i++) {
+        if (results[i].error) throw results[i].error;
+        if (results[i].data) all = all.concat(results[i].data);
+      }
+      return all;
+    }
+
+    let all = [];
+    let from = 0;
+    while (true) {
+      let q = supabaseClient.from(table).select(selectCols);
+      if (filterFn) q = filterFn(q);
+      if (orderCol) q = q.order(orderCol, { ascending: true });
+      const res = await q.range(from, from + 999);
+      if (res.error) throw res.error;
+      const data = res.data;
+      if (!data || data.length === 0) break;
+      all = all.concat(data);
+      if (data.length < 1000) break;
+      from += 1000;
+    }
+    return all;
+  }
+
+  (function setupReportCaptionTitle() {
+    const DEFAULT_PAGE_TITLE = document.title || 'Student Withdrawal System';
+    function sanitizeFilename(name) {
+      return String(name || '')
+        .replace(/[\r\n\t]+/g, ' ')
+        .replace(/[\\/:*?"<>|]/g, '-')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+    function extractReportCaption(rootDoc, useFallback = true) {
+      try {
+        const doc = rootDoc || document;
+        const scope = doc.querySelector('#print-container') || doc.querySelector('#reportContent') || doc.body;
+        if (!scope) return useFallback ? 'Student Withdrawal SLC' : '';
+        const explicit = scope.querySelector('.main-title, .form-title, .report-title, h4, h5');
+        if (explicit && (explicit.innerText || explicit.textContent || '').trim()) {
+          return sanitizeFilename(explicit.innerText || explicit.textContent);
+        }
+      } catch (e) {}
+      return useFallback ? 'Student Withdrawal SLC' : '';
+    }
+    window.getReportExportTitle = extractReportCaption;
+    const origPrint = window.print.bind(window);
+    window.print = function() {
+      const prev = document.title;
+      const caption = extractReportCaption(document, true);
+      if (caption) document.title = caption;
+      try {
+        return origPrint();
+      } finally {
+        setTimeout(() => { document.title = prev || DEFAULT_PAGE_TITLE; }, 1200);
+      }
+    };
+    window.addEventListener('beforeprint', function() {
+      const caption = extractReportCaption(document, true);
+      if (caption) document.title = caption;
+    });
+    window.addEventListener('afterprint', function() {
+      document.title = DEFAULT_PAGE_TITLE;
+    });
+  })();
+
+  function applyBootstrapData(d) {
+    if (!d) return;
+    if (d.nextSLC) {
+      document.getElementById('nextSLC').innerText = d.nextSLC;
+      currentSLC = d.nextSLC;
+    }
+    if (d.institute) institute = d.institute;
+    if (d.userName) document.getElementById('activeUser').value = d.userName;
+    if (d.perms) userPerms = d.perms;
+
+    const sess = document.getElementById('fSession');
+    const bSess = document.getElementById('bSession');
+    const prevFSess = sess.value;
+    const prevBSess = bSess.value;
+
+    sess.innerHTML = '<option value="" selected disabled>--Select--</option><option value="">All</option>';
+    bSess.innerHTML = '<option value="" selected disabled>Select Session</option>';
+    (d.sessions || []).forEach(s => {
+      sess.add(new Option(s, s));
+      bSess.add(new Option(s, s));
+    });
+    if (prevFSess) sess.value = prevFSess;
+    if (prevBSess) bSess.value = prevBSess;
+
+    listClassData = d.classSections || {};
+    const cls = document.getElementById('fClass');
+    const bCls = document.getElementById('bClass');
+    const prevFCls = cls.value;
+    const prevBCls = bCls.value;
+
+    cls.innerHTML = '<option value="" selected disabled>--Select--</option><option value="">All</option>';
+    bCls.innerHTML = '<option value="" selected disabled>Select Class</option>';
+    let sortedKeys = sortClasses(Object.keys(listClassData));
+    sortedKeys.forEach(c => {
+      cls.add(new Option(c, c));
+      bCls.add(new Option(c, c));
+    });
+    if (prevFCls) cls.value = prevFCls;
+    if (prevBCls) bCls.value = prevBCls;
+  }
+
+  async function loadInitialDataDirect() {
+    document.getElementById('leaveDate').valueAsDate = new Date();
+    document.getElementById('loader').style.display = 'block';
+
+    try {
+      const rawEmail = (document.getElementById('active_user_email_raw').value || '').trim();
+      const isValidEmail = rawEmail && rawEmail.indexOf('userEmail') === -1;
+
+      const pInst = supabaseClient.from('Institute_Data').select('*').order('id', { ascending: true }).limit(1);
+      const pSess = supabaseClient.from('Session_Sheet').select('*').order('id', { ascending: true });
+      const pCS = supabaseClient.from('Class_Section_Sheet').select('class,section');
+      const pMaxSLC = supabaseClient.from('Withdrawan_Students_Sheet').select('slcno').order('slcno', { ascending: false }).limit(1);
+      const pUser = isValidEmail
+        ? supabaseClient.from('Users_Sheet').select('*').ilike('email', rawEmail).limit(5)
+        : Promise.resolve({ data: null });
+
+      const [rInst, rSess, rCS, rMaxSLC, rUser] = await Promise.allSettled([pInst, pSess, pCS, pMaxSLC, pUser]);
+
+      let inst = {};
+      if (rInst.status === 'fulfilled' && rInst.value && rInst.value.data && rInst.value.data.length > 0) {
+        let d = rInst.value.data[0];
+        inst = {
+          name: d.instituteName || '',
+          address: d.address || '',
+          phone: d.phone || '',
+          whatsapp: d.whatsapp || '',
+          waToken: d.waToken ? String(d.waToken).trim() : '',
+          email: d.email || '',
+          boardReg: d.boardRegNo || '',
+          psra: d.psraRegNo || '',
+          logo: resolveLogoUrl(d.schoolLogo)
+        };
+      }
+
+      sessionDataCache = (rSess.status === 'fulfilled' && rSess.value && rSess.value.data) ? rSess.value.data : [];
+      let sessions = sessionDataCache.map(r => r.session).filter(Boolean);
+
+      let classSections = {};
+      let csRows = (rCS.status === 'fulfilled' && rCS.value && rCS.value.data) ? rCS.value.data : [];
+      csRows.forEach(r => {
+        if(r.class) {
+          if(!classSections[r.class]) classSections[r.class] = [];
+          if(r.section && !classSections[r.class].includes(r.section)) classSections[r.class].push(r.section);
+        }
+      });
+
+      let nextSLC = 1;
+      if (rMaxSLC.status === 'fulfilled' && rMaxSLC.value && rMaxSLC.value.data && rMaxSLC.value.data.length > 0) {
+        let n = Number(rMaxSLC.value.data[0].slcno);
+        if (!isNaN(n)) nextSLC = n + 1;
+      }
+
+      let activeUserName = isValidEmail ? rawEmail : "Admin";
+      let perms = { canAdd: "Yes", canEdit: "Yes", canDelete: "Yes" };
+      if (rUser.status === 'fulfilled' && rUser.value && rUser.value.data && rUser.value.data.length > 0) {
+        let u = rUser.value.data[0];
+        activeUserName = u.empName || u.name || activeUserName;
+        perms.canAdd = u.isAddStd || u.canAdd || "Yes";
+        perms.canEdit = u.isEditStd || u.canEdit || "Yes";
+        perms.canDelete = u.isDeleteStd || u.canDelete || "Yes";
+      }
+
+      const initData = {
+        institute: inst,
+        sessions: sessions,
+        classSections: classSections,
+        nextSLC: nextSLC,
+        userName: activeUserName,
+        perms: perms
+      };
+
+      try { localStorage.setItem(SCL_INIT_CACHE_KEY, JSON.stringify(initData)); } catch(e){}
+      applyBootstrapData(initData);
+
+      fetchWithdrawalListDirect();
+
+    } catch (err) {
+      console.error(err);
+      Swal.fire('Error', 'Initialization failed: ' + err.message, 'error');
+    } finally {
+      document.getElementById('loader').style.display = 'none';
+    }
+  }
+
+  window.onload = function() {
+    try {
+      let cached = localStorage.getItem(SCL_INIT_CACHE_KEY);
+      if (cached) {
+        applyBootstrapData(JSON.parse(cached));
+      }
+    } catch(e){}
+    loadInitialDataDirect();
+  };
+
+  function loadListSections() {
+      const c = document.getElementById('fClass').value;
+      const s = document.getElementById('fSection');
+      s.innerHTML = '<option value="" selected disabled>--Select--</option><option value="">All</option>';
+      if(c && listClassData[c]) listClassData[c].forEach(x => s.add(new Option(x, x)));
+  }
+
+  function loadBulkSections() {
+      const c = document.getElementById('bClass').value;
+      const s = document.getElementById('bSection');
+      s.innerHTML = '<option value="" selected disabled>Select Section</option>';
+      if(c && listClassData[c]) listClassData[c].forEach(x => s.add(new Option(x, x)));
+  }
+
+  async function loadBulkData() {
+      const ses = document.getElementById('bSession').value;
+      const cls = document.getElementById('bClass').value;
+      const sec = document.getElementById('bSection').value;
+      const gender = document.getElementById('bGender').value;
+
+      if(!ses || !cls || !sec || !gender) return;
+
+      document.getElementById('bulkBody').innerHTML = '<tr><td colspan="7" class="text-center py-4"><i class="fas fa-spinner fa-spin"></i> Loading...</td></tr>';
+      try {
+        let q = supabaseClient.from('Student _Enrollment')
+          .select('studentID,studentName,fatherName,class,section,session,gender,status')
+          .eq('session', ses)
+          .eq('class', cls)
+          .eq('section', sec);
+
+        const { data: eData, error } = await q;
+        if (error) throw error;
+
+        const tbody = document.getElementById('bulkBody');
+        tbody.innerHTML = '';
+
+        let latestMap = {};
+        (eData || []).forEach(r => {
+          let sid = String(r.studentID);
+          latestMap[sid] = r;
+        });
+
+        let output = [];
+        for(let sid in latestMap) {
+          let r = latestMap[sid];
+          if (gender && gender !== "All" && String(r.gender || '').toLowerCase() !== String(gender).toLowerCase()) continue;
+          let st = String(r.status || '').toLowerCase();
+          if(st.includes('active') || st.includes('admitted')) {
+            output.push({ id: r.studentID, name: r.studentName, fname: r.fatherName });
+          }
+        }
+
+        if(output.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="text-center text-danger py-4">No Active students found.</td></tr>';
+          return;
+        }
+
+        output.forEach((s, i) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td class="text-center"><input type="checkbox" class="bulk-chk form-check-input" style="border:1.5px solid #64748b; accent-color: var(--psa-primary);" value="${s.id}"></td><td>${i+1}</td><td class="fw-bold">${s.id}</td><td class="text-start fw-bold">${s.name}</td><td class="text-start">${s.fname}</td><td>${cls} (${sec})</td><td>${ses}</td>`;
+            tbody.appendChild(tr);
+        });
+      } catch(err) {
+        document.getElementById('bulkBody').innerHTML = '<tr><td colspan="7" class="text-center text-danger py-4">' + err.message + '</td></tr>';
+      }
+  }
+
+  function toggleAll(headerChk) {
+      const chks = document.querySelectorAll('.bulk-chk');
+      chks.forEach(c => c.checked = headerChk.checked);
+  }
+
+  async function saveBulk() {
+      if(userPerms.canAdd !== 'Yes') { Swal.fire('Permission Denied', 'Sorry! you do not have permission to withdraw students.', 'error'); return; }
+      const reason = document.getElementById('bReason').value;
+      if(!reason) { Swal.fire('Error', 'Please select a Withdraw Reason.', 'error'); return; }
+      const chks = document.querySelectorAll('.bulk-chk:checked');
+      if(chks.length === 0) { Swal.fire('Error', 'Please select at least one student.', 'error'); return; }
+      const ids = Array.from(chks).map(c => c.value);
+
+      Swal.fire({
+        title: `Withdraw ${ids.length} Students?`,
+        text: "Are you sure? This action will generate SLCs for all selected students.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Proceed'
+      }).then(async res => {
+          if(res.isConfirmed) {
+              document.getElementById('loader').style.display = 'block';
+              try {
+                const user = document.getElementById('activeUser').value;
+                const now = new Date();
+                const nowIso = now.toISOString();
+                const todayStr = toInputDate(now);
+                const currentYear = String(now.getFullYear());
+
+                const { data: maxRows } = await supabaseClient
+                  .from('Withdrawan_Students_Sheet')
+                  .select('id,slcno')
+                  .order('id', { ascending: false })
+                  .limit(1);
+
+                let wMaxId = (maxRows && maxRows.length > 0 && maxRows[0].id) ? Number(maxRows[0].id) : 0;
+
+                const { data: maxSlcRows } = await supabaseClient
+                  .from('Withdrawan_Students_Sheet')
+                  .select('slcno')
+                  .order('slcno', { ascending: false })
+                  .limit(1);
+
+                let newSLC = (maxSlcRows && maxSlcRows.length > 0 && maxSlcRows[0].slcno) ? Number(maxSlcRows[0].slcno) + 1 : 1;
+
+                let withdrawRowsToInsert = [];
+                let enrollUpdatePromises = [];
+                let count = 0;
+
+                for (let sid of ids) {
+                  let student = await getLatestStudentRowDirect(sid);
+                  if (student) {
+                    let currentClass = student.class;
+
+                    enrollUpdatePromises.push(
+                      supabaseClient.from('Student _Enrollment')
+                        .update({
+                          status: "Withdraw (SLC)",
+                          leavingClass: currentClass,
+                          leavingDate: todayStr,
+                          leavingYear: currentYear,
+                          leavingReason: reason,
+                          savedBy: user,
+                          savedDateTime: nowIso
+                        })
+                        .eq('id', student.id)
+                    );
+
+                    wMaxId++;
+                    withdrawRowsToInsert.push({
+                      id: wMaxId,
+                      slcno: newSLC,
+                      studentid: Number(sid),
+                      leavingclass: currentClass,
+                      leavingdate: todayStr,
+                      leavingyear: currentYear,
+                      withdrawanreason: reason,
+                      status: "Withdraw (SLC)",
+                      conduct: "Good",
+                      issuedate: nowIso,
+                      savedby: user,
+                      saveddatetime: nowIso
+                    });
+
+                    newSLC++;
+                    count++;
+                  }
+                }
+
+                if (enrollUpdatePromises.length > 0) await Promise.all(enrollUpdatePromises);
+                if (withdrawRowsToInsert.length > 0) {
+                  const { error: insErr } = await supabaseClient.from('Withdrawan_Students_Sheet').insert(withdrawRowsToInsert);
+                  if (insErr) throw insErr;
+                }
+
+                document.getElementById('loader').style.display = 'none';
+                Swal.fire('Success', `${count} students withdrawn successfully!`, 'success');
+                loadBulkData();
+                fetchWithdrawalListDirect();
+
+              } catch(err) {
+                document.getElementById('loader').style.display = 'none';
+                Swal.fire('Error', err.message || 'Bulk withdrawal failed', 'error');
+              }
+          }
+      });
+  }
+
+  async function getLatestStudentRowDirect(studentId) {
+    const { data: records, error } = await supabaseClient
+      .from('Student _Enrollment')
+      .select('*')
+      .eq('studentID', Number(studentId));
+
+    if (error || !records || records.length === 0) return null;
+
+    if (sessionDataCache.length === 0) {
+      const { data: sSheet } = await supabaseClient.from('Session_Sheet').select('*');
+      if (sSheet) sessionDataCache = sSheet;
+    }
+
+    let sessionEndMap = {};
+    sessionDataCache.forEach(s => {
+      sessionEndMap[String(s.session).trim()] = s.endDate ? new Date(s.endDate).getTime() : 0;
+    });
+
+    records.sort((a,b) => {
+      let endA = sessionEndMap[String(a.session || '').trim()] || 0;
+      let endB = sessionEndMap[String(b.session || '').trim()] || 0;
+      return endB - endA;
+    });
+
+    return records[0];
+  }
+
+  async function searchData() {
+     if(userPerms.canAdd !== 'Yes') {
+       Swal.fire('Permission Denied', 'Sorry! you do not have permission to withdraw a student. Please contact the Admin.', 'error');
+       return;
+     }
+     const id = (document.getElementById('searchID').value || '').trim();
+     if(!id) return;
+
+     document.getElementById('loader').style.display = 'block';
+     try {
+        let studentFound = await getLatestStudentRowDirect(id);
+        if (!studentFound) {
+          document.getElementById('loader').style.display = 'none';
+          Swal.fire('Error', 'Student ID Not Found', 'error');
+          resetForm();
+          return;
+        }
+
+        const sidNum = Number(id);
+        const [gRes, attRes] = await Promise.all([
+          supabaseClient.from('Guardian_Details').select('currentAddres,whatsAppNo,contactNo').eq('studentID', sidNum).limit(1),
+          supabaseClient.from('Student_Attendance_Sheet').select('attn_date,attn_status').eq('student_id', sidNum)
+        ]);
+
+        let gRow = (gRes.data && gRes.data.length > 0) ? gRes.data[0] : {};
+        let address = gRow.currentAddres || "";
+        let whatsapp = gRow.whatsAppNo || gRow.contactNo || "";
+        let isWithdrawn = (studentFound.status && String(studentFound.status).includes("Withdraw"));
+
+        let totalDaysCount = 0;
+        let presentCount = 0;
+        let attPercentage = "0%";
+
+        let currentSession = studentFound.session;
+        let sObj = sessionDataCache.find(s => s.session === currentSession);
+        if (sObj && sObj.startDate && sObj.endDate && attRes.data) {
+          let startDate = new Date(sObj.startDate);
+          let endDate = new Date(sObj.endDate);
+          attRes.data.forEach(att => {
+            let d = new Date(att.attn_date);
+            if (d >= startDate && d <= endDate) {
+              totalDaysCount++;
+              if (String(att.attn_status || '').toLowerCase() === "present") presentCount++;
+            }
+          });
+          if (totalDaysCount > 0) {
+            attPercentage = Math.round((presentCount / totalDaysCount) * 100) + "%";
+          }
+        }
+
+        document.getElementById('loader').style.display = 'none';
+
+        if (isWithdrawn) {
+          Swal.fire('Already Withdrawn', `Student <b>${studentFound.studentName}</b> already withdrawn on ${formatDisplayDate(studentFound.leavingDate)}`, 'warning');
+          resetForm();
+          return;
+        }
+
+        const resObj = {
+          id: studentFound.studentID,
+          name: studentFound.studentName,
+          fatherName: studentFound.fatherName,
+          currClass: studentFound.class,
+          section: studentFound.section,
+          dobInput: toInputDate(studentFound.dateOfBirth),
+          admDateInput: toInputDate(studentFound.admissionDate),
+          admClass: studentFound.amissionClass || studentFound.admissionClass,
+          awrNo: studentFound.awrNo,
+          pob: studentFound.placeOfBirth,
+          religion: studentFound.religion,
+          nationality: studentFound.country || "Pakistani",
+          photo: resolveStudentPhoto(studentFound.photo || studentFound.studentPhoto),
+          address: address,
+          gender: studentFound.gender || "",
+          whatsapp: whatsapp,
+          attendance: attPercentage,
+          arrears: 0
+        };
+
+        fillForm(resObj);
+        document.getElementById('attend').value = resObj.attendance || "0%";
+        document.getElementById('arrears').value = 0;
+        document.getElementById('btnPrint').classList.add('d-none');
+
+     } catch(err) {
+        document.getElementById('loader').style.display = 'none';
+        Swal.fire('Error', err.message || 'Search failed', 'error');
+     }
+  }
+
+  function fillForm(res) {
+       ['stdID','stdName','fatherName','dob','dobTxt','admDate','admClass','awrNo','address'].forEach(k => document.getElementById(k).value = res[k.replace('std','').toLowerCase()] || res[k] || '');
+       document.getElementById('dob').value = res.dobInput;
+       document.getElementById('admDate').value = res.admDateInput;
+       updateDOBWords();
+       document.getElementById('currClass').value = res.currClass + ' (' + (res.section || '-') + ')';
+       document.getElementById('h_photo').value = res.photo || "";
+       document.getElementById('h_pob').value = res.pob || "";
+       document.getElementById('h_religion').value = res.religion || "Islam";
+       document.getElementById('h_nation').value = res.nationality || "Pakistani";
+       document.getElementById('h_gender').value = res.gender || "";
+       document.getElementById('h_whatsapp').value = res.whatsapp || "";
+  }
+
+  function confirmSave() {
+     if(userPerms.canAdd !== 'Yes') { Swal.fire('Permission Denied', 'Sorry! you do not have permission to withdraw a student.', 'error'); return; }
+     const arr = Number(document.getElementById('arrears').value);
+     if(arr > 0) { Swal.fire('Cannot Save', `You cannot save this record because <b>${arr}</b> fee arrears are pending.`, 'error'); return; }
+     const isEdit = document.getElementById('isEditMode').value === "true";
+     Swal.fire({
+       title: isEdit ? 'Confirm Update?' : 'Are you sure?',
+       text: isEdit ? "Update existing record?" : "Do you want to save this withdrawal record?",
+       icon: 'question',
+       showCancelButton: true,
+       cancelButtonColor: '#dc3545',
+       confirmButtonText: isEdit ? 'Yes, Update' : 'Yes, Save'
+     }).then((result) => {
+       if (result.isConfirmed) {
+         if(isEdit) updateRecordDirect();
+         else saveRecordDirect();
+       }
+     });
+  }
+
+  // --- WHATSAPP HELPERS (SAFE WITHOUT BACKTICKS) ---
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatWhatsAppNumber(num) {
+    var digits = String(num || '').replace(/\D/g, '');
+    if (!digits) return '';
+    if (digits.indexOf('00') === 0) digits = digits.substring(2);
+    if (digits.charAt(0) === '0' && digits.length === 11) {
+      digits = '92' + digits.substring(1);
+    } else if (digits.charAt(0) === '3' && digits.length === 10) {
+      digits = '92' + digits;
+    }
+    return digits;
+  }
+
+  function buildWithdrawalWhatsAppMessage(data) {
+    var isFemale = String(data.gender || '').trim().toLowerCase() === 'female';
+    var childPhrase = isFemale ? 'آپ کی بچی' : 'آپ کے بچے';
+    var schoolName = (institute && institute.name) ? institute.name : 'School';
+
+    var lines = [
+      'معزز ' + data.fatherName + '! ' + childPhrase + ' ' + data.studentName + ' کو سکول چھوڑنے کی سرٹیفیکٹ دے دی گئی ہے۔',
+      '',
+      'Details!',
+      '',
+      'SLC #: ' + data.slcNo + ' | Student ID: ' + data.studentId,
+      'Student Name: ' + data.studentName,
+      'Father Name: ' + data.fatherName,
+      'Leaving Class: ' + data.leavingClass,
+      'Leaving Date: ' + data.leavingDate,
+      'Leaving Reason: ' + data.leavingReason,
+      '',
+      'Regards: ' + schoolName
+    ];
+    return lines.join('\n');
+  }
+
+  function openWhatsAppModal(waData) {
+    var msg = buildWithdrawalWhatsAppMessage(waData);
+    var defaultPhone = waData.whatsapp || '';
+
+    var modalHtml = [
+      '<div class="text-start" style="font-size:13px;">',
+        '<div class="alert alert-success py-2 px-3 mb-3">',
+          '<i class="fas fa-check-circle me-1"></i> Student withdrawn successfully! (<b>SLC #: ' + escapeHtml(waData.slcNo) + '</b>)',
+        '</div>',
+        '<div class="mb-2">',
+          '<label class="form-label fw-bold text-dark" style="font-size:11px;">Guardian WhatsApp Number:</label>',
+          '<input type="text" id="waTargetPhone" class="form-control form-control-sm border" placeholder="e.g. 03001234567">',
+          '<div id="waPhoneError" class="text-danger small mt-1 d-none">Please enter a valid WhatsApp number.</div>',
+        '</div>',
+        '<div class="mb-3">',
+          '<label class="form-label fw-bold text-dark" style="font-size:11px;">WhatsApp Message:</label>',
+          '<textarea id="waMsgPreview" class="form-control form-control-sm border" rows="10" dir="auto" style="font-size:12px; background:#f8fafc;"></textarea>',
+        '</div>',
+        '<div class="d-grid gap-2">',
+          '<button type="button" class="btn btn-success fw-bold" style="background: linear-gradient(135deg, #10b981, #047857); border:none; border-radius:4px;" onclick="sendWithdrawWhatsApp(\'api\')">',
+            '<i class="fab fa-whatsapp me-2"></i>Send Message via API (Direct)',
+          '</button>',
+          '<button type="button" class="btn btn-success fw-bold" style="border-radius:4px;" onclick="sendWithdrawWhatsApp(\'desktop\')">',
+            '<i class="fab fa-whatsapp me-2"></i>Send Message on Desktop WhatsApp',
+          '</button>',
+          '<button type="button" class="btn btn-primary fw-bold" style="border-radius:4px;" onclick="sendWithdrawWhatsApp(\'web\')">',
+            '<i class="fas fa-globe me-2"></i>Send Message on Web WhatsApp',
+          '</button>',
+        '</div>',
+      '</div>'
+    ].join('');
+
+    Swal.fire({
+      title: '<span style="color:#047857; font-size:18px;"><i class="fab fa-whatsapp text-success me-2"></i>Withdraw Saved - Send WhatsApp</span>',
+      html: modalHtml,
+      width: 550,
+      showConfirmButton: false,
+      showCancelButton: true,
+      cancelButtonText: 'Close',
+      cancelButtonColor: '#6c757d',
+      allowOutsideClick: false,
+      didOpen: function() {
+        var phoneEl = document.getElementById('waTargetPhone');
+        var msgEl = document.getElementById('waMsgPreview');
+        if (phoneEl) phoneEl.value = defaultPhone;
+        if (msgEl) msgEl.value = msg;
+      }
+    });
+  }
+
+  function sendWithdrawWhatsApp(mode) {
+    var phoneEl = document.getElementById('waTargetPhone');
+    var msgEl = document.getElementById('waMsgPreview');
+    var errDiv = document.getElementById('waPhoneError');
+    var rawPhone = phoneEl ? phoneEl.value : '';
+    var msg = msgEl ? msgEl.value : '';
+    var phone = formatWhatsAppNumber(rawPhone);
+
+    if (!phone) {
+      if (errDiv) errDiv.classList.remove('d-none');
+      return;
+    }
+    if (errDiv) errDiv.classList.add('d-none');
+
+    if (mode === 'api') {
+      var token = (institute && institute.waToken) ? String(institute.waToken).trim() : '';
+      if (!token) {
+        return Swal.fire('Configuration Missing', 'Please save your WhatsApp API Key in the Institute Details Form first.', 'error');
+      }
+      Swal.close();
+      document.getElementById('loader').style.display = 'block';
+      google.script.run
+        .withSuccessHandler(function(res) {
+          document.getElementById('loader').style.display = 'none';
+          if (res && res.status === 'success') {
+            Swal.fire({
+              icon: 'success',
+              title: 'Message Sent!',
+              text: 'WhatsApp withdrawal alert sent to ' + phone,
+              timer: 2000,
+              showConfirmButton: false
+            });
+          } else {
+            var errMsg = (res && res.message) ? res.message : 'Failed to send message.';
+            Swal.fire('Send Failed', errMsg, 'error');
+          }
+        })
+        .withFailureHandler(function(err) {
+          document.getElementById('loader').style.display = 'none';
+          Swal.fire('Error', (err && err.message) ? err.message : String(err), 'error');
+        })
+        .sendWhatsAppWithdrawWaSender(token, phone, msg);
+      return;
+    }
+
+    var encodedMsg = encodeURIComponent(msg);
+    if (mode === 'desktop') {
+      var desktopUrl = 'whatsapp://send?phone=' + phone + '&text=' + encodedMsg;
+      try {
+        var a = document.createElement('a');
+        a.href = desktopUrl;
+        a.target = '_top';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      } catch (e) {
+        window.open(desktopUrl, '_blank');
+      }
+    } else {
+      var webUrl = 'https://web.whatsapp.com/send?phone=' + phone + '&text=' + encodedMsg;
+      window.open(webUrl, '_blank');
+    }
+  }
+
+  async function saveRecordDirect() {
+     const btn = document.getElementById('btnSubmitForm');
+     btn.disabled = true;
+     document.getElementById('loader').style.display = 'block';
+
+     try {
+        const id = document.getElementById('stdID').value;
+        const currentClass = document.getElementById('currClass').value.split(' (')[0];
+        const leaveDate = document.getElementById('leaveDate').value;
+        const conduct = document.getElementById('conduct').value;
+        const reasonText = document.getElementById('reasonText').value;
+        const savedBy = document.getElementById('activeUser').value;
+        const now = new Date();
+        const nowIso = now.toISOString();
+
+        let student = await getLatestStudentRowDirect(id);
+        if(!student) throw new Error("Student ID not found");
+        if(String(student.status || '').includes("Withdraw")) {
+          throw new Error("Record already saved! Student is already withdrawn.");
+        }
+
+        let whatsappNo = document.getElementById('h_whatsapp').value;
+        if (!whatsappNo) {
+          const { data: gData } = await supabaseClient
+            .from('Guardian_Details')
+            .select('whatsAppNo,contactNo')
+            .eq('studentID', Number(id))
+            .limit(1);
+          if (gData && gData.length > 0) {
+            whatsappNo = gData[0].whatsAppNo || gData[0].contactNo || "";
+          }
+        }
+
+        const { data: maxRows } = await supabaseClient.from('Withdrawan_Students_Sheet').select('id,slcno').order('id', { ascending: false }).limit(1);
+        let wMaxId = (maxRows && maxRows.length > 0 && maxRows[0].id) ? Number(maxRows[0].id) + 1 : 1;
+
+        const { data: maxSlcRows } = await supabaseClient.from('Withdrawan_Students_Sheet').select('slcno').order('slcno', { ascending: false }).limit(1);
+        let newSLC = (maxSlcRows && maxSlcRows.length > 0 && maxSlcRows[0].slcno) ? Number(maxSlcRows[0].slcno) + 1 : 1;
+
+        const { error: eErr } = await supabaseClient.from('Student _Enrollment')
+          .update({
+            status: "Withdraw (SLC)",
+            leavingClass: currentClass,
+            leavingDate: leaveDate,
+            leavingYear: String(now.getFullYear()),
+            leavingReason: reasonText,
+            savedBy: savedBy,
+            savedDateTime: nowIso
+          })
+          .eq('id', student.id);
+        if (eErr) throw eErr;
+
+        const { error: wErr } = await supabaseClient.from('Withdrawan_Students_Sheet').insert({
+          id: wMaxId,
+          slcno: newSLC,
+          studentid: Number(id),
+          leavingclass: currentClass,
+          leavingdate: leaveDate,
+          leavingyear: String(now.getFullYear()),
+          withdrawanreason: reasonText,
+          status: "Withdraw (SLC)",
+          conduct: conduct,
+          issuedate: nowIso,
+          savedby: savedBy,
+          saveddatetime: nowIso
+        });
+        if (wErr) throw wErr;
+
+        document.getElementById('loader').style.display = 'none';
+        btn.disabled = false;
+        currentSLC = newSLC;
+        document.getElementById('nextSLC').innerText = newSLC;
+        document.getElementById('btnPrint').classList.remove('d-none');
+        fetchWithdrawalListDirect();
+
+        openWhatsAppModal({
+          slcNo: newSLC,
+          studentId: id,
+          studentName: document.getElementById('stdName').value || student.studentName || '',
+          fatherName: document.getElementById('fatherName').value || student.fatherName || '',
+          leavingClass: currentClass,
+          leavingDate: formatDisplayDate(leaveDate),
+          leavingReason: reasonText,
+          gender: student.gender || document.getElementById('h_gender').value || '',
+          whatsapp: whatsappNo
+        });
+
+     } catch(err) {
+        document.getElementById('loader').style.display = 'none';
+        btn.disabled = false;
+        Swal.fire('Error', err.message || 'Save failed', 'error');
+     }
+  }
+
+  async function updateRecordDirect() {
+      document.getElementById('loader').style.display = 'block';
+      try {
+        const id = document.getElementById('stdID').value;
+        const slc = document.getElementById('editSLC').value;
+        const leaveDate = document.getElementById('leaveDate').value;
+        const conduct = document.getElementById('conduct').value;
+        const reasonText = document.getElementById('reasonText').value;
+
+        let student = await getLatestStudentRowDirect(id);
+        if(student) {
+          await supabaseClient.from('Student _Enrollment')
+            .update({
+              leavingDate: leaveDate,
+              leavingReason: reasonText
+            })
+            .eq('id', student.id);
+        }
+
+        const { error } = await supabaseClient.from('Withdrawan_Students_Sheet')
+          .update({
+            leavingdate: leaveDate,
+            withdrawanreason: reasonText,
+            conduct: conduct
+          })
+          .eq('slcno', Number(slc));
+        if (error) throw error;
+
+        document.getElementById('loader').style.display = 'none';
+        Swal.fire('Updated!', 'Record Updated Successfully!', 'success');
+        document.getElementById('btnPrint').classList.remove('d-none');
+        fetchWithdrawalListDirect();
+
+      } catch(err) {
+        document.getElementById('loader').style.display = 'none';
+        Swal.fire('Error', err.message || 'Update failed', 'error');
+      }
+  }
+
+  async function fetchWithdrawalListDirect() {
+    try {
+      const [wData, eData] = await Promise.all([
+        fetchAllDirect('Withdrawan_Students_Sheet', '*', null, 'slcno'),
+        fetchAllDirect('Student _Enrollment', 'studentID,studentName,fatherName,session,section,admissionDate,gender', null, 'studentID')
+      ]);
+
+      if (sessionDataCache.length === 0) {
+        const { data: sSheet } = await supabaseClient.from('Session_Sheet').select('*');
+        if (sSheet) sessionDataCache = sSheet;
+      }
+
+      let sessionEndMap = {};
+      sessionDataCache.forEach(s => {
+        sessionEndMap[String(s.session || '').trim()] = s.endDate ? new Date(s.endDate).getTime() : 0;
+      });
+
+      let eMap = {};
+      (eData || []).forEach(r => {
+        let sid = String(r.studentID);
+        let endT = sessionEndMap[String(r.session || '').trim()] || 0;
+        if (!eMap[sid] || endT >= eMap[sid].endT) {
+          eMap[sid] = {
+            name: r.studentName,
+            fname: r.fatherName,
+            session: r.session,
+            section: r.section,
+            admDate: r.admissionDate,
+            gender: r.gender,
+            endT: endT
+          };
+        }
+      });
+
+      let output = [];
+      (wData || []).forEach(r => {
+        let id = String(r.studentid);
+        let info = eMap[id] || { name:'-', fname:'-', session:'', section:'', admDate:'', gender:'-' };
+        output.push({
+          slc: Number(r.slcno) || 0,
+          id: id,
+          name: info.name,
+          fname: info.fname,
+          classVal: r.leavingclass,
+          section: info.section,
+          session: info.session,
+          admDate: formatDisplayDate(info.admDate),
+          leaveDate: formatDisplayDate(r.leavingdate),
+          issueDate: formatDisplayDate(r.issuedate),
+          issueDateRaw: r.issuedate ? new Date(r.issuedate).getTime() : 0,
+          reason: r.withdrawanreason,
+          status: r.status,
+          conduct: r.conduct,
+          gender: info.gender
+        });
+      });
+
+      output.sort((a,b) => b.slc - a.slc);
+      withdrawalData = output;
+      applyListFilters();
+
+    } catch(err) {
+      console.error(err);
+    }
+  }
+
+  function resetForm() {
+    document.getElementById('slcForm').reset();
+    document.getElementById('leaveDate').valueAsDate = new Date();
+    document.getElementById('btnPrint').classList.add('d-none');
+    document.getElementById('searchPanel').style.display = 'block';
+    document.getElementById('btnSaveText').innerText = "Save";
+    document.getElementById('isEditMode').value = "false";
+    document.getElementById('editSLC').value = "";
+    document.getElementById('h_gender').value = "";
+    document.getElementById('h_whatsapp').value = "";
+    document.getElementById('attend').value = "0%";
+    document.getElementById('arrears').value = "0";
+  }
+
+  function applyListFilters() {
+      const sSess = document.getElementById('fSession').value;
+      const sCls = document.getElementById('fClass').value;
+      const sSec = document.getElementById('fSection').value;
+      const sID = document.getElementById('fID').value;
+      const dStart = document.getElementById('fDateStart').value;
+      const dEnd = document.getElementById('fDateEnd').value;
+      const q = document.getElementById('listSearch').value.toLowerCase();
+      const sGender = document.getElementById('fGender').value;
+
+      filteredList = withdrawalData.filter(r => {
+          if(sSess && r.session !== sSess) return false;
+          if(sCls && r.classVal !== sCls) return false;
+          if(sSec && r.section !== sSec) return false;
+          if(sID && String(r.id) !== String(sID)) return false;
+          if(sGender && sGender !== "All" && String(r.gender || '').toLowerCase() !== sGender.toLowerCase()) return false;
+
+          if(dStart && dEnd) {
+            if(r.issueDateRaw < new Date(dStart).getTime() || r.issueDateRaw > new Date(dEnd).getTime() + 86400000) return false;
+          }
+          if(q) {
+            if(!((r.name || '').toLowerCase().includes(q) || (r.fname || '').toLowerCase().includes(q))) return false;
+          }
+          return true;
+      });
+      currentPage = 1;
+      renderTable();
+  }
+
+  function sortData(key) {
+      if(sortOrder.key === key) sortOrder.dir *= -1;
+      else sortOrder = { key:key, dir:1 };
+      filteredList.sort((a,b) => {
+          let valA = a[key] ? a[key].toString().toLowerCase() : "";
+          let valB = b[key] ? b[key].toString().toLowerCase() : "";
+          if(valA < valB) return -1 * sortOrder.dir;
+          if(valA > valB) return 1 * sortOrder.dir;
+          return 0;
+      });
+      renderTable();
+  }
+
+  function renderTable() {
+      const tbody = document.getElementById('listBody');
+      const emptyState = document.getElementById('emptyState');
+      tbody.innerHTML = '';
+
+      if(filteredList.length === 0) {
+          emptyState.style.display = 'block';
+          document.getElementById('pageInfo').innerText = "Showing 0 to 0 of 0";
+          document.getElementById('pageCountInfo').innerText = "Page 1 of 1";
+          document.getElementById('btnPrev').disabled = true;
+          document.getElementById('btnNext').disabled = true;
+          return;
+      }
+
+      emptyState.style.display = 'none';
+      const start = (currentPage - 1) * rowsPerPage;
+      const pageData = filteredList.slice(start, start + rowsPerPage);
+      const totalPages = Math.ceil(filteredList.length / rowsPerPage);
+      const showEnd = Math.min(start + rowsPerPage, filteredList.length);
+
+      document.getElementById('pageInfo').innerText = 'Showing ' + (start + 1) + ' to ' + showEnd + ' of ' + filteredList.length;
+      document.getElementById('pageCountInfo').innerText = 'Page ' + currentPage + ' of ' + (totalPages || 1);
+
+      pageData.forEach((r, i) => {
+          const isRestored = r.status && String(r.status).toLowerCase().includes('restored');
+          const disAttr = isRestored ? 'disabled' : '';
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${start + i + 1}</td><td class="text-center fw-bold">${r.slc}</td><td>${r.id}</td><td class="text-start fw-bold text-uppercase">${r.name}</td><td class="text-start text-uppercase">${r.fname}</td><td class="text-center">${r.admDate}</td><td class="text-center">${r.leaveDate}</td><td class="text-center">${r.issueDate}</td><td><span class="badge" style="font-size:10.5px; padding:4px 8px; border-radius:3px; color:#fff; background:${r.status==='Active'?'#059669':'#dc2626'}">${r.status}</span></td>
+          <td class="text-center no-print">
+            <div class="d-flex justify-content-center gap-1">
+                <button class="btn-dual bg-blue p-0" style="width:76px; height:30px; font-size:11.5px;" ${disAttr} onclick="checkEdit('${r.id}', '${r.slc}')">
+                    <span class="btn-dual-icon" style="width:24px; min-width:24px;"><i class="fas fa-edit"></i></span>
+                    <span class="btn-dual-text" style="padding:0 6px;">Edit</span>
+                </button>
+                <button class="btn-dual bg-print p-0" style="width:76px; height:30px; font-size:11.5px;" ${disAttr} onclick="checkPrint('${r.id}', '${r.slc}')">
+                    <span class="btn-dual-icon" style="width:24px; min-width:24px;"><i class="fas fa-print"></i></span>
+                    <span class="btn-dual-text" style="padding:0 6px;">Print</span>
+                </button>
+                <button class="btn-dual bg-red p-0" style="width:84px; height:30px; font-size:11.5px;" ${disAttr} onclick="checkRestore('${r.id}')">
+                    <span class="btn-dual-icon" style="width:24px; min-width:24px;"><i class="fas fa-trash-restore"></i></span>
+                    <span class="btn-dual-text" style="padding:0 6px;">Restore</span>
+                </button>
+            </div>
+          </td>`;
+          tbody.appendChild(tr);
+      });
+      document.getElementById('btnPrev').disabled = (currentPage === 1);
+      document.getElementById('btnNext').disabled = (currentPage === totalPages);
+  }
+
+  function changeRowsPerPage() {
+    rowsPerPage = parseInt(document.getElementById('rowsPerPage').value);
+    currentPage = 1;
+    renderTable();
+  }
+  function prevPage() { if(currentPage>1) { currentPage--; renderTable(); } }
+  function nextPage() { const totalPages = Math.ceil(filteredList.length / rowsPerPage); if(currentPage < totalPages) { currentPage++; renderTable(); } }
+
+  function checkEdit(id, slc) {
+    if(userPerms.canEdit !== 'Yes') { Swal.fire('Permission Denied', 'Sorry! you do not have permission to edit records.', 'error'); return; }
+    editRowDirect(id, slc);
+  }
+  function checkRestore(id) {
+    if(userPerms.canEdit !== 'Yes') { Swal.fire('Permission Denied', 'Sorry! you do not have permission to restore students.', 'error'); return; }
+    restoreRowDirect(id);
+  }
+  function checkPrint(id, slc) {
+    if(userPerms.canAdd !== 'Yes') { Swal.fire('Permission Denied', 'Sorry! you do not have permission to print SLC.', 'error'); return; }
+    directPrintDuplicateDirect(id, slc);
+  }
+
+  async function editRowDirect(id, slc) {
+      document.getElementById('loader').style.display = 'block';
+      try {
+        let studentFound = await getLatestStudentRowDirect(id);
+        if(!studentFound) {
+          document.getElementById('loader').style.display = 'none';
+          return Swal.fire('Error','Data not found','error');
+        }
+
+        const sidNum = Number(id);
+        const { data: gData } = await supabaseClient.from('Guardian_Details').select('currentAddres,whatsAppNo,contactNo').eq('studentID', sidNum).limit(1);
+        let gRow = (gData && gData.length > 0) ? gData[0] : {};
+        let address = gRow.currentAddres || "";
+        let whatsapp = gRow.whatsAppNo || gRow.contactNo || "";
+
+        document.getElementById('loader').style.display = 'none';
+        document.getElementById('tabEntry').click();
+        document.getElementById('searchPanel').style.display = 'none';
+        document.getElementById('btnSaveText').innerText = "Update Record";
+        document.getElementById('isEditMode').value = "true";
+        document.getElementById('editSLC').value = slc;
+        document.getElementById('nextSLC').innerText = slc;
+        currentSLC = slc;
+
+        const resObj = {
+          id: studentFound.studentID,
+          name: studentFound.studentName,
+          fatherName: studentFound.fatherName,
+          currClass: studentFound.class,
+          section: studentFound.section,
+          dobInput: toInputDate(studentFound.dateOfBirth),
+          admDateInput: toInputDate(studentFound.admissionDate),
+          admClass: studentFound.amissionClass || studentFound.admissionClass,
+          awrNo: studentFound.awrNo,
+          pob: studentFound.placeOfBirth,
+          religion: studentFound.religion,
+          nationality: studentFound.country || "Pakistani",
+          photo: resolveStudentPhoto(studentFound.photo || studentFound.studentPhoto),
+          address: address,
+          gender: studentFound.gender || "",
+          whatsapp: whatsapp
+        };
+
+        fillForm(resObj);
+        if(studentFound.leavingDate) document.getElementById('leaveDate').value = toInputDate(studentFound.leavingDate);
+        if(studentFound.leavingReason) {
+          document.getElementById('reasonText').value = studentFound.leavingReason;
+          document.getElementById('reasonType').value = "";
+        }
+        document.getElementById('attend').value = "0%";
+        document.getElementById('arrears').value = 0;
+        document.getElementById('btnPrint').classList.remove('d-none');
+
+      } catch(err) {
+        document.getElementById('loader').style.display = 'none';
+        Swal.fire('Error', err.message || 'Fetch failed', 'error');
+      }
+  }
+
+  async function directPrintDuplicateDirect(id, slc) {
+      document.getElementById('loader').style.display = 'block';
+      try {
+        let studentFound = await getLatestStudentRowDirect(id);
+        if(!studentFound) {
+          document.getElementById('loader').style.display = 'none';
+          return Swal.fire('Error','Data not found','error');
+        }
+
+        const sidNum = Number(id);
+        const { data: gData } = await supabaseClient.from('Guardian_Details').select('currentAddres,whatsAppNo,contactNo').eq('studentID', sidNum).limit(1);
+        let gRow = (gData && gData.length > 0) ? gData[0] : {};
+        let address = gRow.currentAddres || "";
+        let whatsapp = gRow.whatsAppNo || gRow.contactNo || "";
+
+        document.getElementById('loader').style.display = 'none';
+        const resObj = {
+          id: studentFound.studentID,
+          name: studentFound.studentName,
+          fatherName: studentFound.fatherName,
+          currClass: studentFound.class,
+          section: studentFound.section,
+          dobInput: toInputDate(studentFound.dateOfBirth),
+          admDateInput: toInputDate(studentFound.admissionDate),
+          admClass: studentFound.amissionClass || studentFound.admissionClass,
+          awrNo: studentFound.awrNo,
+          pob: studentFound.placeOfBirth,
+          religion: studentFound.religion,
+          nationality: studentFound.country || "Pakistani",
+          photo: resolveStudentPhoto(studentFound.photo || studentFound.studentPhoto),
+          address: address,
+          gender: studentFound.gender || "",
+          whatsapp: whatsapp
+        };
+
+        fillForm(resObj);
+        if(studentFound.leavingDate) document.getElementById('leaveDate').value = toInputDate(studentFound.leavingDate);
+        if(studentFound.leavingReason) document.getElementById('reasonText').value = studentFound.leavingReason;
+        document.getElementById('conduct').value = "Very Good";
+        document.getElementById('isEditMode').value = "true";
+        currentSLC = slc;
+        generateCertificate();
+
+      } catch(err) {
+        document.getElementById('loader').style.display = 'none';
+        Swal.fire('Error', err.message || 'Print prep failed', 'error');
+      }
+  }
+
+  function restoreRowDirect(id) {
+      Swal.fire({
+        title: 'Restore Student?',
+        text: `Restore student ID ${id} to Active status?`,
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, Restore',
+        confirmButtonColor: '#dc3545'
+      }).then(async res => {
+          if(res.isConfirmed) {
+            document.getElementById('loader').style.display = 'block';
+            try {
+              let student = await getLatestStudentRowDirect(id);
+              if(!student) throw new Error("Student ID not found");
+
+              await supabaseClient.from('Student _Enrollment')
+                .update({
+                  status: "Active",
+                  leavingClass: null,
+                  leavingDate: null,
+                  leavingYear: null,
+                  leavingReason: null
+                })
+                .eq('id', student.id);
+
+              const todayStr = formatDisplayDate(new Date());
+              const { data: wRecords } = await supabaseClient.from('Withdrawan_Students_Sheet').select('*').eq('studentid', Number(id)).order('id', { ascending: false }).limit(1);
+              if(wRecords && wRecords.length > 0) {
+                await supabaseClient.from('Withdrawan_Students_Sheet')
+                  .update({
+                    status: "Student has been restored on " + todayStr
+                  })
+                  .eq('id', wRecords[0].id);
+              }
+
+              document.getElementById('loader').style.display = 'none';
+              Swal.fire('Restored', 'Student restored to Active status.', 'success');
+              fetchWithdrawalListDirect();
+
+            } catch(err) {
+              document.getElementById('loader').style.display = 'none';
+              Swal.fire('Error', err.message || 'Restore failed', 'error');
+            }
+          }
+      });
+  }
+
+  function generateCertificate() {
+     document.body.classList.remove('printing-list');
+     document.body.classList.add('printing-slc');
+     const isEdit = document.getElementById('isEditMode').value === "true";
+     const div = document.getElementById('print-container');
+     div.innerHTML = '';
+
+     const today = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).replace(/ /g, '-');
+     const fmtD = (id) => {
+       const val = document.getElementById(id).value;
+       return val ? val.split('-').reverse().join('-') : "";
+     };
+
+     const d = {
+       slc: currentSLC,
+       id: document.getElementById('stdID').value,
+       awr: document.getElementById('awrNo').value,
+       name: document.getElementById('stdName').value,
+       fname: document.getElementById('fatherName').value,
+       dob: fmtD('dob'),
+       dobWords: document.getElementById('dobTxt').value,
+       pob: document.getElementById('h_pob').value,
+       religion: document.getElementById('h_religion').value,
+       nation: document.getElementById('h_nation').value,
+       addr: document.getElementById('address').value,
+       admDate: fmtD('admDate'),
+       admClass: document.getElementById('admClass').value,
+       lDate: fmtD('leaveDate'),
+       lClass: document.getElementById('currClass').value.split(' (')[0],
+       reason: document.getElementById('reasonText').value,
+       conduct: document.getElementById('conduct').value,
+       photo: document.getElementById('h_photo').value,
+       today: today,
+       dup: isEdit
+     };
+
+     const getCopy = (type, clsName) => {
+        let qrContainer = "";
+        if(type.includes("Student Copy")) {
+          qrContainer = `<div id="qr-target" style="position:absolute; bottom:60px; left:15px;"></div>`;
+        }
+        return `<div class="cert-box ${clsName}">
+          ${d.dup ? '<div class="duplicate-mark">Duplicate Certificate</div>' : ''}
+          <div class="header-sec">
+             ${institute.logo ? `<img src="${institute.logo}" class="logo-img">` : ''}
+             <div class="sch-details">
+                <div class="sch-name">${institute.name || 'SCHOOL NAME'}</div>
+                <div class="sch-addr">${institute.address || ''} | Ph: ${institute.phone || ''}</div>
+                <div class="sch-meta">Reg #: ${institute.boardReg || ''} | PSRA: ${institute.psra || ''} | WhatsApp: ${institute.whatsapp || ''}</div>
+             </div>
+          </div>
+          <div class="std-pic"><img src="${d.photo}" onerror="this.style.display='none'"></div>
+          <div class="title-bar">
+             <div class="main-title">School Leaving Certificate</div>
+             <div class="sub-title">${type}</div>
+          </div>
+          <div class="info-grid">
+             <div class="info-row"><div class="lbl">ID:</div><div class="val">${d.id}</div><div class="lbl ms-2">AWR #:</div><div class="val">${d.awr}</div><div class="lbl ms-2">SLC #:</div><div class="val">${d.slc}</div></div>
+             <div class="info-row"><div class="lbl">Name:</div><div class="val">${d.name}</div></div>
+             <div class="info-row"><div class="lbl">Father Name:</div><div class="val">${d.fname}</div></div>
+             <div class="info-row"><div class="lbl">DOB:</div><div class="val">${d.dob}</div><div class="lbl ms-2">In Words:</div><div class="val" style="flex:2; font-size:8pt;">${d.dobWords}</div></div>
+             <div class="info-row"><div class="lbl">Place of Birth:</div><div class="val">${d.pob}</div><div class="lbl ms-2">Religion:</div><div class="val">${d.religion}</div></div>
+             <div class="info-row"><div class="lbl">Nationality:</div><div class="val">${d.nation}</div></div>
+             <div class="info-row"><div class="lbl">Address:</div><div class="val" style="font-size:8pt;">${d.addr}</div></div>
+             <div class="info-row" style="margin-top:15px;"><div class="lbl">Adm. Date:</div><div class="val">${d.admDate}</div><div class="lbl ms-2">Adm. Class:</div><div class="val">${d.admClass}</div></div>
+             <div class="info-row"><div class="lbl">Leaving Date:</div><div class="val">${d.lDate}</div><div class="lbl ms-2">Leaving Class:</div><div class="val">${d.lClass}</div></div>
+             <div class="info-row"><div class="lbl">Reason:</div><div class="val">${d.reason}</div></div>
+             <div class="info-row"><div class="lbl">Conduct:</div><div class="val">${d.conduct}</div></div>
+          </div>
+          <div class="cert-text">It is certified that the above information is in accordance with the school record.</div>
+          ${qrContainer}
+          <div class="footer-sec"><div>Issue Date: ${d.today}</div><div class="sign-line">Principal</div></div>
+          <div class="dev-footer"><span>Prepared By: ${document.getElementById('activeUser').value}</span><span>Dev: IK-CREATIONS (IMDAD KHAN) | 0343-9882714</span></div>
+        </div>`;
+     };
+
+     div.innerHTML = `<div class="cert-wrapper">${getCopy('Official Copy','school')}${getCopy('Student Copy','student')}</div>`;
+
+     setTimeout(() => {
+       new QRCode(document.getElementById("qr-target"), { text: `ID: ${d.id}\nSLC: ${d.slc}\nAWR: ${d.awr}`, width: 60, height: 60 });
+     }, 100);
+
+     const imgs = div.querySelectorAll('img');
+     const promises = Array.from(imgs).map(img => {
+       if(img.complete) return Promise.resolve();
+       return new Promise(r => { img.onload=r; img.onerror=r; });
+     });
+
+     document.getElementById('loader').style.display = 'block';
+     Promise.all(promises).then(() => {
+       document.getElementById('loader').style.display = 'none';
+       setTimeout(() => window.print(), 800);
+     });
+  }
+
+  function printFilteredList() {
+      let rowsHTML = "";
+      let m=0, f=0;
+      filteredList.forEach((r, i) => {
+        if(r.gender === 'Male') m++; else f++;
+        rowsHTML += `<tr><td class="text-center">${i + 1}</td><td class="text-center">${r.slc}</td><td class="text-center">${r.id}</td><td class="text-start">${r.name}</td><td class="text-start">${r.fname}</td><td class="text-center">${r.admDate}</td><td class="text-center">${r.leaveDate}</td><td class="text-center">${r.issueDate}</td><td>${r.status}</td><td class="text-start">${r.reason}</td></tr>`;
+      });
+
+      const sSess = document.getElementById('fSession').value;
+      const sCls = document.getElementById('fClass').value;
+      const sSec = document.getElementById('fSection').value;
+      const dStart = document.getElementById('fDateStart').value;
+      const dEnd = document.getElementById('fDateEnd').value;
+
+      let subTitle = "";
+      if(dStart && dEnd) {
+        const ds = dStart.split('-');
+        const de = dEnd.split('-');
+        subTitle = `<div style="text-align:center; font-weight:bold; font-size:9pt; margin-top:-10px; margin-bottom:5px;">From: ${ds[2]}-${ds[1]}-${ds[0]} To: ${de[2]}-${de[1]}-${de[0]}</div>`;
+      } else if(sSess || sCls) {
+        subTitle = `<div style="text-align:center; font-weight:bold; font-size:9pt; margin-top:-10px; margin-bottom:5px;">SESSION: ${sSess||'All'} | CLASS: ${sCls||'All'} | SECTION: ${sSec||'All'}</div>`;
+      }
+
+      let headerHTML = document.getElementById('shared-template-header').innerHTML.replace('REPORT TITLE', "WITHDRAWN STUDENTS LIST");
+      let footerHTML = document.getElementById('shared-template-footer').innerHTML;
+
+      const content = `<div style="font-family: Arial, sans-serif; width:100%;"><style> .rep-tbl { width: 100%; border-collapse: collapse; font-size: 9pt; color: #000; margin-top:5px; } .rep-tbl th, .rep-tbl td { border: 0.5pt solid #000; padding: 5px; vertical-align: middle; } .rep-tbl th { background-color: #f0f0f0; font-weight: bold; text-align: center; }</style><div id="final-header">${headerHTML}</div>${subTitle}<table class="rep-tbl"><thead><tr><th>S.No</th><th>SLC #</th><th>ID</th><th>Name</th><th>Father Name</th><th>Adm. Date</th><th>Leaving Date</th><th>Issue Date</th><th>Status</th><th>Reason</th></tr></thead><tbody>${rowsHTML}</tbody></table><div style="margin-top:10px; border:1px solid #000; padding:5px; text-align:center; font-weight:bold; background:#eee; font-size:10pt; display:flex; justify-content: center; gap: 20px;"><span><i class="fas fa-users" style="color:black;"></i> TOTAL: ${m+f}</span><span>|</span><span><i class="fas fa-male" style="color:black;"></i> MALE: ${m}</span><span>|</span><span><i class="fas fa-female" style="color:black;"></i> FEMALE: ${f}</span></div><div id="final-footer">${footerHTML}</div></div>`;
+      document.getElementById('reportContent').innerHTML = content;
+
+      if(institute) {
+        const hDiv = document.getElementById('final-header');
+        if(hDiv) {
+          if(institute.name) hDiv.querySelector('#tpl-schName').innerText = institute.name;
+          if(institute.address) hDiv.querySelector('#tpl-addr').innerText = institute.address;
+          let ph = institute.phone || '';
+          if(institute.whatsapp) ph += ' - ' + institute.whatsapp;
+          hDiv.querySelector('#tpl-ph').innerText = ph;
+          hDiv.querySelector('#tpl-email').innerText = institute.email || '-';
+          hDiv.querySelector('#tpl-reg').innerText = institute.boardReg || '-';
+          hDiv.querySelector('#tpl-psra').innerText = institute.psraReg || institute.psra || '-';
+          if(institute.logo) {
+            hDiv.querySelector('#tpl-logo').src = institute.logo;
+            hDiv.querySelector('#tpl-logo').style.display = 'inline';
+          }
+        }
+      }
+
+      const fDiv = document.getElementById('final-footer');
+      if(fDiv) {
+        const now = new Date();
+        fDiv.querySelector('#tpl-user').innerText = "User: " + document.getElementById('activeUser').value;
+        fDiv.querySelector('#tpl-time').innerText = "Print: " + now.toLocaleString();
+      }
+
+      document.getElementById('printOrientation').value = "portrait";
+      changeOrientation("portrait");
+
+      new bootstrap.Modal(document.getElementById('printPreviewModal')).show();
+  }
+
+  function changeOrientation(val) {
+      document.body.classList.remove('landscape', 'portrait');
+      document.body.classList.add(val);
+  }
+
+  function startListPrint() {
+    document.body.classList.remove('printing-slc');
+    document.body.classList.add('printing-list');
+    window.print();
+  }
+
+  function updateDOBWords() {
+    const dobVal = document.getElementById('dob').value;
+    if(!dobVal) return;
+    const parts = dobVal.split('-');
+    const d = parseInt(parts[2]);
+    const m = parseInt(parts[1]) - 1;
+    const y = parseInt(parts[0]);
+    const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    document.getElementById('dobTxt').value = numToW(d) + " " + months[m] + " " + numToW(y);
+  }
+
+  function numToW(n) {
+    const units = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
+    const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+    if (n < 20) return units[n];
+    if (n < 100) return tens[Math.floor(n/10)] + (n%10 ? "-" + units[n%10] : "");
+    if (n < 1000) return units[Math.floor(n/100)] + " Hundred" + (n%100 ? " " + numToW(n%100) : "");
+    if (n >= 1000) {
+      let th = Math.floor(n/1000);
+      let rem = n%1000;
+      return numToW(th) + " Thousand" + (rem ? " " + numToW(rem) : "");
+    }
+    return n;
+  }
+
+  function formatDateForInput(dStr) {
+    if(!dStr) return "";
+    if(dStr.includes("-")) {
+      const p = dStr.split("-");
+      if(p[0].length === 2) return `${p[2]}-${p[1]}-${p[0]}`;
+      return dStr;
+    }
+    return "";
+  }
+</script>
+
+<!-- ============================================================
+     IK-IMS V2.0 MAIN MENU THEME & COLOR SYNC BRIDGE
+     ============================================================ -->
+<script>
+(function() {
+  const PORTAL_THEMES = {
+    'bisep-blue':     { primary:'#2563eb', hover:'#1d4ed8', sidebarBg:'#0f172a', accent:'#10b981' },
+    'bisep-charcoal': { primary:'#3c8dbc', hover:'#367fa9', sidebarBg:'#222d32', accent:'#00a65a' },
+    'psa-emerald':    { primary:'#059669', hover:'#047857', sidebarBg:'#062c22', accent:'#34d399' },
+    'royal-navy':     { primary:'#4f46e5', hover:'#4338ca', sidebarBg:'#0f102b', accent:'#38bdf8' },
+    'slate-gold':     { primary:'#d97706', hover:'#b45309', sidebarBg:'#1c1917', accent:'#fbbf24' },
+    'crimson-sport':  { primary:'#e11d48', hover:'#be123c', sidebarBg:'#1f1218', accent:'#fb7185' }
+  };
+  const COLOR_PRESETS = {
+    'bisep-charcoal': { bg:'#222d32', hover:'#1a2226' }, 'bisep-blue': { bg:'#3c8dbc', hover:'#367fa9' },
+    'emerald': { bg:'#059669', hover:'#047857' }, 'indigo': { bg:'#4f46e5', hover:'#4338ca' },
+    'amber': { bg:'#d97706', hover:'#b45309' }, 'crimson': { bg:'#e11d48', hover:'#be123c' }
+  };
+
+  function isHexLight(hex) {
+    const c = String(hex||'').replace('#',''); if (c.length !== 6) return false;
+    return ((parseInt(c.substr(0,2),16)*299)+(parseInt(c.substr(2,2),16)*587)+(parseInt(c.substr(4,2),16)*114))/1000 >= 165;
+  }
+  function shadeHex(hex, pct) {
+    let c = String(hex||'#2563eb').replace('#',''); if (c.length !== 6) return hex;
+    const num = parseInt(c,16), amt = Math.round(2.55*pct);
+    return '#'+(0x1000000+Math.min(255,Math.max(0,(num>>16)+amt))*0x10000+Math.min(255,Math.max(0,((num>>8)&0xFF)+amt))*0x100+Math.min(255,Math.max(0,(num&0xFF)+amt))).toString(16).slice(1);
+  }
+
+  function applyImsThemeVars(vars, themeKey) {
+    const r = document.documentElement.style;
+    let t = vars;
+    if (!t) {
+      const k = themeKey || localStorage.getItem('ims_psa_theme') || 'bisep-blue';
+      if (k === 'custom') {
+        const hex = localStorage.getItem('ims_sidebar_custom') || '#222d32';
+        const light = isHexLight(hex);
+        t = { primary: light ? shadeHex(hex,-38) : shadeHex(hex,18), hover: light ? shadeHex(hex,-50) : shadeHex(hex,6), sidebarBg: hex, accent: '#10b981' };
+      } else {
+        t = PORTAL_THEMES[k] || PORTAL_THEMES['bisep-blue'];
+      }
+    }
+    r.setProperty('--psa-primary', t.primary);
+    r.setProperty('--psa-primary-hover', t.hover);
+    r.setProperty('--psa-sidebar-bg', t.sidebarBg || '#0f172a');
+    r.setProperty('--psa-accent', t.accent || '#10b981');
+
+    // Sync Buttons Color
+    const btnMode = localStorage.getItem('ims_btn_theme') || 'match-portal';
+    let bBg = t.primary, bHov = t.hover;
+    if (btnMode === 'custom') { bBg = localStorage.getItem('ims_btn_custom') || t.primary; bHov = shadeHex(bBg,-12); }
+    else if (btnMode !== 'match-portal' && COLOR_PRESETS[btnMode]) { bBg = COLOR_PRESETS[btnMode].bg; bHov = COLOR_PRESETS[btnMode].hover; }
+    r.setProperty('--btn-bg', bBg);
+    r.setProperty('--btn-hover', bHov);
+    r.setProperty('--btn-text', isHexLight(bBg) ? '#0f172a' : '#ffffff');
+
+    // Sync Table Captions Color
+    const capMode = localStorage.getItem('ims_cap_theme') || 'match-portal';
+    let cBg = t.primary, cHov = t.hover;
+    if (capMode === 'custom') { cBg = localStorage.getItem('ims_cap_custom') || t.primary; cHov = shadeHex(cBg,-10); }
+    else if (capMode !== 'match-portal' && COLOR_PRESETS[capMode]) { cBg = COLOR_PRESETS[capMode].bg; cHov = COLOR_PRESETS[capMode].hover; }
+    r.setProperty('--cap-bg', cBg);
+    r.setProperty('--cap-hover', cHov);
+    r.setProperty('--cap-text', isHexLight(cBg) ? '#0f172a' : '#ffffff');
+  }
+
+  window.addEventListener('message', function(e) {
+    if (!e.data) return;
+    if (e.data.type === 'IMS_THEME_CHANGE') {
+      applyImsThemeVars(e.data.vars, e.data.theme);
+    } else if (e.data.type === 'IMS_CONTEXT_SYNC') {
+      applyImsThemeVars(null, e.data.theme);
+    } else if (e.data.type === 'APP_THEME_CHANGE') {
+      const map = { 'default':'psa-emerald', 'blue':'bisep-blue', 'red':'crimson-sport', 'purple':'royal-navy', 'orange':'slate-gold', 'dark':'bisep-charcoal' };
+      applyImsThemeVars(null, map[e.data.theme] || 'bisep-blue');
+    }
+  });
+
+  applyImsThemeVars(null, null);
+
+  try {
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'REQUEST_IMS_CONTEXT' }, '*');
+    }
+  } catch (err) {}
+})();
+</script>
+
+</body>
+</html>
