@@ -119,7 +119,7 @@
     }
     .nav-link i { margin-right: 5px; }
 
-    /* CARDS & SLIM MAIN CAPTIONS (FULL WIDTH CONTAINERS) */
+    /* CARDS & SLIM MAIN CAPTIONS (FULL SIZE CONTAINERS) */
     .card-custom {
       border: 1px solid #bdbdbd !important;
       border-radius: 3px !important;
@@ -158,6 +158,44 @@
       margin-bottom: 10px;
       color: var(--psa-primary);
       border-radius: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    /* STUDENT PHOTO FRAME IN TAB 1 */
+    .std-photo-card {
+      background: #ffffff;
+      border: 1px solid #b5b5b5;
+      border-radius: 3px;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .std-photo-frame {
+      width: 112px;
+      height: 132px;
+      border: 1.5px solid var(--psa-primary);
+      border-radius: 2px;
+      background: #f8fafc;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .std-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .std-photo-lbl {
+      margin-top: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #444444;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
@@ -319,11 +357,10 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      transition: background 0.1s ease, color 0.1s ease;
     }
-    .ss-option-item:hover:not(.is-disabled) {
-      background: #fff1f2;
-      color: var(--psa-primary);
-    }
+    /* HOVER BACKGROUND MATCHES SELECTED / CLICKED BACKGROUND */
+    .ss-option-item:hover:not(.is-disabled),
     .ss-option-item.is-selected {
       background: var(--psa-primary);
       color: #ffffff;
@@ -341,7 +378,7 @@
       text-align: center;
     }
 
-    /* SLIMMER DUAL BUTTONS */
+    /* COMPACT SLIM DUAL BUTTONS (NOT STRETCHED) */
     .btn-dual {
       display: inline-flex;
       align-items: center;
@@ -364,8 +401,8 @@
     .btn-dual:hover:not(:disabled) { filter: brightness(1.08); color: #ffffff; }
     .btn-dual:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-dual:active:not(:disabled) { transform: translateY(1px); }
-    .btn-dual-text { padding: 0 8px; font-weight: 700; text-align: center; flex: 1; }
-    .btn-dual-icon { width: 24px; min-width: 24px; background: rgba(0, 0, 0, 0.16); height: 100%; display: flex; align-items: center; justify-content: center; font-size: 11px; border-radius: 2px 0 0 2px; }
+    .btn-dual-text { padding: 0 12px; font-weight: 700; text-align: center; flex: 1; }
+    .btn-dual-icon { width: 25px; min-width: 25px; background: rgba(0, 0, 0, 0.16); height: 100%; display: flex; align-items: center; justify-content: center; font-size: 11px; border-radius: 2px 0 0 2px; }
 
     .bg-theme { background: linear-gradient(180deg, var(--btn-bg) 0%, var(--btn-hover) 100%); color: var(--btn-text); }
     .bg-theme:hover:not(:disabled) { color: var(--btn-text); }
@@ -602,7 +639,7 @@
 </ul>
 
 <div class="tab-content">
-  <!-- TAB 1: ENTRY (FULL WIDTH CONTAINER RESTORED) -->
+  <!-- TAB 1: ENTRY (FULL SIZE CONTAINER RESTORED + STUDENT PHOTO + COMPACT BUTTONS) -->
   <div class="tab-pane fade show active" id="entry">
     <div class="container-fluid px-3 mt-2">
 
@@ -616,8 +653,8 @@
                      <input type="number" id="searchID" class="form-control" placeholder="Enter ID..." onkeydown="if(event.key==='Enter') { event.preventDefault(); searchData(); }">
                  </div>
              </div>
-             <div class="col-md-2">
-                 <button id="btnSearchStudent" class="btn-dual bg-blue w-100 justify-content-center" onclick="searchData()">
+             <div class="col-md-3">
+                 <button id="btnSearchStudent" class="btn-dual bg-blue" onclick="searchData()">
                      <span class="btn-dual-icon"><i class="fas fa-search"></i></span>
                      <span class="btn-dual-text">Search</span>
                  </button>
@@ -641,19 +678,32 @@
              <input type="hidden" id="isEditMode" value="false"><input type="hidden" id="editSLC" value="">
 
              <div class="section-title">Student Information</div>
-             <div class="row g-2">
-                <div class="col-md-2"><label class="form-label"><i class="fas fa-id-badge"></i> ID #</label><div class="input-group"><span class="input-group-text"><i class="fas fa-id-badge"></i></span><input type="text" id="stdID" class="form-control readonly-field" readonly></div></div>
-                <div class="col-md-4"><label class="form-label"><i class="fas fa-user"></i> Name</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user"></i></span><input type="text" id="stdName" class="form-control readonly-field" readonly></div></div>
-                <div class="col-md-4"><label class="form-label"><i class="fas fa-user-tie"></i> Father Name</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user-tie"></i></span><input type="text" id="fatherName" class="form-control readonly-field" readonly></div></div>
-                <div class="col-md-2"><label class="form-label"><i class="fas fa-chalkboard"></i> Current Class</label><div class="input-group"><span class="input-group-text"><i class="fas fa-chalkboard"></i></span><input type="text" id="currClass" class="form-control readonly-field" readonly></div></div>
-                <div class="col-md-2"><label class="form-label"><i class="fas fa-birthday-cake"></i> DOB</label><div class="input-group"><span class="input-group-text"><i class="fas fa-birthday-cake"></i></span><input type="date" id="dob" class="form-control readonly-field" readonly onchange="updateDOBWords()"></div></div>
-                <div class="col-md-4"><label class="form-label"><i class="fas fa-font"></i> In Words</label><div class="input-group"><span class="input-group-text"><i class="fas fa-font"></i></span><input type="text" id="dobTxt" class="form-control readonly-field" readonly></div></div>
-                <div class="col-md-2"><label class="form-label"><i class="fas fa-calendar-alt"></i> Adm. Date</label><div class="input-group"><span class="input-group-text"><i class="fas fa-calendar-alt"></i></span><input type="date" id="admDate" class="form-control readonly-field" readonly></div></div>
-                <div class="col-md-2"><label class="form-label"><i class="fas fa-door-open"></i> Adm. Class</label><div class="input-group"><span class="input-group-text"><i class="fas fa-door-open"></i></span><input type="text" id="admClass" class="form-control readonly-field" readonly></div></div>
-                <div class="col-md-2"><label class="form-label"><i class="fas fa-hashtag"></i> AWR #</label><div class="input-group"><span class="input-group-text"><i class="fas fa-hashtag"></i></span><input type="text" id="awrNo" class="form-control readonly-field" readonly></div></div>
-                <div class="col-md-8"><label class="form-label"><i class="fas fa-map-marker-alt"></i> Address</label><div class="input-group"><span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span><input type="text" id="address" class="form-control readonly-field" readonly></div></div>
-                <div class="col-md-2"><label class="form-label"><i class="fas fa-clipboard-check"></i> Attendance (%)</label><div class="input-group"><span class="input-group-text"><i class="fas fa-clipboard-check"></i></span><input type="text" id="attend" class="form-control readonly-field" value="0%" readonly></div></div>
-                <div class="col-md-2"><label class="form-label"><i class="fas fa-money-bill-wave"></i> Arrears</label><div class="input-group"><span class="input-group-text"><i class="fas fa-money-bill-wave"></i></span><input type="text" id="arrears" class="form-control readonly-field" value="0" readonly></div></div>
+             <div class="row g-2 align-items-stretch">
+                <div class="col-lg-10 col-md-9">
+                   <div class="row g-2">
+                      <div class="col-md-2"><label class="form-label"><i class="fas fa-id-badge"></i> ID #</label><div class="input-group"><span class="input-group-text"><i class="fas fa-id-badge"></i></span><input type="text" id="stdID" class="form-control readonly-field" readonly></div></div>
+                      <div class="col-md-4"><label class="form-label"><i class="fas fa-user"></i> Name</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user"></i></span><input type="text" id="stdName" class="form-control readonly-field" readonly></div></div>
+                      <div class="col-md-4"><label class="form-label"><i class="fas fa-user-tie"></i> Father Name</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user-tie"></i></span><input type="text" id="fatherName" class="form-control readonly-field" readonly></div></div>
+                      <div class="col-md-2"><label class="form-label"><i class="fas fa-chalkboard"></i> Current Class</label><div class="input-group"><span class="input-group-text"><i class="fas fa-chalkboard"></i></span><input type="text" id="currClass" class="form-control readonly-field" readonly></div></div>
+                      <div class="col-md-2"><label class="form-label"><i class="fas fa-birthday-cake"></i> DOB</label><div class="input-group"><span class="input-group-text"><i class="fas fa-birthday-cake"></i></span><input type="date" id="dob" class="form-control readonly-field" readonly onchange="updateDOBWords()"></div></div>
+                      <div class="col-md-4"><label class="form-label"><i class="fas fa-font"></i> In Words</label><div class="input-group"><span class="input-group-text"><i class="fas fa-font"></i></span><input type="text" id="dobTxt" class="form-control readonly-field" readonly></div></div>
+                      <div class="col-md-2"><label class="form-label"><i class="fas fa-calendar-alt"></i> Adm. Date</label><div class="input-group"><span class="input-group-text"><i class="fas fa-calendar-alt"></i></span><input type="date" id="admDate" class="form-control readonly-field" readonly></div></div>
+                      <div class="col-md-2"><label class="form-label"><i class="fas fa-door-open"></i> Adm. Class</label><div class="input-group"><span class="input-group-text"><i class="fas fa-door-open"></i></span><input type="text" id="admClass" class="form-control readonly-field" readonly></div></div>
+                      <div class="col-md-2"><label class="form-label"><i class="fas fa-hashtag"></i> AWR #</label><div class="input-group"><span class="input-group-text"><i class="fas fa-hashtag"></i></span><input type="text" id="awrNo" class="form-control readonly-field" readonly></div></div>
+                      <div class="col-md-8"><label class="form-label"><i class="fas fa-map-marker-alt"></i> Address</label><div class="input-group"><span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span><input type="text" id="address" class="form-control readonly-field" readonly></div></div>
+                      <div class="col-md-2"><label class="form-label"><i class="fas fa-clipboard-check"></i> Attendance (%)</label><div class="input-group"><span class="input-group-text"><i class="fas fa-clipboard-check"></i></span><input type="text" id="attend" class="form-control readonly-field" value="0%" readonly></div></div>
+                      <div class="col-md-2"><label class="form-label"><i class="fas fa-money-bill-wave"></i> Arrears</label><div class="input-group"><span class="input-group-text"><i class="fas fa-money-bill-wave"></i></span><input type="text" id="arrears" class="form-control readonly-field" value="0" readonly></div></div>
+                   </div>
+                </div>
+                <!-- STUDENT PHOTO BOX -->
+                <div class="col-lg-2 col-md-3">
+                   <div class="std-photo-card">
+                      <div class="std-photo-frame">
+                         <img id="stdPhotoPreview" src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Student Photo" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'">
+                      </div>
+                      <div class="std-photo-lbl">Student Photo</div>
+                   </div>
+                </div>
              </div>
 
              <div class="section-title">Withdrawal Details</div>
@@ -664,19 +714,15 @@
                 <div class="col-md-3"><label class="form-label"><i class="fas fa-comment-dots"></i> Leaving Reason (Text)</label><div class="input-group"><span class="input-group-text"><i class="fas fa-comment-dots"></i></span><input type="text" id="reasonText" class="form-control" required></div></div>
              </div>
 
-             <div class="row mt-3 pt-2 border-top no-print g-2">
-                <div class="col-md-3 ms-auto">
-                    <button type="submit" id="btnSubmitForm" class="btn-dual bg-theme w-100 justify-content-center">
-                        <span class="btn-dual-icon"><i class="fas fa-save"></i></span>
-                        <span class="btn-dual-text" id="btnSaveText">Save</span>
-                    </button>
-                </div>
-                <div class="col-md-3">
-                    <button type="button" id="btnPrint" data-perm="print" class="btn-dual bg-print w-100 justify-content-center d-none" onclick="generateCertificate()">
-                        <span class="btn-dual-icon"><i class="fas fa-print"></i></span>
-                        <span class="btn-dual-text">Print SLC</span>
-                    </button>
-                </div>
+             <div class="mt-3 pt-2 border-top no-print d-flex justify-content-end align-items-center gap-2">
+                <button type="submit" id="btnSubmitForm" class="btn-dual bg-theme">
+                    <span class="btn-dual-icon"><i class="fas fa-save"></i></span>
+                    <span class="btn-dual-text" id="btnSaveText">Save</span>
+                </button>
+                <button type="button" id="btnPrint" data-perm="print" class="btn-dual bg-print d-none" onclick="generateCertificate()">
+                    <span class="btn-dual-icon"><i class="fas fa-print"></i></span>
+                    <span class="btn-dual-text">Print SLC</span>
+                </button>
              </div>
           </form>
        </div>
@@ -731,7 +777,7 @@
                     </div>
                 </div>
                 <div class="col-md-2">
-                    <button id="btnPrintListTop" data-perm="print" class="btn-dual bg-print w-100 justify-content-center" onclick="printFilteredList()">
+                    <button id="btnPrintListTop" data-perm="print" class="btn-dual bg-print" onclick="printFilteredList()">
                         <span class="btn-dual-icon"><i class="fas fa-print"></i></span>
                         <span class="btn-dual-text">Print List</span>
                     </button>
@@ -860,7 +906,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <button id="btnBulkSave" data-perm="add" class="btn-dual bg-theme w-100 justify-content-center" onclick="saveBulk()">
+                    <button id="btnBulkSave" data-perm="add" class="btn-dual bg-theme" onclick="saveBulk()">
                         <span class="btn-dual-icon"><i class="fas fa-save"></i></span>
                         <span class="btn-dual-text">Withdraw Selected</span>
                     </button>
@@ -923,6 +969,7 @@
   const BUCKET_NAME = "Students Pictures";
   const INST_BUCKET_NAME = "Institution Data";
   const SCL_INIT_CACHE_KEY = 'scl_form_direct_init_v2';
+  const DEFAULT_STUDENT_AVATAR = 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
 
   let supabaseClient = null;
   try {
@@ -1034,7 +1081,6 @@
       setTimeout(() => { try { searchInput.focus({ preventScroll: true }); } catch(_) { searchInput.focus(); } }, 15);
     }
 
-    // Stop clicks & mousedown inside floating panel (including scrollbar & search box) from closing it
     if (panel) {
       panel.addEventListener('mousedown', function(e) { e.stopPropagation(); });
       panel.addEventListener('click', function(e) { e.stopPropagation(); });
@@ -1058,7 +1104,6 @@
 
     document.addEventListener('mousedown', function(e) {
       if (!panel || panel.style.display !== 'flex') return;
-      // Geometric bounds check ensures clicking native scrollbar thumb/track inside panel never closes it
       const r = panel.getBoundingClientRect();
       if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
       if (panel.contains(e.target) || (activeTrigger && activeTrigger.contains(e.target))) return;
@@ -1843,6 +1888,7 @@
        updateDOBWords();
        document.getElementById('currClass').value = res.currClass + ' (' + (res.section || '-') + ')';
        document.getElementById('h_photo').value = res.photo || "";
+       document.getElementById('stdPhotoPreview').src = res.photo || DEFAULT_STUDENT_AVATAR;
        document.getElementById('h_pob').value = res.pob || "";
        document.getElementById('h_religion').value = res.religion || "Islam";
        document.getElementById('h_nation').value = res.nationality || "Pakistani";
@@ -2238,6 +2284,7 @@
     document.getElementById('editSLC').value = "";
     document.getElementById('h_gender').value = "";
     document.getElementById('h_whatsapp').value = "";
+    document.getElementById('stdPhotoPreview').src = DEFAULT_STUDENT_AVATAR;
     document.getElementById('attend').value = "0%";
     document.getElementById('arrears').value = "0";
     const submitBtn = document.getElementById('btnSubmitForm');
