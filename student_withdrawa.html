@@ -15,7 +15,7 @@
   <?!= include('ReportHeader'); ?>
 
   <style>
-    /* --- MAIN MENU (IK-IMS V2.0 CLASSIC CRIMSON ERP) DESIGN SYSTEM --- */
+    /* --- MAIN MENU (IK-IMS V2.0 CLASSIC SLIM ERP) DESIGN SYSTEM --- */
     :root {
       --psa-primary: #a80000;
       --psa-primary-hover: #7c0000;
@@ -36,24 +36,24 @@
       background: #ececec;
       font-family: Arial, Helvetica, Verdana, Tahoma, sans-serif;
       overflow-x: hidden;
-      font-size: 12.5px;
+      font-size: 12px;
       min-height: 100vh;
       color: #111111;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* PAGE HEADER (CLASSIC CRIMSON GRADIENT STRIP) */
+    /* SLIM PAGE HEADER (MAIN CAPTION) */
     .page-header {
       background: linear-gradient(180deg, var(--cap-bg) 0%, var(--cap-hover) 100%);
       color: var(--cap-text);
-      padding: 8px 14px;
+      padding: 5px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 10px 12px 10px 12px;
+      margin: 7px 12px 7px 12px;
       border-radius: 3px;
       border: 1px solid var(--cap-hover);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
       position: relative;
       z-index: 2;
     }
@@ -61,11 +61,11 @@
     .page-title {
       margin: 0;
       font-weight: 700;
-      font-size: 14.5px;
+      font-size: 13px;
       letter-spacing: 0.01em;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       color: var(--cap-text);
       text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
     }
@@ -73,17 +73,17 @@
     .header-icon-box {
       background: rgba(255, 255, 255, 0.18);
       border: 1px solid rgba(255, 255, 255, 0.3);
-      width: 28px;
-      height: 28px;
+      width: 24px;
+      height: 24px;
       border-radius: 2px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--cap-text);
     }
 
-    /* TABS (CLASSIC PRIMEFACES / SCHOOLADMIN FOLDER TABS) */
+    /* SLIM TABS */
     .nav-tabs {
       border-bottom: 1px solid #bdbdbd;
       background: transparent;
@@ -95,13 +95,13 @@
     .nav-link {
       color: #222222 !important;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11.5px;
       border: 1px solid #bdbdbd !important;
       border-bottom: none !important;
       border-radius: 3px 3px 0 0 !important;
       transition: all 0.14s ease;
       background: linear-gradient(180deg, #ffffff 0%, #e4e4e4 100%) !important;
-      padding: 6px 14px;
+      padding: 4.5px 12px;
     }
     .nav-link:hover {
       background: #ffffff !important;
@@ -119,13 +119,13 @@
     }
     .nav-link i { margin-right: 5px; }
 
-    /* CARDS & BOXES (CLASSIC .bisep-box WITH CRIMSON HEADER) */
+    /* CARDS & SLIM MAIN CAPTIONS */
     .card-custom {
       border: 1px solid #bdbdbd !important;
       border-radius: 3px !important;
       background: #f5f5f5 !important;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       position: relative;
       z-index: 1;
     }
@@ -134,15 +134,15 @@
       background: linear-gradient(180deg, var(--cap-bg) 0%, var(--cap-hover) 100%);
       color: var(--cap-text);
       border-bottom: 1px solid var(--cap-hover);
-      padding: 7px 12px;
-      margin: -16px -16px 14px -16px;
+      padding: 4.5px 10px;
+      margin: -16px -16px 12px -16px;
       border-radius: 2px 2px 0 0;
       font-weight: 700;
-      font-size: 13px;
+      font-size: 12px;
       letter-spacing: 0.01em;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
     }
     .card-header-custom i {
@@ -153,32 +153,32 @@
       background: #ffffff;
       border: 1px solid #cccccc;
       border-left: 3px solid var(--psa-primary);
-      padding: 5px 10px;
+      padding: 3.5px 9px;
       font-weight: 700;
-      font-size: 11.5px;
-      margin-top: 10px;
-      margin-bottom: 10px;
+      font-size: 11px;
+      margin-top: 8px;
+      margin-bottom: 8px;
       color: var(--psa-primary);
       border-radius: 2px;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
 
-    /* LABELS & INPUTS (CLASSIC ERP INNER SHADOW LIKE MAIN MENU) */
+    /* LABELS & INPUTS */
     .form-label {
-      font-size: 11.5px;
+      font-size: 11px;
       color: #222222;
       font-weight: 700;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       text-transform: none;
       letter-spacing: 0;
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
     .form-label i {
       color: var(--psa-primary);
-      font-size: 11px;
+      font-size: 10.5px;
     }
 
     .input-group {
@@ -202,10 +202,10 @@
       border-right: 1px solid #c5c5c5;
       border-radius: 0;
       font-weight: 700;
-      min-width: 32px;
-      padding: 0 7px;
+      min-width: 28px;
+      padding: 0 6px;
       justify-content: center;
-      font-size: 11.5px;
+      font-size: 11px;
     }
     .input-group:focus-within .input-group-text {
       color: var(--psa-primary);
@@ -213,12 +213,12 @@
     }
 
     .form-control, .form-select {
-      font-size: 12.5px;
+      font-size: 12px;
       border: none;
       background: transparent;
       font-weight: 500;
       color: #111111;
-      padding: 6px 9px;
+      padding: 4.5px 8px;
       border-radius: 0;
     }
 
@@ -242,7 +242,7 @@
       color: #333333;
     }
 
-    /* DUAL BUTTONS (CLASSIC ERP BUTTONS) */
+    /* SLIMMER DUAL BUTTONS */
     .btn-dual {
       display: inline-flex;
       align-items: center;
@@ -250,10 +250,10 @@
       border: 1px solid rgba(0, 0, 0, 0.22);
       color: #ffffff;
       border-radius: 3px !important;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
-      height: 33px;
+      height: 28px;
       transition: filter 0.14s ease;
       text-decoration: none;
       width: auto;
@@ -268,7 +268,7 @@
       color: #ffffff;
     }
     .btn-dual:disabled {
-      opacity: 0.5;
+      opacity: 0.45;
       cursor: not-allowed;
     }
     .btn-dual:active:not(:disabled) {
@@ -276,31 +276,32 @@
     }
 
     .btn-dual-text {
-      padding: 0 9px;
+      padding: 0 8px;
       font-weight: 700;
       text-align: center;
       flex: 1;
     }
     .btn-dual-icon {
-      width: 28px;
-      min-width: 28px;
+      width: 24px;
+      min-width: 24px;
       background: rgba(0, 0, 0, 0.16);
       height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 11.5px;
+      font-size: 11px;
       border-radius: 2px 0 0 2px;
     }
 
     .bg-theme { background: linear-gradient(180deg, var(--btn-bg) 0%, var(--btn-hover) 100%); color: var(--btn-text); }
     .bg-theme:hover:not(:disabled) { color: var(--btn-text); }
-    .bg-blue  { background: linear-gradient(180deg, #1a8fe3 0%, #0d6efd 100%); }
+    .bg-blue  { background: linear-gradient(180deg, var(--btn-bg) 0%, var(--btn-hover) 100%); color: var(--btn-text); }
+    .bg-blue:hover:not(:disabled) { color: var(--btn-text); }
     .bg-red   { background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%); }
     .bg-print { background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%); }
     .bg-amber { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); color: #111111; }
 
-    /* TABLE (CLASSIC ERP RED HEADER + FULL GRID BORDERS) */
+    /* SLIMMER LIST CAPTIONS & TABLE ROWS (OVERRIDING BOOTSTRAP 5 TABLE BG) */
     .table-header-theme {
       background: linear-gradient(180deg, var(--cap-bg) 0%, var(--cap-hover) 100%) !important;
       color: var(--cap-text) !important;
@@ -309,23 +310,26 @@
     .table-header-theme th {
       vertical-align: middle;
       position: relative;
-      padding: 7px 9px;
+      padding: 4.5px 8px !important;
       border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
       border-bottom: 1px solid var(--cap-hover) !important;
       border-right: 1px solid rgba(255, 255, 255, 0.25) !important;
       border-left: none !important;
       font-weight: 700;
-      font-size: 12px;
+      font-size: 11.5px;
       text-transform: none;
       letter-spacing: 0.01em;
       white-space: nowrap;
       color: var(--cap-text) !important;
-      background: transparent !important;
+      background: linear-gradient(180deg, var(--cap-bg) 0%, var(--cap-hover) 100%) !important;
+      --bs-table-bg: transparent !important;
+      --bs-table-accent-bg: transparent !important;
+      box-shadow: none !important;
     }
     .table-header-theme th:last-child { border-right: none !important; }
     .table-header-theme th:hover { filter: brightness(1.08); }
 
-    .sort-icon { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); opacity: 0.78; font-size: 10px; }
+    .sort-icon { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); opacity: 0.78; font-size: 9.5px; }
 
     .table-responsive {
       border: 1px solid #bdbdbd;
@@ -335,8 +339,8 @@
     }
     .custom-table th, .custom-table td {
       vertical-align: middle;
-      font-size: 12.5px;
-      padding: 6px 8px;
+      font-size: 12px;
+      padding: 4.5px 7px !important;
       border-bottom: 1px solid #d4d4d4 !important;
       border-right: 1px solid #d4d4d4 !important;
       border-left: none !important;
@@ -346,7 +350,8 @@
     .custom-table tbody tr { background: #ffffff; }
     .custom-table tbody tr:nth-child(even) td { background: #fafafa; }
     .custom-table tbody tr:hover td {
-      background-color: #fff1f2 !important;
+      background-color: color-mix(in srgb, var(--psa-primary) 8%, #ffffff) !important;
+      --bs-table-accent-bg: transparent !important;
     }
 
     /* PAGINATION */
@@ -354,8 +359,8 @@
       background-color: #ffffff;
       color: #111111;
       border: 1px solid #b5b5b5;
-      font-size: 12px;
-      padding: 4px 11px;
+      font-size: 11.5px;
+      padding: 3.5px 10px;
       border-radius: 3px;
       transition: all 0.14s ease;
       font-weight: 700;
@@ -371,7 +376,7 @@
       color: #999999;
       cursor: not-allowed;
     }
-    .page-info-text { font-weight: 700; font-size: 12px; color: #333333; margin: 0 10px; }
+    .page-info-text { font-weight: 700; font-size: 11.5px; color: #333333; margin: 0 8px; }
 
     /* LOADER */
     #loader {
@@ -383,7 +388,7 @@
       z-index: 9999;
       background: #ffffff;
       border: 1px solid #999999;
-      padding: 20px 28px;
+      padding: 18px 26px;
       border-radius: 4px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
     }
@@ -393,11 +398,11 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 9px;
+      gap: 8px;
     }
     .loader-orbit {
-      width: 48px;
-      height: 48px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       border: 3px solid #e2e8f0;
       border-top-color: var(--psa-primary);
@@ -407,7 +412,7 @@
     .loader-orbit::before { display: none; }
     .loader-text {
       color: #222222;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.3px;
       text-transform: uppercase;
@@ -418,7 +423,6 @@
     .swal2-confirm { background-color: var(--btn-bg) !important; color: var(--btn-text) !important; border-radius: 3px !important; }
     .swal2-cancel { border-radius: 3px !important; }
 
-    /* PRINT MODAL SELECT */
     #printPreviewModal .form-select-sm {
       border: 1px solid #b5b5b5 !important;
       border-radius: 3px !important;
@@ -489,6 +493,14 @@
 
 <input type="hidden" id="active_user_email_raw" value="<?= userEmail ?>">
 
+<!-- ACCESS DENIED CONTAINER -->
+<div id="accessDeniedBox" style="display:none; padding:50px 20px; text-align:center; font-family:Arial,sans-serif; color:#a80000;">
+  <i class="fas fa-lock fa-3x mb-3"></i>
+  <h3 style="font-weight:bold;">Access Denied</h3>
+  <p style="color:#333;">You do not have View permission for Student Withdrawal form.</p>
+</div>
+
+<div id="mainFormWrapper">
 <!-- HEADER -->
 <div class="page-header no-print">
   <div class="page-title">
@@ -519,14 +531,14 @@
                  </div>
              </div>
              <div class="col-md-2">
-                 <button class="btn-dual bg-blue w-100 justify-content-center" onclick="searchData()">
+                 <button id="btnSearchStudent" class="btn-dual bg-blue w-100 justify-content-center" onclick="searchData()">
                      <span class="btn-dual-icon"><i class="fas fa-search"></i></span>
                      <span class="btn-dual-text">Search</span>
                  </button>
              </div>
              <div class="col-md-3 ms-auto text-end">
                  <label class="form-label justify-content-end text-muted">Next SLC #</label>
-                 <h4 class="text-danger fw-bold m-0 font-monospace" id="nextSLC">...</h4>
+                 <h5 class="text-danger fw-bold m-0 font-monospace" id="nextSLC">...</h5>
              </div>
           </div>
        </div>
@@ -568,7 +580,7 @@
 
              <div class="row mt-3 pt-2 border-top no-print g-2">
                 <div class="col-md-3 ms-auto">
-                    <button type="submit" id="btnSubmitForm" data-perm="add" class="btn-dual bg-theme w-100 justify-content-center">
+                    <button type="submit" id="btnSubmitForm" class="btn-dual bg-theme w-100 justify-content-center">
                         <span class="btn-dual-icon"><i class="fas fa-save"></i></span>
                         <span class="btn-dual-text" id="btnSaveText">Save</span>
                     </button>
@@ -633,7 +645,7 @@
                     </div>
                 </div>
                 <div class="col-md-2">
-                    <button data-perm="print" class="btn-dual bg-print w-100 justify-content-center" onclick="printFilteredList()">
+                    <button id="btnPrintListTop" data-perm="print" class="btn-dual bg-print w-100 justify-content-center" onclick="printFilteredList()">
                         <span class="btn-dual-icon"><i class="fas fa-print"></i></span>
                         <span class="btn-dual-text">Print List</span>
                     </button>
@@ -657,13 +669,13 @@
         <div class="card card-custom p-3">
             <div class="card-body p-0">
                 <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2 no-print">
-                    <div class="input-group" style="width: 210px;">
-                        <span class="input-group-text fw-bold" style="font-size: 11px; width: auto; padding: 0 9px;">Show Entries</span>
+                    <div class="input-group" style="width: 205px;">
+                        <span class="input-group-text fw-bold" style="font-size: 11px; width: auto; padding: 0 8px;">Show Entries</span>
                         <select id="rowsPerPage" class="form-select" onchange="changeRowsPerPage()">
                             <option value="10">10</option><option value="20">20</option><option value="50">50</option>
                         </select>
                     </div>
-                    <div class="input-group" style="width: 260px;">
+                    <div class="input-group" style="width: 250px;">
                         <span class="input-group-text"><i class="fas fa-search"></i></span>
                         <input type="text" id="listSearch" class="form-control" placeholder="Search (Name, Father)..." onkeyup="applyListFilters()">
                     </div>
@@ -688,8 +700,8 @@
                         <tbody id="listBody"></tbody>
                     </table>
 
-                    <div id="emptyState" class="text-center p-5 text-muted" style="display:none;">
-                        <i class="fas fa-folder-open fa-3x mb-2 text-secondary" style="opacity:0.5;"></i>
+                    <div id="emptyState" class="text-center p-4 text-muted" style="display:none;">
+                        <i class="fas fa-folder-open fa-2x mb-2 text-secondary" style="opacity:0.5;"></i>
                         <h6>No records found</h6>
                         <p class="small">Use filters to load data.</p>
                     </div>
@@ -762,7 +774,7 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <button data-perm="add" class="btn-dual bg-theme w-100 justify-content-center" onclick="saveBulk()">
+                    <button id="btnBulkSave" data-perm="add" class="btn-dual bg-theme w-100 justify-content-center" onclick="saveBulk()">
                         <span class="btn-dual-icon"><i class="fas fa-save"></i></span>
                         <span class="btn-dual-text">Withdraw Selected</span>
                     </button>
@@ -795,13 +807,14 @@
     </div>
   </div>
 </div>
+</div>
 
 <div id="print-container"></div>
 <div class="modal fade" id="printPreviewModal" tabindex="-1" data-bs-backdrop="static">
   <div class="modal-dialog modal-xl modal-dialog-scrollable">
     <div class="modal-content" style="border-radius:4px; border:1px solid #999999; overflow:hidden;">
-      <div class="modal-header py-2 text-white" style="background:linear-gradient(180deg, var(--cap-bg) 0%, var(--cap-hover) 100%);">
-        <h5 class="modal-title fw-bold" style="font-size:14px;"><i class="fas fa-print me-2"></i>Print Preview</h5>
+      <div class="modal-header py-2 text-white" style="background:linear-gradient(180deg, var(--cap-bg) 0%, var(--cap-hover) 100%); color:var(--cap-text);">
+        <h5 class="modal-title fw-bold" style="font-size:13.5px;"><i class="fas fa-print me-2"></i>Print Preview</h5>
         <div class="ms-auto d-flex align-items-center gap-2">
           <select id="printOrientation" class="form-select form-select-sm" style="width: 130px;" onchange="changeOrientation(this.value)">
             <option value="portrait">Portrait</option>
@@ -845,9 +858,10 @@
   let currentPage = 1;
   let rowsPerPage = 10;
   let userPerms = { canAdd: "Yes", canEdit: "Yes", canView: "Yes", canDelete: "Yes", canPrint: "Yes" };
+  let g_imsPermsLocked = false;
   let sortOrder = { key:'', dir:1 };
 
-  // READ MAIN MENU PERMISSIONS FROM URL QUERY PARAMS IF OPENED IN IFRAME
+  // READ PERMISSIONS FROM URL OR SAME-ORIGIN SESSION ON START
   (function initPermsFromUrlOrSession() {
     try {
       const qs = new URLSearchParams(window.location.search);
@@ -858,54 +872,113 @@
         if (rawEl) rawEl.value = qEmail;
         if (mailEl) mailEl.value = qEmail;
       }
-      if (qs.has('canAdd'))    userPerms.canAdd    = qs.get('canAdd') === '1' ? 'Yes' : 'No';
-      if (qs.has('canEdit'))   userPerms.canEdit   = qs.get('canEdit') === '1' ? 'Yes' : 'No';
-      if (qs.has('canView'))   userPerms.canView   = qs.get('canView') === '1' ? 'Yes' : 'No';
-      if (qs.has('canDelete')) userPerms.canDelete = qs.get('canDelete') === '1' ? 'Yes' : 'No';
-      if (qs.has('canPrint'))  userPerms.canPrint  = qs.get('canPrint') === '1' ? 'Yes' : 'No';
-
+      if (qs.has('canAdd') || qs.has('canEdit') || qs.has('canView') || qs.has('canDelete') || qs.has('canPrint')) {
+        g_imsPermsLocked = true;
+        if (qs.has('canAdd'))    userPerms.canAdd    = qs.get('canAdd') === '1' ? 'Yes' : 'No';
+        if (qs.has('canEdit'))   userPerms.canEdit   = qs.get('canEdit') === '1' ? 'Yes' : 'No';
+        if (qs.has('canView'))   userPerms.canView   = qs.get('canView') === '1' ? 'Yes' : 'No';
+        if (qs.has('canDelete')) userPerms.canDelete = qs.get('canDelete') === '1' ? 'Yes' : 'No';
+        if (qs.has('canPrint'))  userPerms.canPrint  = qs.get('canPrint') === '1' ? 'Yes' : 'No';
+      }
       const shared = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || 'null');
-      if (shared && shared.user) {
-        if (shared.user.name) document.getElementById('activeUser').value = shared.user.name;
-        if (shared.user.email) {
-          document.getElementById('active_user_email_raw').value = shared.user.email;
-          document.getElementById('userEmail').value = shared.user.email;
+      if (shared) {
+        if (shared.user) {
+          if (shared.user.name) document.getElementById('activeUser').value = shared.user.name;
+          if (shared.user.email) {
+            document.getElementById('active_user_email_raw').value = shared.user.email;
+            document.getElementById('userEmail').value = shared.user.email;
+          }
+        }
+        if (shared.activePerms && !g_imsPermsLocked) {
+          applyImsFormPermissions(shared.activePerms);
         }
       }
     } catch (_) {}
   })();
 
-  function postLogToMainShell(actionType, recordRef, details) {
+  function postToMainShell(payload) {
     try {
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({
-          type: 'IMS_LOG_ACTIVITY',
-          moduleName: 'Student Withdrawal',
-          actionType: actionType,
-          recordRef: recordRef ? String(recordRef) : null,
-          details: details ? String(details) : null
-        }, '*');
+      if (window.top && window.top !== window) {
+        window.top.postMessage(payload, '*');
+      }
+      let w = window;
+      while (w && w.parent && w.parent !== w) {
+        w = w.parent;
+        w.postMessage(payload, '*');
       }
     } catch (_) {}
   }
 
+  function postLogToMainShell(actionType, recordRef, details) {
+    postToMainShell({
+      type: 'IMS_LOG_ACTIVITY',
+      moduleName: 'Student Withdrawal',
+      actionType: actionType,
+      recordRef: recordRef ? String(recordRef) : null,
+      details: details ? String(details) : null
+    });
+  }
+
   function applyImsFormPermissions(perms) {
     if (!perms) return;
-    if (typeof perms.canAdd !== 'undefined')    userPerms.canAdd    = perms.canAdd ? 'Yes' : 'No';
-    if (typeof perms.canEdit !== 'undefined')   userPerms.canEdit   = perms.canEdit ? 'Yes' : 'No';
-    if (typeof perms.canView !== 'undefined')   userPerms.canView   = perms.canView ? 'Yes' : 'No';
-    if (typeof perms.canDelete !== 'undefined') userPerms.canDelete = perms.canDelete ? 'Yes' : 'No';
-    if (typeof perms.canPrint !== 'undefined')  userPerms.canPrint  = perms.canPrint ? 'Yes' : 'No';
+    g_imsPermsLocked = true;
+    if (typeof perms.canAdd !== 'undefined')    userPerms.canAdd    = Number(perms.canAdd) ? 'Yes' : 'No';
+    if (typeof perms.canEdit !== 'undefined')   userPerms.canEdit   = Number(perms.canEdit) ? 'Yes' : 'No';
+    if (typeof perms.canView !== 'undefined')   userPerms.canView   = Number(perms.canView) ? 'Yes' : 'No';
+    if (typeof perms.canDelete !== 'undefined') userPerms.canDelete = Number(perms.canDelete) ? 'Yes' : 'No';
+    if (typeof perms.canPrint !== 'undefined')  userPerms.canPrint  = Number(perms.canPrint) ? 'Yes' : 'No';
 
+    const wrap = document.getElementById('mainFormWrapper');
+    const denied = document.getElementById('accessDeniedBox');
     if (userPerms.canView === 'No') {
-      document.body.innerHTML = '<div style="padding:40px;text-align:center;font-family:Arial,sans-serif;color:#a80000;"><h3>Access Denied</h3><p>You do not have View permission for this form.</p></div>';
+      if (wrap) wrap.style.display = 'none';
+      if (denied) denied.style.display = 'block';
       return;
+    } else {
+      if (wrap) wrap.style.display = '';
+      if (denied) denied.style.display = 'none';
     }
-    if (userPerms.canAdd !== 'Yes') {
-      document.querySelectorAll('[data-perm="add"]').forEach(el => el.style.display = 'none');
+
+    // Add / Bulk restriction
+    const allowAdd = userPerms.canAdd === 'Yes';
+    const allowEdit = userPerms.canEdit === 'Yes';
+    const allowPrint = userPerms.canPrint === 'Yes';
+    const isEdit = (document.getElementById('isEditMode')?.value === 'true');
+
+    const bulkTabItem = document.getElementById('tabBulk')?.closest('.nav-item');
+    if (bulkTabItem) bulkTabItem.style.display = allowAdd ? '' : 'none';
+    const btnBulk = document.getElementById('btnBulkSave');
+    if (btnBulk) btnBulk.style.display = allowAdd ? '' : 'none';
+
+    const searchPanel = document.getElementById('searchPanel');
+    if (searchPanel && !isEdit) {
+      const btnSearch = document.getElementById('btnSearchStudent');
+      if (btnSearch) btnSearch.disabled = !allowAdd;
     }
-    if (userPerms.canPrint !== 'Yes') {
-      document.querySelectorAll('[data-perm="print"]').forEach(el => el.style.display = 'none');
+
+    const submitBtn = document.getElementById('btnSubmitForm');
+    if (submitBtn) {
+      const canSubmitNow = isEdit ? allowEdit : allowAdd;
+      submitBtn.style.display = canSubmitNow ? '' : 'none';
+      submitBtn.disabled = !canSubmitNow;
+    }
+
+    // Print restriction
+    document.querySelectorAll('[data-perm="print"]').forEach(el => {
+      if (el.id === 'btnPrint') {
+        if (!allowPrint) el.classList.add('d-none');
+      } else {
+        el.style.display = allowPrint ? '' : 'none';
+      }
+    });
+
+    // If neither Add nor Edit, auto-switch to List tab if currently on Entry
+    if (!allowAdd && !allowEdit && document.getElementById('entry')?.classList.contains('active')) {
+      document.getElementById('tabList')?.click();
+    }
+
+    if (typeof renderTable === 'function' && withdrawalData.length > 0) {
+      renderTable();
     }
   }
 
@@ -1059,8 +1132,10 @@
       currentSLC = d.nextSLC;
     }
     if (d.institute) institute = d.institute;
-    if (d.userName) document.getElementById('activeUser').value = d.userName;
-    if (d.perms && !new URLSearchParams(window.location.search).has('canAdd')) {
+    if (d.userName && document.getElementById('activeUser').value === 'Admin') {
+      document.getElementById('activeUser').value = d.userName;
+    }
+    if (d.perms && !g_imsPermsLocked) {
       userPerms = Object.assign({}, userPerms, d.perms);
     }
 
@@ -1152,7 +1227,7 @@
       if (rUser.status === 'fulfilled' && rUser.value && rUser.value.data && rUser.value.data.length > 0) {
         let u = rUser.value.data[0];
         activeUserName = u.empName || u.name || activeUserName;
-        if (!new URLSearchParams(window.location.search).has('canAdd')) {
+        if (!g_imsPermsLocked) {
           perms.canAdd = u.isAddStd || u.canAdd || "Yes";
           perms.canEdit = u.isEditStd || u.canEdit || "Yes";
           perms.canDelete = u.isDeleteStd || u.canDelete || "Yes";
@@ -1519,7 +1594,7 @@
      });
   }
 
-  // --- WHATSAPP HELPERS (SAFE WITHOUT BACKTICKS) ---
+  // --- WHATSAPP HELPERS ---
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -1889,6 +1964,12 @@
     document.getElementById('h_whatsapp').value = "";
     document.getElementById('attend').value = "0%";
     document.getElementById('arrears').value = "0";
+    const submitBtn = document.getElementById('btnSubmitForm');
+    if (submitBtn) {
+      const allowAdd = userPerms.canAdd === 'Yes';
+      submitBtn.style.display = allowAdd ? '' : 'none';
+      submitBtn.disabled = !allowAdd;
+    }
   }
 
   function applyListFilters() {
@@ -1956,25 +2037,32 @@
       document.getElementById('pageInfo').innerText = 'Showing ' + (start + 1) + ' to ' + showEnd + ' of ' + filteredList.length;
       document.getElementById('pageCountInfo').innerText = 'Page ' + currentPage + ' of ' + (totalPages || 1);
 
+      const allowEdit   = userPerms.canEdit === 'Yes';
+      const allowPrint  = userPerms.canPrint === 'Yes';
+      const allowDelete = userPerms.canDelete === 'Yes';
+
       pageData.forEach((r, i) => {
           const isRestored = r.status && String(r.status).toLowerCase().includes('restored');
-          const disAttr = isRestored ? 'disabled' : '';
+          const disEdit   = (isRestored || !allowEdit) ? 'disabled' : '';
+          const disPrint  = (isRestored || !allowPrint) ? 'disabled' : '';
+          const disDelete = (isRestored || !allowDelete) ? 'disabled' : '';
           const tr = document.createElement('tr');
-          tr.innerHTML = `<td>${start + i + 1}</td><td class="text-center fw-bold">${r.slc}</td><td>${r.id}</td><td class="text-start fw-bold text-uppercase">${r.name}</td><td class="text-start text-uppercase">${r.fname}</td><td class="text-center">${r.admDate}</td><td class="text-center">${r.leaveDate}</td><td class="text-center">${r.issueDate}</td><td><span class="badge" style="font-size:10.5px; padding:4px 8px; border-radius:2px; color:#fff; background:${r.status==='Active'?'#19a94b':'#dc2626'}">${r.status}</span></td>
+          tr.innerHTML = `<td>${start + i + 1}</td><td class="text-center fw-bold">${r.slc}</td><td>${r.id}</td><td class="text-start fw-bold text-uppercase">${r.name}</td><td class="text-start text-uppercase">${r.fname}</td><td class="text-center">${r.admDate}</td><td class="text-center">${r.leaveDate}</td><td class="text-center">${r.issueDate}</td><td><span class="badge" style="font-size:10px; padding:3px 7px; border-radius:2px; color:#fff; background:${r.status==='Active'?'#19a94b':'#dc2626'}">${r.status}</span></td>
           <td class="text-center no-print">
             <div class="d-flex justify-content-center gap-1">
-                <button class="btn-dual bg-blue p-0" style="width:74px; height:28px; font-size:11.5px;" ${disAttr} onclick="checkEdit('${r.id}', '${r.slc}')">
-                    <span class="btn-dual-icon" style="width:22px; min-width:22px;"><i class="fas fa-edit"></i></span>
-                    <span class="btn-dual-text" style="padding:0 5px;">Edit</span>
-                </button>
-                <button class="btn-dual bg-print p-0" style="width:74px; height:28px; font-size:11.5px;" ${disAttr} onclick="checkPrint('${r.id}', '${r.slc}')">
-                    <span class="btn-dual-icon" style="width:22px; min-width:22px;"><i class="fas fa-print"></i></span>
-                    <span class="btn-dual-text" style="padding:0 5px;">Print</span>
-                </button>
-                <button class="btn-dual bg-red p-0" style="width:82px; height:28px; font-size:11.5px;" ${disAttr} onclick="checkRestore('${r.id}')">
-                    <span class="btn-dual-icon" style="width:22px; min-width:22px;"><i class="fas fa-trash-restore"></i></span>
-                    <span class="btn-dual-text" style="padding:0 5px;">Restore</span>
-                </button>
+                ${allowEdit ? `<button class="btn-dual bg-blue p-0" style="width:66px; height:24px; font-size:11px;" ${disEdit} onclick="checkEdit('${r.id}', '${r.slc}')">
+                    <span class="btn-dual-icon" style="width:20px; min-width:20px;"><i class="fas fa-edit"></i></span>
+                    <span class="btn-dual-text" style="padding:0 4px;">Edit</span>
+                </button>` : ''}
+                ${allowPrint ? `<button class="btn-dual bg-print p-0" style="width:66px; height:24px; font-size:11px;" ${disPrint} onclick="checkPrint('${r.id}', '${r.slc}')">
+                    <span class="btn-dual-icon" style="width:20px; min-width:20px;"><i class="fas fa-print"></i></span>
+                    <span class="btn-dual-text" style="padding:0 4px;">Print</span>
+                </button>` : ''}
+                ${allowDelete ? `<button class="btn-dual bg-red p-0" style="width:74px; height:24px; font-size:11px;" ${disDelete} onclick="checkRestore('${r.id}')">
+                    <span class="btn-dual-icon" style="width:20px; min-width:20px;"><i class="fas fa-trash-restore"></i></span>
+                    <span class="btn-dual-text" style="padding:0 4px;">Restore</span>
+                </button>` : ''}
+                ${(!allowEdit && !allowPrint && !allowDelete) ? '<span class="text-muted small">View Only</span>' : ''}
             </div>
           </td>`;
           tbody.appendChild(tr);
@@ -1996,11 +2084,11 @@
     editRowDirect(id, slc);
   }
   function checkRestore(id) {
-    if(userPerms.canEdit !== 'Yes') { Swal.fire('Permission Denied', 'Sorry! you do not have permission to restore students.', 'error'); return; }
+    if(userPerms.canDelete !== 'Yes') { Swal.fire('Permission Denied', 'Sorry! you do not have Delete/Restore permission.', 'error'); return; }
     restoreRowDirect(id);
   }
   function checkPrint(id, slc) {
-    if(userPerms.canPrint !== 'Yes' && userPerms.canAdd !== 'Yes') { Swal.fire('Permission Denied', 'Sorry! you do not have permission to print SLC.', 'error'); return; }
+    if(userPerms.canPrint !== 'Yes') { Swal.fire('Permission Denied', 'Sorry! you do not have permission to print SLC.', 'error'); return; }
     directPrintDuplicateDirect(id, slc);
   }
 
@@ -2027,6 +2115,13 @@
         document.getElementById('editSLC').value = slc;
         document.getElementById('nextSLC').innerText = slc;
         currentSLC = slc;
+
+        const submitBtn = document.getElementById('btnSubmitForm');
+        if (submitBtn) {
+          const allowEdit = userPerms.canEdit === 'Yes';
+          submitBtn.style.display = allowEdit ? '' : 'none';
+          submitBtn.disabled = !allowEdit;
+        }
 
         const resObj = {
           id: studentFound.studentID,
@@ -2257,7 +2352,7 @@
   }
 
   function printFilteredList() {
-      if(userPerms.canPrint !== 'Yes' && userPerms.canAdd !== 'Yes') {
+      if(userPerms.canPrint !== 'Yes') {
         Swal.fire('Permission Denied', 'Sorry! you do not have permission to print reports.', 'error');
         return;
       }
@@ -2345,7 +2440,8 @@
 
   function numToW(n) {
     const units = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
-    const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+    const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seven','Eighty','Ninety'];
+    tens[7] = 'Seventy';
     if (n < 20) return units[n];
     if (n < 100) return tens[Math.floor(n/10)] + (n%10 ? "-" + units[n%10] : "");
     if (n < 1000) return units[Math.floor(n/100)] + " Hundred" + (n%100 ? " " + numToW(n%100) : "");
@@ -2369,7 +2465,8 @@
 </script>
 
 <!-- ============================================================
-     IK-IMS V2.0 MAIN MENU THEME, PERMISSIONS & COLOR SYNC BRIDGE
+     IK-IMS V2.0 CROSS-ORIGIN THEME, COLORS & PERMISSIONS BRIDGE
+     (WORKS INSIDE GOOGLE APPS SCRIPT DOUBLE-IFRAME VIA window.top)
      ============================================================ -->
 <script>
 (function() {
@@ -2401,16 +2498,25 @@
     return '#'+(0x1000000+Math.min(255,Math.max(0,(num>>16)+amt))*0x10000+Math.min(255,Math.max(0,((num>>8)&0xFF)+amt))*0x100+Math.min(255,Math.max(0,(num&0xFF)+amt))).toString(16).slice(1);
   }
 
-  function applyImsThemeVars(vars, themeKey) {
+  let lastAppliedSig = '';
+  function applyImsThemeVars(payload) {
+    const sig = JSON.stringify(payload || {});
+    if (sig && sig === lastAppliedSig) return;
+    lastAppliedSig = sig;
+
     const r = document.documentElement.style;
-    let t = vars;
-    if (!t) {
-      const k = themeKey || localStorage.getItem('ims_psa_theme') || 'marvel-crimson';
-      if (k === 'custom') {
-        const hex = localStorage.getItem('ims_sidebar_custom') || '#a80000';
+    const themeKey = payload?.theme;
+    let t = payload?.vars;
+    if (!t || !t.primary) {
+      let localKey = themeKey;
+      try { if (!localKey) localKey = localStorage.getItem('ims_psa_theme'); } catch(_){}
+      localKey = localKey || 'marvel-crimson';
+      if (localKey === 'custom') {
+        let hex = '#a80000';
+        try { hex = localStorage.getItem('ims_sidebar_custom') || '#a80000'; } catch(_){}
         t = { primary: hex, hover: shadeHex(hex,-18), light: shadeHex(hex,14), sidebarBg: '#222d32', accent: '#16a34a' };
       } else {
-        t = PORTAL_THEMES[k] || PORTAL_THEMES['marvel-crimson'];
+        t = PORTAL_THEMES[localKey] || PORTAL_THEMES['marvel-crimson'];
       }
     }
     r.setProperty('--psa-primary', t.primary);
@@ -2419,31 +2525,47 @@
     r.setProperty('--psa-sidebar-bg', t.sidebarBg || '#222d32');
     r.setProperty('--psa-accent', t.accent || '#16a34a');
 
-    // Sync Buttons Color
-    const btnMode = localStorage.getItem('ims_btn_theme') || 'bisep-blue';
-    let bBg = t.primary, bHov = t.hover;
-    if (btnMode === 'custom') { bBg = localStorage.getItem('ims_btn_custom') || '#1d70b8'; bHov = shadeHex(bBg,-12); }
-    else if (btnMode !== 'match-portal' && COLOR_PRESETS[btnMode]) { bBg = COLOR_PRESETS[btnMode].bg; bHov = COLOR_PRESETS[btnMode].hover; }
-    r.setProperty('--btn-bg', bBg);
-    r.setProperty('--btn-hover', bHov);
-    r.setProperty('--btn-text', isHexLight(bBg) ? '#0f172a' : '#ffffff');
+    // Sync Buttons Color (Use live btnVars from Main Menu if present)
+    if (payload?.btnVars?.bg) {
+      r.setProperty('--btn-bg', payload.btnVars.bg);
+      r.setProperty('--btn-hover', payload.btnVars.hover || shadeHex(payload.btnVars.bg, -12));
+      r.setProperty('--btn-text', payload.btnVars.text || (isHexLight(payload.btnVars.bg) ? '#0f172a' : '#ffffff'));
+    } else {
+      let btnMode = 'bisep-blue', btnCustom = '#1d70b8';
+      try { btnMode = localStorage.getItem('ims_btn_theme') || 'bisep-blue'; btnCustom = localStorage.getItem('ims_btn_custom') || '#1d70b8'; } catch(_){}
+      let bBg = t.primary, bHov = t.hover;
+      if (btnMode === 'custom') { bBg = btnCustom; bHov = shadeHex(bBg,-12); }
+      else if (btnMode !== 'match-portal' && COLOR_PRESETS[btnMode]) { bBg = COLOR_PRESETS[btnMode].bg; bHov = COLOR_PRESETS[btnMode].hover; }
+      r.setProperty('--btn-bg', bBg); r.setProperty('--btn-hover', bHov);
+      r.setProperty('--btn-text', isHexLight(bBg) ? '#0f172a' : '#ffffff');
+    }
 
-    // Sync Table & Card Captions Color
-    const capMode = localStorage.getItem('ims_cap_theme') || 'match-portal';
-    let cBg = t.light || shadeHex(t.primary,10), cHov = t.hover;
-    if (capMode === 'custom') { cBg = localStorage.getItem('ims_cap_custom') || '#a80000'; cHov = shadeHex(cBg,-14); }
-    else if (capMode !== 'match-portal' && COLOR_PRESETS[capMode]) { cBg = COLOR_PRESETS[capMode].bg; cHov = COLOR_PRESETS[capMode].hover; }
-    r.setProperty('--cap-bg', cBg);
-    r.setProperty('--cap-hover', cHov);
-    r.setProperty('--cap-text', isHexLight(cBg) ? '#0f172a' : '#ffffff');
+    // Sync Card & List Captions Color (Use live capVars from Main Menu if present)
+    if (payload?.capVars?.bg) {
+      r.setProperty('--cap-bg', payload.capVars.bg);
+      r.setProperty('--cap-hover', payload.capVars.hover || shadeHex(payload.capVars.bg, -14));
+      r.setProperty('--cap-text', payload.capVars.text || (isHexLight(payload.capVars.bg) ? '#0f172a' : '#ffffff'));
+    } else {
+      let capMode = 'match-portal', capCustom = '#a80000';
+      try { capMode = localStorage.getItem('ims_cap_theme') || 'match-portal'; capCustom = localStorage.getItem('ims_cap_custom') || '#a80000'; } catch(_){}
+      let cBg = t.light || shadeHex(t.primary,10), cHov = t.hover;
+      if (capMode === 'custom') { cBg = capCustom; cHov = shadeHex(cBg,-14); }
+      else if (capMode !== 'match-portal' && COLOR_PRESETS[capMode]) { cBg = COLOR_PRESETS[capMode].bg; cHov = COLOR_PRESETS[capMode].hover; }
+      r.setProperty('--cap-bg', cBg); r.setProperty('--cap-hover', cHov);
+      r.setProperty('--cap-text', isHexLight(cBg) ? '#0f172a' : '#ffffff');
+    }
+  }
+
+  function requestContextFromShell() {
+    postToMainShell({ type: 'REQUEST_IMS_CONTEXT' });
   }
 
   window.addEventListener('message', function(e) {
     if (!e.data) return;
     if (e.data.type === 'IMS_THEME_CHANGE') {
-      applyImsThemeVars(e.data.vars, e.data.theme);
+      applyImsThemeVars(e.data);
     } else if (e.data.type === 'IMS_CONTEXT_SYNC') {
-      applyImsThemeVars(null, e.data.theme);
+      applyImsThemeVars(e.data);
       if (e.data.user) {
         if (e.data.user.name) document.getElementById('activeUser').value = e.data.user.name;
         if (e.data.user.email) {
@@ -2456,17 +2578,18 @@
       }
     } else if (e.data.type === 'APP_THEME_CHANGE') {
       const map = { 'default':'marvel-crimson', 'blue':'bisep-blue', 'red':'crimson-sport', 'purple':'royal-navy', 'orange':'slate-gold', 'dark':'bisep-charcoal' };
-      applyImsThemeVars(null, map[e.data.theme] || 'marvel-crimson');
+      applyImsThemeVars({ theme: map[e.data.theme] || 'marvel-crimson' });
     }
   });
 
-  applyImsThemeVars(null, null);
-
-  try {
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({ type: 'REQUEST_IMS_CONTEXT' }, '*');
-    }
-  } catch (err) {}
+  applyImsThemeVars(null);
+  requestContextFromShell();
+  window.addEventListener('focus', requestContextFromShell);
+  document.addEventListener('visibilitychange', function() { if (!document.hidden) requestContextFromShell(); });
+  // Periodic lightweight sync so live color/permission changes inside Google Apps Script iframes apply immediately
+  if (window.top && window.top !== window) {
+    setInterval(requestContextFromShell, 2000);
+  }
 })();
 </script>
 
