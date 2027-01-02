@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <?!= include('ReportHeader'); ?>
+  <?!= include('EnrollmentReport'); ?>
+
+  <style>
+    /* --- MAIN MENU (IK-IMS V2.0 CLASSIC SLIM ERP) DESIGN SYSTEM --- */
+    :root {
+      --psa-primary: #a80000; --psa-primary-hover: #7c0000; --psa-primary-light: #cb1e1e;
+      --psa-sidebar-bg: #222d32; --psa-accent: #16a34a;
+      --btn-bg: #1d70b8; --btn-hover: #0e5a9c; --btn-text: #ffffff;
+      --cap-bg: #cb1e1e; --cap-hover: #8f0000; --cap-text: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body { background:#ececec; font-family:Arial,Helvetica,Verdana,Tahoma,sans-serif; font-size:12px; min-height:100vh; color:#111; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+
+    /* SLIM PAGE HEADER */
+    .page-header { background:linear-gradient(180deg,var(--cap-bg) 0%,var(--cap-hover) 100%); color:var(--cap-text); padding:5px 12px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin:7px 12px 8px 12px; border-radius:3px; border:1px solid var(--cap-hover); box-shadow:0 1px 3px rgba(0,0,0,0.14); position:relative; z-index:2; }
+    .header-title { font-size:13.5px; font-weight:700; letter-spacing:0.01em; display:flex; align-items:center; gap:8px; color:var(--cap-text); text-shadow:0 1px 1px rgba(0,0,0,0.25); }
+    .header-icon-box { background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.3); width:24px; height:24px; border-radius:2px; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--cap-text); }
+
+    .header-search-group { border-radius:3px !important; overflow:hidden; background:#fff !important; border:1px solid rgba(0,0,0,0.3) !important; box-shadow:inset 0 1px 3px rgba(0,0,0,0.1) !important; height:29px; align-items:stretch; }
+    .header-search-group input, .header-search-group select { background-color:#fff !important; color:#111 !important; border:none !important; font-weight:600; font-size:12px !important; padding:2px 7px !important; }
+    .header-search-group .ss-trigger { padding:2px 7px !important; font-size:11.5px !important; font-weight:700; color:#111 !important; }
+    .header-search-group .input-group-text { background-color:#eee !important; border:none; border-right:1px solid #c5c5c5; color:#333; font-size:11px; padding:0 7px; min-width:26px; }
+    .header-search-btn { background:linear-gradient(180deg,var(--btn-bg) 0%,var(--btn-hover) 100%); color:var(--btn-text); border:none; border-left:1px solid rgba(0,0,0,0.2); font-size:11.5px; font-weight:700; padding:0 11px; }
+    .header-search-btn:hover { filter:brightness(1.08); color:var(--btn-text); }
+
+    /* CLASSIC ERP CARDS & SLIM CAPTIONS */
+    .card-custom { border:1px solid #bdbdbd !important; border-radius:3px !important; background:#f5f5f5 !important; box-shadow:0 1px 3px rgba(0,0,0,0.06) !important; position:relative; z-index:1; }
+    .card-header-custom { background:linear-gradient(180deg,var(--cap-bg) 0%,var(--cap-hover) 100%); color:var(--cap-text); border-bottom:1px solid var(--cap-hover); padding:4.5px 10px; margin:-16px -16px 12px -16px; border-radius:2px 2px 0 0; font-weight:700; font-size:12px; letter-spacing:0.01em; display:flex; align-items:center; gap:6px; text-shadow:0 1px 1px rgba(0,0,0,0.25); }
+
+    /* SLIM CLASSIC TABS */
+    .enroll-tabs { border-bottom:1px solid #bdbdbd; padding-bottom:0; margin-bottom:12px; gap:3px; flex-wrap:wrap; }
+    .enroll-tabs .nav-link { border:1px solid #bdbdbd !important; border-bottom:none !important; border-radius:3px 3px 0 0 !important; color:#222 !important; font-weight:700; font-size:11.5px; padding:5px 11px; background:linear-gradient(180deg,#fff 0%,#e4e4e4 100%) !important; transition:all 0.14s ease; display:inline-flex; align-items:center; gap:5px; }
+    .enroll-tabs .nav-link:hover { background:#fff !important; color:var(--psa-primary) !important; border-color:#999 !important; }
+    .enroll-tabs .nav-link.active { background:#fff !important; color:var(--psa-primary) !important; border-color:#bdbdbd !important; border-top:2.5px solid var(--psa-primary) !important; border-bottom:1px solid #fff !important; margin-bottom:-1px; box-shadow:none !important; }
+
+    /* LABELS & SECTION TITLES */
+    .form-label { font-size:11px; font-weight:700; color:#222; margin-bottom:3px; text-transform:none; letter-spacing:0; display:inline-block; }
+    .section-title { background:#fff; border:1px solid #ccc; border-left:3px solid var(--psa-primary); padding:3.5px 9px; font-weight:700; font-size:11px; margin-top:10px; margin-bottom:8px; color:var(--psa-primary); border-radius:2px; text-transform:uppercase; letter-spacing:0.03em; }
+
+    /* CLASSIC INPUTS */
+    .input-group { border-radius:3px; overflow:hidden; background:#fff; padding:0; border:1px solid #b5b5b5; box-shadow:inset 0 2px 3px rgba(0,0,0,0.07); transition:border-color 0.15s ease; }
+    .input-group:focus-within { border-color:var(--psa-primary); box-shadow:inset 0 1px 2px rgba(0,0,0,0.06),0 0 0 2px color-mix(in srgb,var(--psa-primary) 18%,transparent); }
+    .input-group-text { background-color:#eee !important; color:#444; border:none; border-right:1px solid #c5c5c5; border-radius:0; font-size:11px; min-width:28px; padding:0 6px; justify-content:center; }
+    .input-group:focus-within .input-group-text { color:var(--psa-primary); background-color:#fff5f5 !important; }
+    .form-control, .form-select { border:none; font-size:12px; font-weight:500; color:#111 !important; padding:4.5px 8px; background-color:transparent; border-radius:0; }
+    .form-control:focus, .form-select:focus { box-shadow:none; background-color:transparent; color:#111 !important; }
+    .form-control::placeholder { color:#6b7280; font-weight:400; }
+    .form-control:read-only { background-color:#eee !important; color:#333 !important; font-weight:600; }
+
+    /* PHOTO UPLOAD BOX */
+    .photo-wrapper { text-align:center; }
+    .photo-box { width:100%; max-width:132px; height:160px; border-radius:3px; margin:0 auto 10px auto; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center; border:1.5px solid var(--psa-primary); box-shadow:inset 0 1px 3px rgba(0,0,0,0.08); }
+    .photo-box img { width:100%; height:100%; object-fit:cover; }
+    .student-icon-placeholder { font-size:62px; color:#cbd5e1; }
+
+    /* SLIM DUAL BUTTONS */
+    .btn-dual { display:flex; align-items:center; justify-content:flex-start; padding:0; border:1px solid rgba(0,0,0,0.22); border-radius:3px !important; color:#fff; font-size:11.5px; font-weight:700; cursor:pointer; overflow:hidden; width:100%; height:28px; text-decoration:none; box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 1px 2px rgba(0,0,0,0.1); letter-spacing:0.2px; transition:filter 0.14s ease; margin-bottom:6px; }
+    .btn-dual:hover:not(:disabled) { color:#fff; filter:brightness(1.08); }
+    .btn-dual:disabled { opacity:0.45; cursor:not-allowed; }
+    .btn-dual:active:not(:disabled) { transform:translateY(1px); }
+    .btn-dual-text { padding:0 9px; flex-grow:1; text-align:left; }
+    .btn-dual-icon { width:26px; min-width:26px; height:100%; background:rgba(0,0,0,0.16); font-size:11.5px; display:flex; align-items:center; justify-content:center; }
+
+    .bg-green  { background:linear-gradient(180deg,#1eb854 0%,#158a3d 100%); }
+    .bg-orange { background:linear-gradient(180deg,#f59e0b 0%,#d97706 100%); }
+    .bg-blue   { background:linear-gradient(180deg,var(--btn-bg) 0%,var(--btn-hover) 100%); color:var(--btn-text); }
+    .bg-blue:hover:not(:disabled) { color:var(--btn-text); }
+    .bg-red    { background:linear-gradient(180deg,#ef4444 0%,#dc2626 100%); }
+    .bg-dark   { background:linear-gradient(180deg,#374151 0%,#1f2937 100%); }
+    .saved-info-box { font-size:10.5px; background:#fffbeb; border:1px dashed #d97706; padding:5px; margin-top:8px; text-align:center; color:#333; border-radius:3px; font-weight:700; }
+
+    /* SEARCHABLE DROPDOWN */
+    .ss-trigger { flex:1 1 0%; min-width:0; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:4.5px 8px; font-size:12px; font-weight:500; color:#111; background:transparent; border:0; cursor:pointer; text-align:left; width:100%; }
+    .ss-trigger-label { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; }
+    .ss-trigger-label.is-placeholder { color:#6b7280; }
+    .ss-caret { font-size:10px; color:#555; flex-shrink:0; }
+
+    #ssFloatingDropdown { position:fixed; z-index:10050; background:#fff; border:1px solid #888; border-radius:3px; box-shadow:0 8px 24px rgba(0,0,0,0.24); display:none; flex-direction:column; max-height:265px; overflow:hidden; }
+    .ss-search-wrap { padding:5px; background:#f3f4f6; border-bottom:1px solid #ccc; display:flex; align-items:center; gap:5px; flex-shrink:0; }
+    .ss-search-input { width:100%; padding:4px 7px; font-size:12px; border:1px solid #b5b5b5; border-radius:2px; outline:none; background:#fff; color:#111; }
+    .ss-search-input:focus { border-color:var(--psa-primary); box-shadow:0 0 0 2px color-mix(in srgb,var(--psa-primary) 18%,transparent); }
+    .ss-options-list { flex:1 1 auto; max-height:215px; overflow-y:auto; overscroll-behavior:contain; padding:2px 0; scrollbar-width:thin; scrollbar-color:#9ca3af #f1f5f9; }
+    .ss-options-list::-webkit-scrollbar { width:7px; }
+    .ss-options-list::-webkit-scrollbar-track { background:#f1f5f9; }
+    .ss-options-list::-webkit-scrollbar-thumb { background:#9ca3af; border-radius:3px; }
+    .ss-options-list::-webkit-scrollbar-thumb:hover { background:#6b7280; }
+    .ss-option-item { padding:5px 9px; font-size:12px; color:#111; cursor:pointer; border-bottom:1px solid #f1f1f1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:background 0.1s ease,color 0.1s ease; }
+    .ss-option-item:hover:not(.is-disabled), .ss-option-item.is-selected { background:var(--psa-primary); color:#fff; font-weight:700; }
+    .ss-option-item.is-disabled { color:#9ca3af; cursor:not-allowed; background:#fafafa; }
+    .ss-no-results { padding:8px 10px; font-size:11.5px; color:#6b7280; text-align:center; }
+
+    /* SLIMMER LIST CAPTIONS & TABLES */
+    .table-responsive { border:1px solid #bdbdbd; border-radius:3px; background:#fff; }
+    .table-header-theme th { background:linear-gradient(180deg,var(--cap-bg) 0%,var(--cap-hover) 100%) !important; color:var(--cap-text) !important; font-size:11.5px; font-weight:700; text-transform:none; letter-spacing:0.01em; padding:4.5px 8px !important; border-bottom:1px solid var(--cap-hover) !important; border-right:1px solid rgba(255,255,255,0.25) !important; --bs-table-bg:transparent !important; box-shadow:none !important; white-space:nowrap; }
+    .table-header-theme th:last-child { border-right:none !important; }
+    .table td { font-size:12px; padding:4.5px 7px !important; border-color:#d4d4d4 !important; }
+    .table-hover tbody tr:hover td { background-color:color-mix(in srgb,var(--psa-primary) 8%,#fff) !important; --bs-table-accent-bg:transparent !important; }
+    .text-highlight { color:var(--psa-primary); font-weight:bold; }
+
+    .tab-thumb { width:34px; height:34px; border-radius:3px; object-fit:cover; border:1px solid var(--psa-primary); }
+    .doc-thumb { width:48px; height:36px; border-radius:2px; object-fit:cover; border:1px solid var(--psa-primary); background:#fff; }
+
+    /* LOADER IDENTICAL TO MAIN MENU (#imsLoader) */
+    #loader { display:none; position:fixed; inset:0; z-index:9999; background:rgba(0,0,0,0.45); }
+    .loader-backdrop-center { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+    .loader-card { background:#fff; border:1px solid #9ca3af; border-radius:4px; padding:20px; min-width:180px; box-shadow:0 20px 50px rgba(0,0,0,0.35); display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .loader-ring-wrap { position:relative; width:48px; height:48px; display:flex; align-items:center; justify-content:center; }
+    .loader-orbit { position:absolute; inset:0; border-radius:50%; border:3px solid #e5e7eb; border-top-color:var(--psa-primary); animation:spin-orbit 0.85s linear infinite; }
+    .loader-ims-badge { width:32px; height:32px; border-radius:50%; background:var(--psa-primary); color:#fff; font-weight:700; font-size:10px; display:flex; align-items:center; justify-content:center; }
+    .loader-text { color:#1f2937; font-size:12px; font-weight:700; }
+    @keyframes spin-orbit { 0% { transform:rotate(0deg); } 100% { transform:rotate(360deg); } }
+
+    .swal2-popup { border-radius:4px !important; font-family:Arial,Helvetica,sans-serif !important; }
+    .swal2-confirm { background-color:var(--btn-bg) !important; color:var(--btn-text) !important; border-radius:3px !important; }
+    .swal2-cancel { border-radius:3px !important; }
+
+    /* CLASSIC MODAL HEADERS (EXCLUDING REPORT MODAL) */
+    #resultDetailModal .modal-header, #fileManageModal .modal-header, #guardianModal .modal-header, #cropModal .modal-header, #cameraModal .modal-header {
+      background:linear-gradient(180deg,var(--cap-bg) 0%,var(--cap-hover) 100%) !important; color:var(--cap-text) !important; padding:7px 12px;
+    }
+    #resultDetailModal .modal-title, #fileManageModal .modal-title, #guardianModal .modal-title, #cropModal .modal-title, #cameraModal .modal-title { font-size:13px; font-weight:700; }
+    #resultDetailModal .modal-content, #fileManageModal .modal-content, #guardianModal .modal-content, #cropModal .modal-content, #cameraModal .modal-content { border-radius:4px !important; border:1px solid #999 !important; }
+  </style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-backdrop-center">
+    <div class="loader-card">
+      <div class="loader-ring-wrap"><div class="loader-orbit"></div><div class="loader-ims-badge">IMS</div></div>
+      <div class="loader-text">Please wait...</div>
+    </div>
+  </div>
+</div>
+
+<div id="ssFloatingDropdown">
+  <div class="ss-search-wrap"><i class="fas fa-search text-muted" style="font-size:11px;"></i><input type="text" id="ssFloatingSearchInput" class="ss-search-input" placeholder="Search option..." autocomplete="off"></div>
+  <div id="ssFloatingOptionsList" class="ss-options-list"></div>
+</div>
+
+<div id="accessDeniedBox" style="display:none; padding:50px 20px; text-align:center; font-family:Arial,sans-serif; color:#a80000;">
+  <i class="fas fa-lock fa-3x mb-3"></i>
+  <h3 style="font-weight:bold;">Access Denied</h3>
+  <p style="color:#333;">You do not have View permission for Student Enrollment form.</p>
+</div>
+
+<div id="mainFormWrapper">
+<div class="page-header">
+  <div class="header-title"><span class="header-icon-box"><i class="fas fa-user-graduate"></i></span><span>Student Enrollment</span></div>
+  <div class="input-group input-group-sm header-search-group" style="width: 480px; max-width: 100%;">
+    <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+    <select id="searchSession" class="form-select searchable-select" style="max-width: 155px; flex: 0 0 145px;" onkeydown="if(event.key==='Enter'){event.preventDefault(); searchRecord();}"><option value="">Select Session</option></select>
+    <span class="input-group-text" style="border-left:1px solid #c5c5c5;"><i class="fas fa-search"></i></span>
+    <input type="number" id="searchID" class="form-control" placeholder="Student ID & Press Enter..." onkeydown="if(event.key==='Enter'){event.preventDefault(); searchRecord();}">
+    <button type="button" class="btn header-search-btn" onclick="searchRecord()">Search</button>
+  </div>
+</div>
+
+<div class="container-fluid px-3 py-1">
+  <div class="row g-3">
+    <!-- LEFT PANEL -->
+    <div class="col-md-3 col-lg-2">
+      <div class="card card-custom p-3 photo-wrapper h-100">
+        <div class="card-header-custom justify-content-center"><i class="fas fa-camera"></i> Student Photo</div>
+        <div class="photo-box">
+          <img id="photoPreview" style="display:none; width:100%; height:100%; object-fit:cover;" src="">
+          <i id="noPhotoIcon" class="fas fa-user-graduate student-icon-placeholder"></i>
+        </div>
+        <button type="button" id="btnCapturePhoto" data-perm="edit" class="btn-dual bg-dark" onclick="openCamera()"><span class="btn-dual-icon"><i class="fas fa-camera"></i></span><span class="btn-dual-text">Capture</span></button>
+        <input type="file" id="fileInput" hidden accept="image/*" onchange="previewImage(this)">
+        <button type="button" id="btnBrowsePhoto" data-perm="edit" class="btn-dual bg-orange" onclick="document.getElementById('fileInput').click()"><span class="btn-dual-icon"><i class="fas fa-folder-open"></i></span><span class="btn-dual-text">Browse</span></button>
+        <hr class="my-2">
+        <button type="button" id="btnSaveRecord" data-perm="edit" class="btn-dual bg-green" onclick="confirmAndSave()"><span class="btn-dual-icon"><i class="fas fa-save"></i></span><span class="btn-dual-text">Save Record</span></button>
+        <button type="button" id="btnPrintBlank" data-perm="print" class="btn-dual bg-red" onclick="printForm(false)"><span class="btn-dual-icon"><i class="fas fa-print"></i></span><span class="btn-dual-text">Print Blank</span></button>
+        <button type="button" id="btnPrintRecord" data-perm="print" class="btn-dual bg-blue" onclick="printForm(true)"><span class="btn-dual-icon"><i class="fas fa-print"></i></span><span class="btn-dual-text">Print Record</span></button>
+        <div class="saved-info-box" id="savedInfoDisplay" style="display:none;"><strong>Last Updated By:</strong><br><span id="dispSavedBy">-</span><br><span id="dispSavedTime">-</span></div>
+        <div class="mt-2 border-top pt-2 text-start">
+          <h6 class="small fw-bold mb-1" style="color:var(--psa-primary); font-size:11px;"><i class="bi bi-paperclip"></i> Documents:</h6>
+          <div class="form-check small"><input class="form-check-input" type="checkbox" id="chk_SLC"><label class="form-check-label">SLC</label></div>
+          <div class="form-check small"><input class="form-check-input" type="checkbox" id="chk_TC"><label class="form-check-label">Birth Cert</label></div>
+          <div class="form-check small"><input class="form-check-input" type="checkbox" id="chk_CNIC"><label class="form-check-label">Father CNIC</label></div>
+          <div class="form-check small"><input class="form-check-input" type="checkbox" id="chk_FormB"><label class="form-check-label">Form B</label></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="col-md-9 col-lg-10">
+      <div class="card card-custom p-3 mb-4">
+        <div class="card-header-custom"><i class="fas fa-id-card"></i> Student Enrollment &amp; Record Details</div>
+        <ul class="nav nav-tabs enroll-tabs" id="studentTabs" role="tablist">
+          <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabProfile" type="button"><i class="fas fa-user-graduate"></i> Student Profile</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabGuardian" type="button"><i class="fas fa-user-shield"></i> Guardian / Family Information</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabConnected" type="button"><i class="fas fa-users"></i> Connected Students</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabBalanceFee" type="button"><i class="fas fa-file-invoice-dollar"></i> Balance Fee</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabFeeHistory" type="button"><i class="fas fa-history"></i> Fee History</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabResults" type="button"><i class="fas fa-award"></i> Results</button></li>
+          <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabDocuments" type="button"><i class="fas fa-folder-open"></i> Student Documents</button></li>
+        </ul>
+
+        <form id="enrollForm" onsubmit="return false;">
+          <input type="hidden" id="active_user_email_raw" value="<?= activeUserEmail ?>">
+          <input type="hidden" id="savedBy" value="">
+          <input type="hidden" id="currentPhotoUrl">
+          <input type="hidden" id="guardianPassword">
+
+          <div class="tab-content">
+            <!-- TAB 1: STUDENT PROFILE -->
+            <div class="tab-pane fade show active" id="tabProfile" role="tabpanel">
+              <div class="section-title mt-0"><i class="fas fa-university me-2"></i> Academic Information</div>
+              <div class="row g-2">
+                <div class="col-md-2"><label class="form-label">ID</label><div class="input-group"><span class="input-group-text"><i class="fas fa-id-badge"></i></span><input type="text" id="studentID" class="form-control" readonly></div></div>
+                <div class="col-md-2"><label class="form-label">Session</label><div class="input-group"><span class="input-group-text"><i class="fas fa-calendar-alt"></i></span><select id="session" class="form-select searchable-select"></select></div></div>
+                <div class="col-md-3"><label class="form-label">Class</label><div class="input-group"><span class="input-group-text"><i class="fas fa-chalkboard"></i></span><select id="class" class="form-select searchable-select" onchange="loadSections()"></select></div></div>
+                <div class="col-md-2"><label class="form-label">Section</label><div class="input-group"><span class="input-group-text"><i class="fas fa-layer-group"></i></span><select id="section" class="form-select searchable-select"></select></div></div>
+                <div class="col-md-3"><label class="form-label">Status</label><div class="input-group"><span class="input-group-text"><i class="fas fa-info-circle"></i></span><input type="text" id="status" class="form-control fw-bold" readonly></div></div>
+                <div class="col-md-3"><label class="form-label">Fee Status</label><div class="input-group"><span class="input-group-text"><i class="fas fa-coins"></i></span><select id="feeStatus" class="form-select searchable-select"><option>Full Fee</option><option>Free</option><option>Full Scholarship</option><option>Half Scholarship</option></select></div></div>
+                <div class="col-md-3"><label class="form-label">Discount (%)</label><div class="input-group"><span class="input-group-text"><i class="fas fa-percent"></i></span><select id="discountLimit" class="form-select searchable-select"></select></div></div>
+                <div class="col-md-3"><label class="form-label">Adm. Date</label><div class="input-group"><span class="input-group-text"><i class="fas fa-calendar-check"></i></span><input type="date" id="admissionDate" class="form-control"></div></div>
+                <div class="col-md-3"><label class="form-label">Adm. Class</label><div class="input-group"><span class="input-group-text"><i class="fas fa-door-open"></i></span><select id="admissionClass" class="form-select searchable-select"></select></div></div>
+                <div class="col-md-3"><label class="form-label">Family ID</label><div class="input-group"><span class="input-group-text"><i class="fas fa-users"></i></span><input type="text" id="familyID" class="form-control"></div></div>
+                <div class="col-md-3"><label class="form-label">AWR No</label><div class="input-group"><span class="input-group-text"><i class="fas fa-hashtag"></i></span><input type="text" id="awrNo" class="form-control"></div></div>
+                <div class="col-md-6"><label class="form-label">Scholarship Remarks</label><div class="input-group"><span class="input-group-text"><i class="fas fa-comment"></i></span><input type="text" id="scholarshipRemarks" class="form-control"></div></div>
+              </div>
+
+              <div class="section-title"><i class="fas fa-user me-2"></i> Student Personal Profile</div>
+              <div class="row g-2">
+                <div class="col-md-4"><label class="form-label">Student Name</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user"></i></span><input type="text" id="studentName" class="form-control text-uppercase"></div></div>
+                <div class="col-md-4"><label class="form-label">Father Name</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user-tie"></i></span><input type="text" id="fatherName" class="form-control text-uppercase"></div></div>
+                <div class="col-md-2"><label class="form-label">Gender</label><div class="input-group"><span class="input-group-text"><i class="fas fa-venus-mars"></i></span><select id="gender" class="form-select searchable-select"><option>Male</option><option>Female</option></select></div></div>
+                <div class="col-md-2"><label class="form-label">Blood Group</label><div class="input-group"><span class="input-group-text"><i class="fas fa-burn text-danger"></i></span><select id="bloodGroup" class="form-select searchable-select"><option value="">Select</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select></div></div>
+                <div class="col-md-4"><label class="form-label">Date of Birth</label><div class="input-group"><span class="input-group-text"><i class="fas fa-birthday-cake"></i></span><input type="date" id="dateOfBirth" class="form-control"></div></div>
+                <div class="col-md-4"><label class="form-label">Form B No</label><div class="input-group"><span class="input-group-text"><i class="fas fa-file-contract"></i></span><input type="text" id="formBNo" class="form-control" placeholder="00000-0000000-0" onkeyup="formatCNIC(this)" maxlength="15"></div></div>
+                <div class="col-md-4"><label class="form-label">Place of Birth</label><div class="input-group"><span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span><select id="placeOfBirth" class="form-select searchable-select"><option value="">Select</option><option>Khyber</option><option>Peshawar</option><option>Mardan</option><option>Orakzai</option><option>Bajauar</option><option>Mohmand</option><option>Waziristan</option><option>Charsadda</option></select></div></div>
+                <div class="col-md-4"><label class="form-label">Nationality</label><div class="input-group"><span class="input-group-text"><i class="fas fa-flag"></i></span><select id="country" class="form-select searchable-select"><option>Pakistan</option><option>Afghanistan</option></select></div></div>
+                <div class="col-md-4"><label class="form-label">Religion</label><div class="input-group"><span class="input-group-text"><i class="fas fa-praying-hands"></i></span><select id="religion" class="form-select searchable-select"><option>Islam</option><option>Hindu</option><option>Christian</option></select></div></div>
+                <div class="col-md-4"><label class="form-label">Cast</label><div class="input-group"><span class="input-group-text"><i class="fas fa-users-cog"></i></span><select id="cast" class="form-select searchable-select"><option value="">Select Cast</option><option>Afridi</option><option>Orakzai</option><option>Khalil</option><option>Mohmand</option><option>Shinwari</option></select></div></div>
+              </div>
+
+              <div class="section-title"><i class="fas fa-users me-2"></i> Parents Details</div>
+              <div class="row g-2">
+                <div class="col-md-4"><label class="form-label">Father CNIC</label><div class="input-group"><span class="input-group-text"><i class="fas fa-id-card"></i></span><input type="text" id="fatherCNIC" class="form-control" placeholder="00000-0000000-0" onkeyup="formatCNIC(this)" maxlength="15"></div></div>
+                <div class="col-md-4"><label class="form-label">Father Occupation</label><div class="input-group"><span class="input-group-text"><i class="fas fa-briefcase"></i></span><input type="text" id="fatherOccupation" class="form-control" list="occuList"></div></div>
+                <div class="col-md-4"><label class="form-label">Mother CNIC</label><div class="input-group"><span class="input-group-text"><i class="fas fa-id-card"></i></span><input type="text" id="motherCNIC" class="form-control" placeholder="00000-0000000-0" onkeyup="formatCNIC(this)" maxlength="15"></div></div>
+                <div class="col-md-4"><label class="form-label">Mother Name</label><div class="input-group"><span class="input-group-text"><i class="fas fa-female"></i></span><input type="text" id="motherName" class="form-control text-uppercase"></div></div>
+                <div class="col-md-4"><label class="form-label">Mother Occupation</label><div class="input-group"><span class="input-group-text"><i class="fas fa-briefcase"></i></span><input type="text" id="motherOccupation" class="form-control" list="occuList"></div></div>
+              </div>
+              <datalist id="occuList"><option>Govt Servant</option><option>Private Job</option><option>Business</option><option>Labor</option><option>Farmer</option><option>Doctor</option><option>Engineer</option><option>Teacher</option><option>House Wife</option></datalist>
+
+              <div class="section-title"><i class="fas fa-history me-2"></i> Previous Academic History</div>
+              <div class="row g-2">
+                <div class="col-md-6"><label class="form-label">Previous School</label><div class="input-group"><span class="input-group-text"><i class="fas fa-school"></i></span><input type="text" id="previousSchool" class="form-control"></div></div>
+                <div class="col-md-6"><label class="form-label">Previous Class</label><div class="input-group"><span class="input-group-text"><i class="fas fa-graduation-cap"></i></span><select id="previousClass" class="form-select searchable-select"><option value="">Select Class</option></select></div></div>
+              </div>
+
+              <div class="section-title"><i class="fas fa-door-open me-2"></i> Leaving Information (Read Only)</div>
+              <div class="row g-2">
+                <div class="col-md-3"><label class="form-label">Class</label><div class="input-group"><span class="input-group-text"><i class="fas fa-chalkboard"></i></span><input type="text" id="leavingClass" class="form-control" readonly></div></div>
+                <div class="col-md-3"><label class="form-label">Date</label><div class="input-group"><span class="input-group-text"><i class="fas fa-calendar-times"></i></span><input type="text" id="leavingDate" class="form-control" readonly></div></div>
+                <div class="col-md-3"><label class="form-label">Year</label><div class="input-group"><span class="input-group-text"><i class="fas fa-calendar"></i></span><input type="text" id="leavingYear" class="form-control" readonly></div></div>
+                <div class="col-md-3"><label class="form-label">Reason</label><div class="input-group"><span class="input-group-text"><i class="fas fa-question-circle"></i></span><input type="text" id="leavingReason" class="form-control" readonly></div></div>
+              </div>
+
+              <div class="section-title"><i class="fas fa-folder me-2"></i> School Leaving Certificate (SLC) Record Tracking</div>
+              <div class="row g-2">
+                <div class="col-md-4"><label class="form-label">Select File Name for SLC</label><div class="input-group"><span class="input-group-text"><i class="fas fa-file-alt"></i></span><select id="slcFileName" class="form-select searchable-select"><option value="">Select File</option></select><button id="btnManageSlcFiles" class="btn btn-success text-white border-0 px-2" type="button" style="font-size:11px;" onclick="openFileManageModal()"><i class="fas fa-plus"></i></button></div></div>
+                <div class="col-md-4"><label class="form-label">Enter Serial Number</label><div class="input-group"><span class="input-group-text"><i class="fas fa-sort-numeric-up"></i></span><input type="text" id="slcSerialNo" class="form-control"></div></div>
+                <div class="col-md-4"><label class="form-label">Remarks</label><div class="input-group"><span class="input-group-text"><i class="fas fa-comment-dots"></i></span><input type="text" id="slcRemarks" class="form-control"></div></div>
+              </div>
+            </div>
+
+            <!-- TAB 2: GUARDIAN -->
+            <div class="tab-pane fade" id="tabGuardian" role="tabpanel">
+              <div class="section-title mt-0 d-flex justify-content-between align-items-center">
+                <span><i class="fas fa-user-shield me-2"></i> Guardian / Family Information</span>
+                <button type="button" id="btnSelectGuardian" data-perm="edit" class="btn btn-sm btn-dark text-white border-0 px-2.5 py-1 fw-bold" style="border-radius:3px; font-size:11px;" onclick="openGuardianModal()" disabled><i class="fas fa-list me-1"></i> Select Guardian</button>
+              </div>
+              <div class="row g-2">
+                <div class="col-md-4"><label class="form-label">Guardian CNIC</label><div class="input-group"><span class="input-group-text"><i class="fas fa-id-card"></i></span><input type="text" id="gCnic" class="form-control" onkeyup="formatCNIC(this)" maxlength="15" placeholder="Search by CNIC..."></div></div>
+                <div class="col-md-4"><label class="form-label">Guardian Name</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user"></i></span><input type="text" id="gName" class="form-control"></div></div>
+                <div class="col-md-4"><label class="form-label">Contact No</label><div class="input-group"><span class="input-group-text"><i class="fas fa-phone"></i></span><input type="text" id="gContact" class="form-control"></div></div>
+                <div class="col-md-4"><label class="form-label">WhatsApp No</label><div class="input-group"><span class="input-group-text"><i class="fab fa-whatsapp"></i></span><input type="text" id="gWhatsapp" class="form-control"></div></div>
+                <div class="col-md-8"><label class="form-label">Current Address</label><div class="input-group"><span class="input-group-text"><i class="fas fa-map-marker-alt"></i></span><input type="text" id="gCurrAdd" class="form-control"></div></div>
+                <div class="col-md-12"><label class="form-label">Permanent Address</label><div class="input-group"><span class="input-group-text"><i class="fas fa-home"></i></span><input type="text" id="gPermAdd" class="form-control"></div></div>
+              </div>
+            </div>
+
+            <!-- TAB 3: CONNECTED STUDENTS -->
+            <div class="tab-pane fade" id="tabConnected" role="tabpanel">
+              <div class="section-title mt-0 d-flex justify-content-between align-items-center"><span><i class="fas fa-users me-2"></i> Connected Students (Same Guardian CNIC - Current Session)</span><span class="badge bg-success" id="connectedCountBadge">0</span></div>
+              <div class="table-responsive"><table class="table table-bordered table-hover align-middle text-center mb-0"><thead class="table-header-theme"><tr><th width="7%">S.No</th><th width="8%">Photo</th><th width="12%">Student ID</th><th class="text-start">Student Name</th><th class="text-start">Father Name</th><th width="18%">Class-Section</th></tr></thead><tbody id="connectedStudentsBody"><tr><td colspan="6" class="text-muted py-4 fw-bold">Search a student to view connected students.</td></tr></tbody></table></div>
+            </div>
+
+            <!-- TAB 4: BALANCE FEE -->
+            <div class="tab-pane fade" id="tabBalanceFee" role="tabpanel">
+              <div class="section-title mt-0 d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span><i class="fas fa-file-invoice-dollar me-2"></i> Balance Fee</span>
+                <div class="d-flex align-items-center gap-2">
+                  <span class="badge bg-danger" id="totalBalanceBadge" style="font-size:11.5px; padding:5px 9px;">Total Balance: Rs. 0</span>
+                  <button type="button" data-perm="print" class="btn btn-sm fw-bold px-2.5 py-1 text-white" style="border-radius:3px; font-size:11px; background:linear-gradient(180deg,var(--btn-bg),var(--btn-hover)); border:1px solid rgba(0,0,0,0.2);" onclick="printBalanceFeeVoucher()"><i class="fas fa-print me-1"></i> Print Fee Voucher</button>
+                </div>
+              </div>
+              <div class="table-responsive"><table class="table table-bordered table-hover align-middle text-center mb-0"><thead class="table-header-theme"><tr><th width="8%">S. No</th><th width="18%">Bill No</th><th class="text-start">Fee Name</th><th width="22%">Fee Term (Month-Year)</th><th width="18%">Balance</th></tr></thead><tbody id="balanceFeeBody"><tr><td colspan="5" class="text-muted py-4 fw-bold">Search a student to view balance fees.</td></tr></tbody></table></div>
+            </div>
+
+            <!-- TAB 5: FEE HISTORY -->
+            <div class="tab-pane fade" id="tabFeeHistory" role="tabpanel">
+              <div class="section-title mt-0 d-flex justify-content-between align-items-center"><span><i class="fas fa-history me-2"></i> Fee History</span><span class="badge bg-success" id="totalPaidBadge" style="font-size:11.5px; padding:5px 9px;">Total Paid: Rs. 0</span></div>
+              <div class="table-responsive"><table class="table table-bordered table-hover align-middle text-center mb-0"><thead class="table-header-theme"><tr><th width="8%">S. No.</th><th width="18%">Receipt No</th><th class="text-start">Fee Name</th><th width="22%">Fee Term (Month-Year)</th><th width="18%">Amount Received</th></tr></thead><tbody id="feeHistoryBody"><tr><td colspan="5" class="text-muted py-4 fw-bold">Search a student to view fee history.</td></tr></tbody></table></div>
+            </div>
+
+            <!-- TAB 6: RESULTS -->
+            <div class="tab-pane fade" id="tabResults" role="tabpanel">
+              <div class="section-title mt-0"><i class="fas fa-award me-2"></i> Examination Results</div>
+              <div class="table-responsive"><table class="table table-bordered table-hover align-middle text-center mb-0"><thead class="table-header-theme"><tr><th width="6%">S.No</th><th width="10%">Roll No</th><th class="text-start">Exam Term</th><th>Class-Section</th><th>Total Marks</th><th>Passing Marks</th><th>Obtained Marks</th><th>% Per</th><th>Pass/Fail</th><th width="12%">Action</th></tr></thead><tbody id="resultsBody"><tr><td colspan="10" class="text-muted py-4 fw-bold">Search a student to view results.</td></tr></tbody></table></div>
+            </div>
+
+            <!-- TAB 7: STUDENT DOCUMENTS (IMAGES + PDF) -->
+            <div class="tab-pane fade" id="tabDocuments" role="tabpanel">
+              <div class="section-title mt-0"><i class="fas fa-folder-open me-2"></i> Student Documents (jpg, bmp, PNG, PDF)</div>
+              <input type="hidden" id="docEditId" value="">
+              <input type="hidden" id="docOldUrl" value="">
+
+              <div class="row g-2 align-items-end p-2.5 mb-2 rounded border bg-white">
+                <div class="col-md-4">
+                  <label class="form-label"><i class="fas fa-file-signature"></i> Document Name</label>
+                  <div class="input-group"><span class="input-group-text"><i class="fas fa-file-alt"></i></span><input type="text" id="docNameInput" class="form-control" placeholder="e.g. Form B, Birth Certificate, PDF..."></div>
+                </div>
+                <div class="col-md-4">
+                  <label class="form-label"><i class="fas fa-file-pdf"></i> Document Image / PDF</label>
+                  <div class="d-flex align-items-center gap-2">
+                    <input type="file" id="docFileInput" accept="image/*,application/pdf,.pdf" class="d-none" onchange="onDocFileSelect(this)">
+                    <button type="button" id="btnBrowseDoc" class="btn-dual bg-orange mb-0" style="width:auto;" onclick="document.getElementById('docFileInput').click()"><span class="btn-dual-icon"><i class="fas fa-folder-open"></i></span><span class="btn-dual-text">Browse</span></button>
+                    <img id="docPreviewThumb" src="" class="doc-thumb" style="display:none;" alt="Preview">
+                    <span id="docPdfBadge" class="badge bg-danger px-2 py-1" style="display:none; font-size:11px;"><i class="fas fa-file-pdf me-1"></i>PDF</span>
+                    <small id="docFileLabel" class="text-muted fw-semibold text-truncate" style="max-width: 130px;">No file selected</small>
+                  </div>
+                </div>
+                <div class="col-md-4 d-flex gap-2">
+                  <button type="button" id="btnSaveDoc" class="btn-dual bg-green mb-0" style="width:auto;" onclick="saveDocumentRecord()"><span class="btn-dual-icon"><i class="fas fa-save"></i></span><span class="btn-dual-text" id="btnSaveDocText">Save Document</span></button>
+                  <button type="button" id="btnCancelDocEdit" class="btn btn-secondary fw-bold px-2.5" style="border-radius:3px; height:28px; font-size:11.5px; display:none;" onclick="resetDocForm()">Cancel</button>
+                </div>
+              </div>
+
+              <div class="table-responsive"><table class="table table-bordered table-hover align-middle text-center mb-0"><thead class="table-header-theme"><tr><th width="7%">S.No</th><th width="10%">Preview</th><th class="text-start">Document Name</th><th>Saved By</th><th>Date &amp; Time</th><th width="20%">Actions</th></tr></thead><tbody id="documentsBody"><tr><td colspan="6" class="text-muted py-4 fw-bold">Search a student to manage documents.</td></tr></tbody></table></div>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- MODALS -->
+<div class="modal fade" id="resultDetailModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header py-2"><h5 class="modal-title fw-bold"><i class="fas fa-award me-2"></i>Detailed Result Card</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body bg-light p-3">
+        <div class="bg-white rounded p-3 shadow-sm border mb-3">
+          <div class="row g-2 small align-items-center">
+            <div class="col-md-2 text-center"><img id="res_std_photo" src="" style="width:64px;height:74px;object-fit:cover;border-radius:3px;border:1.5px solid var(--psa-primary);" onerror="this.src='https://cdn-icons-png.flaticon.com/512/149/149071.png'"></div>
+            <div class="col-md-10"><div class="row g-2">
+              <div class="col-md-3"><strong>Student ID:</strong> <span id="res_std_id"></span></div>
+              <div class="col-md-4"><strong>Name:</strong> <span id="res_std_name" class="fw-bold" style="color:var(--psa-primary);"></span></div>
+              <div class="col-md-5"><strong>Father Name:</strong> <span id="res_std_fname"></span></div>
+              <div class="col-md-3"><strong>Roll No:</strong> <span id="res_roll_no" class="fw-bold"></span></div>
+              <div class="col-md-4"><strong>Exam Term:</strong> <span id="res_exam_term" class="fw-bold"></span></div>
+              <div class="col-md-5"><strong>Class-Section:</strong> <span id="res_class_sec"></span> | <strong>Status:</strong> <span id="res_status_badge"></span></div>
+            </div></div>
+          </div>
+        </div>
+        <div class="table-responsive bg-white rounded shadow-sm border">
+          <table class="table table-bordered table-hover align-middle text-center mb-0 small"><thead class="table-header-theme"><tr><th>S. No</th><th class="text-start">Subject</th><th>Theory Marks</th><th>Practical Marks</th><th>Total Marks</th><th>Passing Marks</th><th>Theory Obt</th><th>Practical Obt</th><th>Total Obt</th></tr></thead><tbody id="res_subjects_body"></tbody><tfoot class="table-light fw-bold" id="res_subjects_footer"></tfoot></table>
+        </div>
+      </div>
+      <div class="modal-footer bg-light py-2"><button type="button" class="btn btn-secondary btn-sm fw-bold" style="border-radius:3px;" data-bs-dismiss="modal">Close</button><button type="button" data-perm="print" class="btn btn-success btn-sm fw-bold px-3" style="border-radius:3px;" onclick="printExamResult()"><i class="fas fa-print me-1"></i> Print Result</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="fileManageModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title"><i class="fas fa-folder-plus"></i> Manage File Names</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body bg-light">
+        <label class="small fw-bold form-label">Add / Edit File Name</label>
+        <div class="input-group mb-3"><span class="input-group-text"><i class="fas fa-file-signature"></i></span><input type="text" id="newFileNameInput" class="form-control" placeholder="Enter file name here..."><button type="button" class="btn btn-success btn-sm fw-bold" id="btnSaveFile" onclick="saveFile()"><i class="fas fa-plus"></i> Add</button><button type="button" class="btn btn-secondary btn-sm" id="btnCancelEdit" onclick="cancelEditFile()" style="display:none;"><i class="fas fa-times"></i></button></div>
+        <div class="table-responsive bg-white rounded shadow-sm border" style="max-height:250px; overflow-y:auto;"><table class="table table-hover table-bordered table-sm mb-0 small align-middle"><thead class="table-header-theme position-sticky top-0"><tr><th width="15%" class="text-center">S.No</th><th>File Name</th><th width="25%" class="text-center">Action</th></tr></thead><tbody id="fileManageTbody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="guardianModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title"><i class="fas fa-search"></i> Select Guardian</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body bg-light">
+        <div class="row g-2 mb-3 bg-white p-2.5 rounded shadow-sm border">
+          <div class="col-md-3"><label class="form-label">Search by ID</label><div class="input-group"><span class="input-group-text"><i class="fas fa-id-badge"></i></span><input type="text" id="search_sid" class="form-control" placeholder="Enter ID..." onkeyup="filterGuardians()"></div></div>
+          <div class="col-md-3"><label class="form-label">Search by Student</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user-graduate"></i></span><input type="text" id="search_sname" class="form-control" placeholder="Enter Name..." onkeyup="filterGuardians()"></div></div>
+          <div class="col-md-3"><label class="form-label">Search by Guardian</label><div class="input-group"><span class="input-group-text"><i class="fas fa-user-shield"></i></span><input type="text" id="search_gname" class="form-control" placeholder="Enter Name..." onkeyup="filterGuardians()"></div></div>
+          <div class="col-md-3"><label class="form-label">Search by Contact</label><div class="input-group"><span class="input-group-text"><i class="fas fa-phone"></i></span><input type="text" id="search_gcont" class="form-control" placeholder="Enter Number..." onkeyup="filterGuardians()"></div></div>
+        </div>
+        <div class="table-responsive bg-white rounded shadow-sm border" style="max-height:400px; overflow-y:auto;"><table class="table table-hover table-bordered table-sm mb-0 small align-middle"><thead class="table-header-theme position-sticky top-0"><tr><th>Action</th><th>ID</th><th>Student Name</th><th>Father Name</th><th>Class-Sec</th><th>Status</th><th>Guardian Name</th><th>Contact</th></tr></thead><tbody id="guardian_table_body"></tbody></table></div>
+      </div>
+      <div class="modal-footer py-1"><button type="button" class="btn btn-secondary btn-sm" style="border-radius:3px;" data-bs-dismiss="modal">Close</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="cropModal" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title"><i class="bi bi-crop"></i> Crop Image</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body text-center bg-light"><div style="max-height:400px;"><img id="cropper-image" style="max-width:100%;"></div></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" style="border-radius:3px;" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn btn-success btn-sm fw-bold px-3" style="border-radius:3px;" onclick="cropAndSet()">Crop & Set</button></div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="cameraModal" tabindex="-1" data-bs-backdrop="static">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title"><i class="fas fa-camera"></i> Take Picture</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" onclick="closeCamera()"></button></div>
+      <div class="modal-body text-center"><video id="cameraStream" autoplay playsinline style="width:100%;transform:scaleX(-1);background:#000;border-radius:4px;"></video><canvas id="cameraCanvas" style="display:none;"></canvas></div>
+      <div class="modal-footer"><button type="button" class="btn btn-secondary btn-sm" style="border-radius:3px;" data-bs-dismiss="modal" onclick="closeCamera()">Cancel</button><button type="button" class="btn btn-success btn-sm fw-bold" style="border-radius:3px;" onclick="captureFromStream()"><i class="fas fa-camera"></i> Capture</button></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const SUPABASE_URL     = "https://mhbsvgqmwcsttqkzdmjc.supabase.co";
+  const SUPABASE_KEY     = "sb_publishable_IMYB4RCSNqQS44h8NHftxQ_2Cu-xBpC";
+  const BUCKET_NAME      = "Students Pictures";
+  const DOCS_BUCKET_NAME = "Student Documents";
+  const INST_BUCKET_NAME = "Institution Data";
+  const ENROLL_TABLE     = "Student _Enrollment";
+  const GUARDIAN_TABLE   = "Guardian_Details";
+  const SLC_TABLE        = "SLC_Record";
+  const BOOT_CACHE_KEY   = 'ENROLL_DIRECT_BOOT_CACHE_V4';
+
+  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let cropper, newPhotoBase64 = null, allClassData = {}, instituteInfo = null;
+  let videoStream = null, g_guardianData = [], allSlcFiles = [], editFileSno = null, editOldFileName = '';
+  let g_tabsData = { connectedStudents: [], balanceFee: [], feeHistory: [], results: [], documents: [] };
+  let g_lastTabsJson = "", g_activeResultGroup = null, g_docFileBase64 = "", g_docFileObj = null, g_silentSyncTimer = null;
+
+  let userPerms = { canAdd: 'Yes', canEdit: 'Yes', canView: 'Yes', canDelete: 'Yes', canPrint: 'Yes' };
+  let g_imsPermsLocked = false;
+
+  (function initPermsFromUrlOrSession() {
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const qEmail = qs.get('userEmail');
+      if (qEmail) {
+        const rawEl = document.getElementById('active_user_email_raw');
+        const sbEl = document.getElementById('savedBy');
+        if (rawEl) rawEl.value = qEmail;
+        if (sbEl) sbEl.value = qEmail;
+      }
+      if (qs.has('canAdd') || qs.has('canEdit') || qs.has('canView') || qs.has('canDelete') || qs.has('canPrint')) {
+        g_imsPermsLocked = true;
+        if (qs.has('canAdd'))    userPerms.canAdd    = qs.get('canAdd') === '1' ? 'Yes' : 'No';
+        if (qs.has('canEdit'))   userPerms.canEdit   = qs.get('canEdit') === '1' ? 'Yes' : 'No';
+        if (qs.has('canView'))   userPerms.canView   = qs.get('canView') === '1' ? 'Yes' : 'No';
+        if (qs.has('canDelete')) userPerms.canDelete = qs.get('canDelete') === '1' ? 'Yes' : 'No';
+        if (qs.has('canPrint'))  userPerms.canPrint  = qs.get('canPrint') === '1' ? 'Yes' : 'No';
+      }
+      const shared = JSON.parse(sessionStorage.getItem('ims_shared_session_v1') || 'null');
+      if (shared) {
+        if (shared.user && shared.user.name) document.getElementById('savedBy').value = shared.user.name;
+        if (shared.activePerms && !g_imsPermsLocked) applyImsFormPermissions(shared.activePerms);
+      }
+    } catch (_) {}
+  })();
+
+  function postToMainShell(payload) {
+    try {
+      if (window.top && window.top !== window) window.top.postMessage(payload, '*');
+      let w = window;
+      while (w && w.parent && w.parent !== w) { w = w.parent; w.postMessage(payload, '*'); }
+    } catch (_) {}
+  }
+  function postLogToMainShell(actionType, recordRef, details) {
+    postToMainShell({ type:'IMS_LOG_ACTIVITY', moduleName:'Student Enrollment', actionType, recordRef:recordRef?String(recordRef):null, details:details?String(details):null });
+  }
+
+  function applyImsFormPermissions(perms) {
+    if (!perms) return;
+    g_imsPermsLocked = true;
+    if (typeof perms.canAdd !== 'undefined')    userPerms.canAdd    = Number(perms.canAdd) ? 'Yes' : 'No';
+    if (typeof perms.canEdit !== 'undefined')   userPerms.canEdit   = Number(perms.canEdit) ? 'Yes' : 'No';
+    if (typeof perms.canView !== 'undefined')   userPerms.canView   = Number(perms.canView) ? 'Yes' : 'No';
+    if (typeof perms.canDelete !== 'undefined') userPerms.canDelete = Number(perms.canDelete) ? 'Yes' : 'No';
+    if (typeof perms.canPrint !== 'undefined')  userPerms.canPrint  = Number(perms.canPrint) ? 'Yes' : 'No';
+
+    const wrap = document.getElementById('mainFormWrapper'), denied = document.getElementById('accessDeniedBox');
+    if (userPerms.canView === 'No') {
+      if (wrap) wrap.style.display = 'none';
+      if (denied) denied.style.display = 'block';
+      return;
+    } else {
+      if (wrap) wrap.style.display = '';
+      if (denied) denied.style.display = 'none';
+    }
+
+    const allowEdit = userPerms.canEdit === 'Yes', allowAdd = userPerms.canAdd === 'Yes', allowPrint = userPerms.canPrint === 'Yes';
+    document.querySelectorAll('[data-perm="edit"]').forEach(el => {
+      if (el.id === 'btnSelectGuardian') el.style.display = allowEdit ? '' : 'none';
+      else { el.style.display = allowEdit ? '' : 'none'; el.disabled = !allowEdit; }
+    });
+    const btnSlcPlus = document.getElementById('btnManageSlcFiles');
+    if (btnSlcPlus) btnSlcPlus.style.display = (allowAdd || allowEdit) ? '' : 'none';
+
+    const btnSaveDoc = document.getElementById('btnSaveDoc');
+    if (btnSaveDoc) {
+      const isDocEdit = !!document.getElementById('docEditId')?.value;
+      btnSaveDoc.style.display = (isDocEdit ? allowEdit : allowAdd) ? '' : 'none';
+    }
+    document.querySelectorAll('[data-perm="print"]').forEach(el => { el.style.display = allowPrint ? '' : 'none'; });
+    if (typeof renderDocuments === 'function' && g_tabsData.documents && g_tabsData.documents.length > 0) renderDocuments();
+  }
+
+  // SEARCHABLE DROPDOWN ENHANCER
+  (function initSearchableSelects() {
+    let activeSelect = null, activeTrigger = null;
+    const panel = document.getElementById('ssFloatingDropdown');
+    const searchInput = document.getElementById('ssFloatingSearchInput');
+    const optionsList = document.getElementById('ssFloatingOptionsList');
+
+    function syncTriggerLabel(sel) {
+      if (!sel || !sel._ssLabelEl) return;
+      const opt = sel.options[sel.selectedIndex];
+      const txt = opt ? opt.text : 'Select';
+      sel._ssLabelEl.textContent = txt;
+      sel._ssLabelEl.classList.toggle('is-placeholder', !opt || opt.disabled || opt.value === '');
+    }
+    function closeDropdown() { if (panel) panel.style.display = 'none'; activeSelect = null; activeTrigger = null; }
+    function renderDropdownOptions(query) {
+      if (!activeSelect || !optionsList) return;
+      const q = String(query || '').toLowerCase().trim(), opts = Array.from(activeSelect.options);
+      const filtered = opts.filter(o => !q || String(o.text || '').toLowerCase().includes(q));
+      optionsList.innerHTML = '';
+      if (!filtered.length) { optionsList.innerHTML = '<div class="ss-no-results">No match found</div>'; return; }
+      let selectedEl = null;
+      filtered.forEach(o => {
+        const div = document.createElement('div'), isSel = !o.disabled && o.value === activeSelect.value && o.selected;
+        div.className = 'ss-option-item' + (o.disabled ? ' is-disabled' : '') + (isSel ? ' is-selected' : '');
+        div.textContent = o.text;
+        if (isSel) selectedEl = div;
+        if (!o.disabled) {
+          div.addEventListener('click', function(ev) {
+            ev.preventDefault(); ev.stopPropagation();
+            activeSelect.value = o.value; syncTriggerLabel(activeSelect);
+            const target = activeSelect; closeDropdown();
+            target.dispatchEvent(new Event('change', { bubbles: true }));
+          });
+        }
+        optionsList.appendChild(div);
+      });
+      if (selectedEl && !q) setTimeout(() => { try { selectedEl.scrollIntoView({ block: 'nearest' }); } catch(_) {} }, 0);
+    }
+    function openDropdown(sel, trigger) {
+      if (activeSelect === sel && panel.style.display === 'flex') { closeDropdown(); return; }
+      activeSelect = sel; activeTrigger = trigger;
+      const rect = trigger.getBoundingClientRect(), dropW = Math.max(rect.width, 195);
+      panel.style.width = dropW + 'px';
+      panel.style.left = Math.min(rect.left, window.innerWidth - dropW - 8) + 'px';
+      panel.style.display = 'flex';
+      searchInput.value = ''; renderDropdownOptions('');
+      const panelH = Math.min(panel.offsetHeight || 250, 265), spaceBelow = window.innerHeight - rect.bottom;
+      panel.style.top = (spaceBelow < panelH && rect.top > panelH) ? (rect.top - panelH - 2) + 'px' : (rect.bottom + 2) + 'px';
+      setTimeout(() => { try { searchInput.focus({ preventScroll: true }); } catch(_) { searchInput.focus(); } }, 15);
+    }
+
+    if (panel) { panel.addEventListener('mousedown', e => e.stopPropagation()); panel.addEventListener('click', e => e.stopPropagation()); }
+    if (searchInput) {
+      searchInput.addEventListener('mousedown', e => e.stopPropagation());
+      searchInput.addEventListener('click', e => e.stopPropagation());
+      searchInput.addEventListener('input', function() { renderDropdownOptions(this.value); });
+      searchInput.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeDropdown();
+        else if (e.key === 'Enter') { e.preventDefault(); const first = optionsList.querySelector('.ss-option-item:not(.is-disabled)'); if (first) first.click(); }
+      });
+    }
+    document.addEventListener('mousedown', function(e) {
+      if (!panel || panel.style.display !== 'flex') return;
+      const r = panel.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
+      if (panel.contains(e.target) || (activeTrigger && activeTrigger.contains(e.target))) return;
+      closeDropdown();
+    });
+    window.addEventListener('resize', closeDropdown);
+
+    function enhanceSelect(sel) {
+      if (!sel || sel._ssEnhanced) return;
+      sel._ssEnhanced = true;
+      const trigger = document.createElement('button');
+      trigger.type = 'button'; trigger.className = 'ss-trigger';
+      if (sel.style.maxWidth) trigger.style.maxWidth = sel.style.maxWidth;
+      if (sel.style.flex) trigger.style.flex = sel.style.flex;
+      trigger.innerHTML = '<span class="ss-trigger-label"></span><i class="fas fa-chevron-down ss-caret"></i>';
+      sel._ssLabelEl = trigger.querySelector('.ss-trigger-label');
+      sel.style.display = 'none';
+      sel.parentNode.insertBefore(trigger, sel.nextSibling);
+      trigger.addEventListener('mousedown', e => e.stopPropagation());
+      trigger.addEventListener('click', function(e) { e.preventDefault(); e.stopPropagation(); openDropdown(sel, trigger); });
+      sel.addEventListener('change', () => syncTriggerLabel(sel));
+      new MutationObserver(() => syncTriggerLabel(sel)).observe(sel, { childList: true, subtree: true, attributes: true });
+      const desc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+      if (desc && desc.set) {
+        Object.defineProperty(sel, 'value', { get() { return desc.get.call(this); }, set(v) { desc.set.call(this, v); syncTriggerLabel(this); } });
+      }
+      syncTriggerLabel(sel);
+    }
+    function enhanceAll() { document.querySelectorAll('select.searchable-select').forEach(enhanceSelect); }
+    enhanceAll(); window.addEventListener('DOMContentLoaded', enhanceAll);
+  })();
+
+  function getClassSortRank(clsName) {
+    const raw = String(clsName || '').trim().toLowerCase();
+    const s = raw.replace(/^(class|grade|std)\.?\s+/i, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const exactMap = {
+      'mont':-6,'montessori':-6,'junior montessori':-5.5,'senior montessori':-5.2,
+      'pg':-5,'p.g':-5,'play':-5,'playgroup':-5,'play group':-5,'nur':-4,'nursery':-4,
+      'lkg':-3,'l.k.g':-3,'lower kg':-3,'kg 1':-3,'kg1':-3,'prep':-2,'ukg':-2,'u.k.g':-2,'upper kg':-2,'kg':-2,'k.g':-2,'kg 2':-2,'kg2':-2,
+      'one':1,'1':1,'1st':1,'first':1,'i':1,'two':2,'2':2,'2nd':2,'second':2,'ii':2,'three':3,'3':3,'3rd':3,'third':3,'iii':3,
+      'four':4,'4':4,'4th':4,'fourth':4,'iv':4,'five':5,'5':5,'5th':5,'fifth':5,'v':5,'six':6,'6':6,'6th':6,'sixth':6,'vi':6,
+      'seven':7,'7':7,'7th':7,'seventh':7,'vii':7,'eight':8,'8':8,'8th':8,'eighth':8,'viii':8,'pre 9':8.5,'pre 9th':8.5,'pre nine':8.5,
+      'nine':9,'9':9,'9th':9,'ninth':9,'ix':9,'ssc i':9.1,'ssc 1':9.1,'ten':10,'10':10,'10th':10,'tenth':10,'x':10,'ssc ii':10.1,'ssc 2':10.1,'matric':10.2,
+      '1st year':11,'first year':11,'11':11,'11th':11,'xi':11,'hssc i':11.1,'hssc 1':11.1,'2nd year':12,'second year':12,'12':12,'12th':12,'xii':12,'hssc ii':12.1,'hssc 2':12.1
+    };
+    if (Object.prototype.hasOwnProperty.call(exactMap, s)) return exactMap[s];
+    const mNum = s.match(/^(\d+)/); if (mNum) return parseFloat(mNum[1]); return 999;
+  }
+  function sortClasses(arr) { return arr.sort((a, b) => { const ra = getClassSortRank(a), rb = getClassSortRank(b); if (ra !== rb) return ra - rb; return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' }); }); }
+  function escapeHtml(text) { return String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
+  function isPdfDocument(urlOrName) { return /\.pdf(\?|#|$)/i.test(String(urlOrName || '')) || /^data:application\/pdf/i.test(String(urlOrName || '')); }
+
+  function resolveBucketUrl(val, bucketName, driveSize = 'w400') {
+    if (!val) return ""; let s = String(val).trim(); if (!s) return ""; if (s.startsWith("data:")) return s;
+    if (s.includes("drive.google.com")) {
+      let m = s.match(/id=([a-zA-Z0-9_-]{20,})/) || s.match(/\/d\/([a-zA-Z0-9_-]{20,})/);
+      if (m) return isPdfDocument(s) ? `https://drive.google.com/file/d/${m[1]}/preview` : `https://drive.google.com/thumbnail?id=${m[1]}&sz=${driveSize}`;
+    }
+    if (!/^https?:\/\//i.test(s)) {
+      let clean = s.replace(/^\/+/, ""), prefix = bucketName.toLowerCase() + "/";
+      if (clean.toLowerCase().startsWith(prefix)) clean = clean.substring(prefix.length);
+      return `${SUPABASE_URL}/storage/v1/object/public/${encodeURIComponent(bucketName)}/${clean.split('/').map(encodeURIComponent).join('/')}`;
+    }
+    return s;
+  }
+  function resolveStudentPhoto(val) { return resolveBucketUrl(val, BUCKET_NAME, 'w400'); }
+  function resolveDocumentUrl(val) { return resolveBucketUrl(val, DOCS_BUCKET_NAME, 'w1000'); }
+  function resolveLogoUrl(val) { return resolveBucketUrl(val, INST_BUCKET_NAME, 'w1000'); }
+
+  function extractStoragePathFromUrl(fullUrl, bucket) {
+    if (!fullUrl) return "";
+    const marker = `/object/public/${encodeURIComponent(bucket)}/`, markerPlain = `/object/public/${bucket}/`;
+    if (fullUrl.indexOf(marker) !== -1) return decodeURIComponent(fullUrl.split(marker)[1].split('?')[0]);
+    if (fullUrl.indexOf(markerPlain) !== -1) return decodeURIComponent(fullUrl.split(markerPlain)[1].split('?')[0]);
+    return "";
+  }
+  function toInputDate(d) {
+    if (!d) return ""; const s = String(d).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; if (/^\d{4}-\d{2}-\d{2}T/.test(s)) return s.slice(0, 10);
+    const parts = s.match(/^(\d{1,2})[-\/](\d{1,2})[-\/](\d{4})$/);
+    if (parts) { let a = parseInt(parts[1], 10), b = parseInt(parts[2], 10), y = parts[3]; return a > 12 ? `${y}-${String(b).padStart(2,'0')}-${String(a).padStart(2,'0')}` : `${y}-${String(a).padStart(2,'0')}-${String(b).padStart(2,'0')}`; }
+    const dt = new Date(s); if (isNaN(dt.getTime())) return "";
+    return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+  }
+  function formatDisplayDateTime(d) {
+    if (!d) return ""; const dt = new Date(d); if (isNaN(dt.getTime())) return String(d);
+    try { const parts = new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Karachi',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).formatToParts(dt), map={}; parts.forEach(p=>map[p.type]=p.value); return `${map.day}-${map.month}-${map.year} ${map.hour}:${map.minute} ${map.dayPeriod}`; } catch (e) { return String(d); }
+  }
+  function getTimestampPK(formatType = 'iso_space') {
+    const dt = new Date();
+    try { const parts = new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Karachi',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:(formatType==='doc')}).formatToParts(dt), map={}; parts.forEach(p=>map[p.type]=p.value); if(formatType==='doc')return`${map.day}-${map.month}-${map.year} ${map.hour}:${map.minute} ${map.dayPeriod}`; const hr=map.hour==='24'?'00':map.hour; return`${map.year}-${map.month}-${map.day} ${hr}:${map.minute}:${map.second}`; } catch (e) { return dt.toISOString(); }
+  }
+
+  async function fetchAllDirect(table, selectCols, filterFn, orderCol) {
+    let cq = supabaseClient.from(table).select(selectCols, { count: 'exact', head: true });
+    if (filterFn) cq = filterFn(cq);
+    const { count, error: cErr } = await cq; if (cErr) throw cErr;
+    if (count && count > 0) {
+      const promises = [];
+      for (let from = 0; from < count; from += 1000) {
+        let q = supabaseClient.from(table).select(selectCols);
+        if (filterFn) q = filterFn(q); if (orderCol) q = q.order(orderCol, { ascending: true });
+        promises.push(q.range(from, from + 999));
+      }
+      const results = await Promise.all(promises); let all = [];
+      for (let i = 0; i < results.length; i++) { if (results[i].error) throw results[i].error; if (results[i].data) all = all.concat(results[i].data); }
+      return all;
+    }
+    let all = [], from = 0;
+    while (true) {
+      let q = supabaseClient.from(table).select(selectCols);
+      if (filterFn) q = filterFn(q); if (orderCol) q = q.order(orderCol, { ascending: true });
+      const { data, error } = await q.range(from, from + 999); if (error) throw error;
+      if (!data || data.length === 0) break; all = all.concat(data); if (data.length < 1000) break; from += 1000;
+    }
+    return all;
+  }
+
+  function extractUniqueSlcFiles(slcRows) { const m = {}; let i = 1; (slcRows||[]).forEach(r => { const fn = String(r.file_name||'').trim(); if (fn && !m[fn]) m[fn] = { sno: i++, name: fn }; }); return Object.values(m); }
+  async function refreshSlcFilesList() { const rows = await fetchAllDirect(SLC_TABLE,'id,s_no,file_name',null,'id'); allSlcFiles = extractUniqueSlcFiles(rows); populateSlcDropdown(); return allSlcFiles; }
+
+  (function setupReportCaptionTitle() {
+    const DEFAULT_PAGE_TITLE = document.title || 'Student Enrollment';
+    function sanitizeFilename(name) { return String(name||'').replace(/[\r\n\t]+/g,' ').replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,' ').trim(); }
+    function extractReportCaption(rootDoc, useFallback = true) {
+      try {
+        const doc = rootDoc || document, scope = doc.querySelector('#print-section') || doc.querySelector('#print-area') || doc.querySelector('#reportContent') || doc.querySelector('.modal.show .modal-body') || doc.querySelector('.modal.show') || doc.body;
+        if (!scope) return useFallback ? 'Student Enrollment Report' : '';
+        const explicit = scope.querySelector('[data-report-caption],[data-report-title],.report-caption,.report-title,.invoice-title,.r-title');
+        if (explicit && (explicit.innerText || explicit.textContent || '').trim()) return sanitizeFilename(explicit.innerText || explicit.textContent);
+        const vBar = scope.querySelector('.v-title-bar'); if (vBar && (vBar.innerText || vBar.textContent || '').trim()) return sanitizeFilename(vBar.innerText || vBar.textContent);
+        const candidates = scope.querySelectorAll('h2,h3,h4,h5,h6,u,[style*="underline"],.modal-title');
+        for (let i = 0; i < candidates.length; i++) {
+          const el = candidates[i]; if (el.closest('.header-tbl') || el.classList.contains('school-name') || el.classList.contains('school-info')) continue;
+          const txt = (el.innerText || el.textContent || '').trim(); if (txt && txt.length >= 3 && txt.length <= 120) return sanitizeFilename(txt);
+        }
+      } catch (e) {}
+      return useFallback ? 'Student Enrollment Report' : '';
+    }
+    window.getReportExportTitle = extractReportCaption;
+    const origPrint = window.print.bind(window);
+    window.print = function() { const prev = document.title, cap = extractReportCaption(document,true); if (cap) document.title = cap; try { return origPrint(); } finally { setTimeout(() => { document.title = prev || DEFAULT_PAGE_TITLE; }, 1200); } };
+    window.addEventListener('beforeprint', function() { const cap = extractReportCaption(document,true); if (cap) document.title = cap; });
+    window.addEventListener('afterprint', function() { document.title = DEFAULT_PAGE_TITLE; });
+  })();
+
+  function applyBootstrapData(boot) {
+    if (!boot) return;
+    const d = boot.dropdowns;
+    if (d && d.status === 'success') {
+      const sesEl = document.getElementById('session'), searchSesEl = document.getElementById('searchSession'), clsEl = document.getElementById('class'), admClsEl = document.getElementById('admissionClass'), prevClsEl = document.getElementById('previousClass');
+      const pSS = searchSesEl.value, pS = sesEl.value, pC = clsEl.value, pAC = admClsEl.value, pPC = prevClsEl.value;
+      sesEl.innerHTML = '<option value="">Select</option>'; searchSesEl.innerHTML = '<option value="">Select Session</option>';
+      (d.sessions || []).forEach(s => { sesEl.add(new Option(s, s)); searchSesEl.add(new Option(s, s)); });
+      if (pSS && (d.sessions || []).includes(pSS)) searchSesEl.value = pSS;
+      else if (d.sessions && d.sessions.length > 0) searchSesEl.value = d.sessions[d.sessions.length - 1];
+      if (pS) sesEl.value = pS;
+
+      allClassData = d.classSections || {};
+      clsEl.innerHTML = '<option value="">Select</option>'; admClsEl.innerHTML = '<option value="">Select</option>'; prevClsEl.innerHTML = '<option value="">Select Class</option>';
+      sortClasses((d.sortedClasses || Object.keys(allClassData)).slice()).forEach(c => { clsEl.add(new Option(c, c)); admClsEl.add(new Option(c, c)); prevClsEl.add(new Option(c, c)); });
+      if (pC) clsEl.value = pC; if (pAC) admClsEl.value = pAC; if (pPC) prevClsEl.value = pPC;
+      if (d.slcFiles) { allSlcFiles = d.slcFiles; populateSlcDropdown(); }
+    }
+    if (boot.guardians && boot.guardians.status === 'success') {
+      g_guardianData = boot.guardians.data || [];
+      const btnG = document.getElementById('btnSelectGuardian');
+      if (btnG && userPerms.canEdit === 'Yes') btnG.disabled = (g_guardianData.length === 0);
+    }
+    if (boot.institute) instituteInfo = boot.institute;
+    if (boot.verifiedUser && document.getElementById('savedBy').value === '') document.getElementById('savedBy').value = boot.verifiedUser;
+  }
+
+  async function loadBootstrapDirect(hasCache) {
+    if (!hasCache) $('#loader').css('display', 'block');
+    try {
+      const rawEmail = (document.getElementById('active_user_email_raw').value || '').trim(), isValidEmail = rawEmail && rawEmail.indexOf('activeUserEmail') === -1;
+      const pUser = isValidEmail ? supabaseClient.from('Users_Sheet').select('*').ilike('email', rawEmail).limit(5) : Promise.resolve({ data: null });
+      const pSess = supabaseClient.from('Session_Sheet').select('session').order('id', { ascending: true });
+      const pCS = supabaseClient.from('Class_Section_Sheet').select('class,section');
+      const pSlcFiles = fetchAllDirect(SLC_TABLE, 'id,s_no,file_name', null, 'id');
+      const pInst = supabaseClient.from('Institute_Data').select('*').order('id', { ascending: true }).limit(1);
+      const pEnrollAll = fetchAllDirect(ENROLL_TABLE, 'studentID,studentName,fatherName,session,class,section,status', null, 'id');
+      const pGuardAll = fetchAllDirect(GUARDIAN_TABLE, 'studentID,guardianName,cnic,currentAddres,permanentAddress,contactNo,whatsAppNo,password', null, 'id');
+      const [rUser, rSess, rCS, rSlcFiles, rInst, rEnrollAll, rGuardAll] = await Promise.allSettled([pUser, pSess, pCS, pSlcFiles, pInst, pEnrollAll, pGuardAll]);
+
+      let verifiedUser = isValidEmail ? rawEmail : "Unknown User";
+      if (rUser.status === 'fulfilled' && rUser.value?.data?.length > 0) {
+        const rows = rUser.value.data, loggedRow = rows.find(u => u.logDetails === 'Log in' || u.status === 'Log in') || rows[0];
+        if (loggedRow && loggedRow.empName) verifiedUser = loggedRow.empName;
+      }
+      const sessions = (rSess.status === 'fulfilled' && rSess.value && !rSess.value.error ? (rSess.value.data || []) : []).map(r => r.session).filter(Boolean);
+      const csData = (rCS.status === 'fulfilled' && rCS.value && !rCS.value.error) ? (rCS.value.data || []) : [];
+      let classSections = {};
+      csData.forEach(r => { if (r.class) { const k = String(r.class).trim(); if (!classSections[k]) classSections[k] = []; if (r.section && !classSections[k].includes(r.section)) classSections[k].push(r.section); } });
+      const sortedClasses = sortClasses(Object.keys(classSections));
+      const slcFiles = extractUniqueSlcFiles((rSlcFiles.status === 'fulfilled' && Array.isArray(rSlcFiles.value)) ? rSlcFiles.value : []);
+
+      let inst = { name: 'SCHOOL NAME', address: '', phone: '', whatsapp: '', email: '', boardReg: '', psraReg: '', logo: '' };
+      if (rInst.status === 'fulfilled' && rInst.value && !rInst.value.error && rInst.value.data?.length > 0) {
+        const r = rInst.value.data[0];
+        inst = { name: r.instituteName, address: r.address, phone: r.phone, whatsapp: r.whatsapp, email: r.email, boardReg: r.boardRegNo, psraReg: r.psraRegNo, logo: resolveLogoUrl(r.schoolLogo) };
+      }
+      const eData = (rEnrollAll.status === 'fulfilled' && Array.isArray(rEnrollAll.value)) ? rEnrollAll.value : [];
+      const gData = (rGuardAll.status === 'fulfilled' && Array.isArray(rGuardAll.value)) ? rGuardAll.value : [];
+      const enrollMap = {};
+      eData.forEach(row => { const sid = String(row.studentID); if (!enrollMap[sid] || String(row.session || '').localeCompare(String(enrollMap[sid].session || '')) > 0) enrollMap[sid] = { name: row.studentName, fatherName: row.fatherName, session: row.session, class: row.class, section: row.section, status: row.status }; });
+      const uniqueGuardians = {};
+      gData.forEach(row => { const sid = String(row.studentID), sInfo = enrollMap[sid]; if (sInfo && row.cnic) uniqueGuardians[row.cnic] = { studentID: sid, studentName: sInfo.name, fatherName: sInfo.fatherName, class: sInfo.class, section: sInfo.section, session: sInfo.session, status: sInfo.status, gName: row.guardianName, gCnic: row.cnic, gCurr: row.currentAddres, gPerm: row.permanentAddress, gCont: row.contactNo, gWa: row.whatsAppNo, password: row.password }; });
+
+      const boot = { dropdowns: { status: 'success', sessions, classSections, sortedClasses, slcFiles }, guardians: { status: 'success', data: Object.values(uniqueGuardians) }, institute: inst, verifiedUser };
+      try { localStorage.setItem(BOOT_CACHE_KEY, JSON.stringify(boot)); } catch (e) {}
+      applyBootstrapData(boot);
+    } catch (err) { console.error('Bootstrap error:', err); } finally { $('#loader').css('display', 'none'); }
+  }
+
+  window.onload = function() {
+    const today = new Date().toISOString().split('T')[0];
+    document.querySelectorAll('input[type="date"]').forEach(el => el.setAttribute('max', today));
+    const disc = document.getElementById('discountLimit');
+    disc.add(new Option('None', '')); for (let i = 5; i <= 100; i += 5) disc.add(new Option(i, i));
+    const rawEmail = (document.getElementById('active_user_email_raw').value || '').trim();
+    if (!document.getElementById('savedBy').value) document.getElementById('savedBy').value = (rawEmail && rawEmail.indexOf('activeUserEmail') === -1) ? rawEmail : 'Unknown User';
+    let hasCache = false;
+    try { const cached = localStorage.getItem(BOOT_CACHE_KEY); if (cached) { applyBootstrapData(JSON.parse(cached)); hasCache = true; } } catch (e) {}
+    loadBootstrapDirect(hasCache);
+    g_silentSyncTimer = setInterval(secretBackgroundSync, 45000);
+  };
+
+  async function secretBackgroundSync() {
+    const sid = document.getElementById('studentID').value; if (!sid) return;
+    const ses = document.getElementById('searchSession').value || document.getElementById('session').value, gCnic = document.getElementById('gCnic').value;
+    try { const tabs = await fetchStudentAllTabsDataDirect(sid, ses, gCnic), newJson = JSON.stringify(tabs); if (newJson !== g_lastTabsJson) { g_lastTabsJson = newJson; g_tabsData = tabs; renderAllTabsData(); } } catch (e) {}
+  }
+
+  function loadSections() { let cls = document.getElementById('class').value, sec = document.getElementById('section'); sec.innerHTML = '<option value="">-</option>'; if (allClassData[cls]) allClassData[cls].slice().sort().forEach(s => sec.add(new Option(s, s))); }
+  function populateSlcDropdown() { let slcSel = document.getElementById('slcFileName'), cv = slcSel.value; slcSel.innerHTML = '<option value="">Select File</option>'; allSlcFiles.forEach(f => slcSel.add(new Option(f.name, f.name))); if (cv) { if (!Array.from(slcSel.options).some(o => o.value === cv)) slcSel.add(new Option(cv, cv)); slcSel.value = cv; } }
+  function openFileManageModal() { if (userPerms.canAdd !== 'Yes' && userPerms.canEdit !== 'Yes') return Swal.fire('Permission Denied', 'You do not have permission to manage SLC files.', 'error'); new bootstrap.Modal(document.getElementById('fileManageModal')).show(); cancelEditFile(); renderFileManageTable(); }
+  function renderFileManageTable() { const tbody = document.getElementById('fileManageTbody'); tbody.innerHTML = ''; if (allSlcFiles.length === 0) { tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-3">No SLC file names found. Add one above.</td></tr>'; return; } const aE = userPerms.canEdit === 'Yes', aD = userPerms.canDelete === 'Yes'; allSlcFiles.forEach((f, idx) => { let tr = document.createElement('tr'), encName = encodeURIComponent(f.name); tr.innerHTML = `<td class="text-center fw-bold text-muted">${idx+1}</td><td>${escapeHtml(f.name)}</td><td class="text-center">${aE?`<button type="button" class="btn btn-sm btn-primary py-0" onclick="editFile(${f.sno}, decodeURIComponent('${encName}'))"><i class="fas fa-edit"></i></button>`:''} ${aD?`<button type="button" class="btn btn-sm btn-danger py-0" onclick="deleteFile(${f.sno}, decodeURIComponent('${encName}'))"><i class="fas fa-trash"></i></button>`:''}</td>`; tbody.appendChild(tr); }); }
+
+  async function saveFile() {
+    if (editFileSno && userPerms.canEdit !== 'Yes') return Swal.fire('Permission Denied', 'No Edit permission.', 'error');
+    if (!editFileSno && userPerms.canAdd !== 'Yes') return Swal.fire('Permission Denied', 'No Add permission.', 'error');
+    const name = document.getElementById('newFileNameInput').value.trim(); if (!name) return Swal.fire('Error', 'Please enter a file name.', 'error');
+    $('#loader').css('display', 'block');
+    try {
+      if (editFileSno && editOldFileName) { const { error } = await supabaseClient.from(SLC_TABLE).update({ file_name: name }).eq('file_name', editOldFileName); if (error) throw error; }
+      else {
+        if (allSlcFiles.some(f => String(f.name).toLowerCase() === name.toLowerCase())) { $('#loader').css('display', 'none'); return Swal.fire('Info', 'This file name already exists.', 'info'); }
+        const [mId, mSno] = await Promise.all([supabaseClient.from(SLC_TABLE).select('id').order('id',{ascending:false}).limit(1), supabaseClient.from(SLC_TABLE).select('s_no').order('s_no',{ascending:false}).limit(1)]);
+        const nextId = (mId.data?.[0]?.id) ? Number(mId.data[0].id)+1 : 1, nextSno = (mSno.data?.[0]?.s_no) ? Number(mSno.data[0].s_no)+1 : 1;
+        const { error } = await supabaseClient.from(SLC_TABLE).insert({ id: nextId, s_no: nextSno, file_name: name, student_id: null }); if (error) throw error;
+      }
+      await refreshSlcFilesList(); $('#loader').css('display', 'none'); renderFileManageTable(); const wasE = !!editFileSno; cancelEditFile(); Swal.fire({ title: wasE ? 'Updated Successfully!' : 'Added Successfully!', icon: 'success' });
+    } catch (err) { $('#loader').css('display', 'none'); Swal.fire('Error', err.message || 'Manage File Error', 'error'); }
+  }
+  function editFile(sno, oldName) { editFileSno = sno; editOldFileName = oldName; document.getElementById('newFileNameInput').value = oldName; const b = document.getElementById('btnSaveFile'); b.innerHTML = '<i class="fas fa-save"></i> Update'; b.classList.replace('btn-success','btn-primary'); document.getElementById('btnCancelEdit').style.display = 'block'; document.getElementById('newFileNameInput').focus(); }
+  function cancelEditFile() { editFileSno = null; editOldFileName = ''; document.getElementById('newFileNameInput').value = ''; const b = document.getElementById('btnSaveFile'); b.innerHTML = '<i class="fas fa-plus"></i> Add'; b.classList.replace('btn-primary','btn-success'); document.getElementById('btnCancelEdit').style.display = 'none'; }
+  function deleteFile(sno, targetName) {
+    if (userPerms.canDelete !== 'Yes') return Swal.fire('Permission Denied', 'No Delete permission.', 'error');
+    Swal.fire({ title: 'Are you sure?', text: `Delete file name "${targetName}"?`, icon: 'warning', showCancelButton: true, confirmButtonColor: '#d33', confirmButtonText: 'Yes, Delete it!' }).then(async r => {
+      if (r.isConfirmed) { $('#loader').css('display', 'block'); try { await supabaseClient.from(SLC_TABLE).delete().eq('file_name', targetName).is('student_id', null); await supabaseClient.from(SLC_TABLE).update({ file_name: null }).eq('file_name', targetName); await refreshSlcFilesList(); $('#loader').css('display', 'none'); renderFileManageTable(); if (editFileSno === sno) cancelEditFile(); Swal.fire('Deleted!', 'File name has been deleted.', 'success'); } catch (err) { $('#loader').css('display', 'none'); Swal.fire('Error', err.message || 'Delete failed', 'error'); } }
+    });
+  }
+
+  function groupExamMarksByRollNo(rows) {
+    if (!Array.isArray(rows) || rows.length === 0) return [];
+    const groups = {}, orderKeys = [];
+    rows.forEach(r => {
+      const rk = (r.roll_no !== null && r.roll_no !== undefined && String(r.roll_no).trim() !== "") ? String(r.roll_no).trim() : `${r.exam_name||''}_${r.exam_year||''}_${r.exam_month||''}`;
+      if (!groups[rk]) { orderKeys.push(rk); groups[rk] = { roll_no: r.roll_no||"---", exam_name: r.exam_name||"", exam_year: r.exam_year||"", exam_month: r.exam_month||"", examTerm: `${r.exam_name||''}, ${r.exam_year||''}-${r.exam_month||''}`, classSection: `${r.class||''}${r.section?'-'+r.section:''}`, totalMarks:0, passingMarks:0, obtainedMarks:0, subjects:[] }; }
+      const thM = Number(r.theory_marks)||0, prM = Number(r.practical_marks)||0, subT = (thM+prM)>0?(thM+prM):(Number(r.total_marks)||0), passM = Number(r.passing_marks)||0, obtM = Number(r.total_obt)||0;
+      groups[rk].totalMarks += subT; groups[rk].passingMarks += passM; groups[rk].obtainedMarks += obtM;
+      groups[rk].subjects.push({ subject_name: r.subject_name||"", theory_marks: thM, practical_marks: prM, total_marks: subT, passing_marks: passM, theory_obt: r.theory_obt ?? 0, practical_obt: r.practical_obt ?? 0, total_obt: obtM });
+    });
+    return orderKeys.map(k => { const g = groups[k], per = g.totalMarks>0?((g.obtainedMarks/g.totalMarks)*100).toFixed(2):"0.00"; return { ...g, percentage: per, status: (g.obtainedMarks>=g.passingMarks)?"Pass":"Fail" }; });
+  }
+
+  async function fetchConnectedStudentsDirect(gCnic, sessionName, currentSid) {
+    const sid = String(currentSid||"").trim(), clean = String(gCnic||"").replace(/\D/g,""); if (!clean && !gCnic) return [];
+    let gQ = supabaseClient.from(GUARDIAN_TABLE).select('studentID');
+    gQ = clean.length === 13 ? gQ.in('cnic', [clean.slice(0,5)+"-"+clean.slice(5,12)+"-"+clean.slice(12), clean]) : gQ.eq('cnic', String(gCnic).trim());
+    const { data: gM, error: gE } = await gQ; if (gE || !gM) return [];
+    const otherIds = [...new Set(gM.map(m => String(m.studentID||"").trim()).filter(o => o && o !== sid))]; if (!otherIds.length) return [];
+    let eQ = supabaseClient.from(ENROLL_TABLE).select('studentID,studentName,fatherName,class,section,session,photo').in('studentID', otherIds.map(Number));
+    if (sessionName) eQ = eQ.eq('session', String(sessionName).trim());
+    const { data: cR, error: eE } = await eQ.order('studentID', { ascending: true }); if (eE || !cR) return [];
+    const out = [], seen = {};
+    cR.forEach(r => { const k = String(r.studentID||""); if (!k || seen[k]) return; seen[k] = true; out.push({ studentID: r.studentID, studentName: r.studentName||"", fatherName: r.fatherName||"", classSection: (r.class||"")+(r.section?"-"+r.section:""), photo: resolveStudentPhoto(r.photo) }); });
+    return out;
+  }
+
+  async function fetchStudentAllTabsDataDirect(studentID, sessionName, gCnic) {
+    const sid = String(studentID||"").trim(); if (!sid) return { connectedStudents:[], balanceFee:[], feeHistory:[], results:[], documents:[] };
+    const sidNum = Number(sid);
+    const [balRes, histRes, marksRes, docsRes, conn] = await Promise.all([
+      supabaseClient.from('Student_Fee_Load_Sheet').select('id,bill_no,fee_type,month,year,amount_due,discount,net_payable,received,balance').eq('student_id', sidNum).gt('balance', 0).order('bill_no', { ascending: true }),
+      supabaseClient.from('Student_Fee_Receive_Sheet').select('id,receipt_no,fee_type,month,year,amount_received,date').eq('student_id', sidNum).order('id', { ascending: false }),
+      supabaseClient.from('Exam_Marks_Sheet').select('id,roll_no,exam_name,exam_year,exam_month,session,class,section,subject_name,theory_marks,practical_marks,total_marks,passing_marks,theory_obt,practical_obt,total_obt,percentage,passed_failed').eq('student_id', sidNum).order('id', { ascending: true }),
+      supabaseClient.from('Students_Documents').select('id,student_id,document_name,document_url,saved_by,time_stamp').eq('student_id', sidNum).order('id', { ascending: false }),
+      gCnic ? fetchConnectedStudentsDirect(gCnic, sessionName, sid) : Promise.resolve([])
+    ]);
+    return {
+      connectedStudents: conn || [],
+      balanceFee: (balRes.data||[]).sort((a,b) => String(a.bill_no||"").localeCompare(String(b.bill_no||""), undefined, { numeric: true })),
+      feeHistory: histRes.data || [],
+      results: groupExamMarksByRollNo(marksRes.data || []),
+      documents: (docsRes.data||[]).map(d => ({ id: d.id, student_id: d.student_id, document_name: d.document_name||"", document_url: resolveDocumentUrl(d.document_url||""), raw_url: d.document_url||"", saved_by: d.saved_by||"", time_stamp: d.time_stamp||"" }))
+    };
+  }
+
+  async function searchRecord() {
+    if (userPerms.canView === 'No') return Swal.fire('Access Denied', 'You do not have View permission.', 'error');
+    const id = (document.getElementById('searchID').value || '').trim(), searchSession = document.getElementById('searchSession').value;
+    if (!searchSession) return Swal.fire('Error', 'Please select a Session for search', 'warning');
+    if (!id || isNaN(Number(id))) return Swal.fire('Error', 'Please enter Student ID', 'warning');
+    $('#loader').css('display', 'block');
+    try {
+      const sidNum = Number(id);
+      const [sRes, gRes, slcRes] = await Promise.all([
+        supabaseClient.from(ENROLL_TABLE).select('*').eq('studentID', sidNum).eq('session', searchSession).order('id',{ascending:false}).limit(1),
+        supabaseClient.from(GUARDIAN_TABLE).select('*').eq('studentID', sidNum).order('id',{ascending:false}).limit(1),
+        supabaseClient.from(SLC_TABLE).select('*').eq('student_id', sidNum).order('id',{ascending:false}).limit(1)
+      ]);
+      if (sRes.error) throw sRes.error;
+      if (!sRes.data || sRes.data.length === 0) { $('#loader').css('display', 'none'); return Swal.fire('Record Not Found', `ID ${id} does not exist in Session ${searchSession}.`, 'info'); }
+      const sRow = sRes.data[0], gRow = gRes.data?.[0] || null, slcRow = slcRes.data?.[0] || null;
+      const studentData = {
+        found: true, studentID: sRow.studentID, studentName: sRow.studentName, fatherName: sRow.fatherName, session: sRow.session, class: sRow.class, section: sRow.section, status: sRow.status,
+        dateOfBirth: toInputDate(sRow.dateOfBirth), admissionDate: toInputDate(sRow.admissionDate), admissionClass: sRow.amissionClass || sRow.admissionClass, awrNo: sRow.awrNo, familyID: sRow.familyID,
+        placeOfBirth: sRow.placeOfBirth, gender: sRow.gender, religion: sRow.religion, country: sRow.country, cast: sRow.cast, formBNo: sRow.formBNo, fatherCNIC: sRow.fatherCNIC, fatherOccupation: sRow.fatherOccupation,
+        motherName: sRow.motherName, motherOccupation: sRow.motherOccupation, motherCNIC: sRow.motherCNIC, previousSchool: sRow.previousSchool, previousClass: sRow.previousClass, feeStatus: sRow.feeStatus,
+        scholarshipRemarks: sRow.scholarshipRemarks, leavingClass: sRow.leavingClass, leavingDate: toInputDate(sRow.leavingDate), leavingYear: sRow.leavingYear, leavingReason: sRow.leavingReason, discountLimit: sRow.discountLimit,
+        savedBy: sRow.savedBy, savedDateTime: formatDisplayDateTime(sRow.savedDateTime), SLC: sRow.SLC, TC: sRow.TC, CNIC: sRow.CNIC, form_B: sRow.form_B,
+        photo: resolveStudentPhoto(sRow.photo || sRow.studentPhoto || ''), bloodGroup: sRow.blood_group || '',
+        guardian: gRow ? { name: gRow.guardianName, cnic: gRow.cnic, currAdd: gRow.currentAddres, permAdd: gRow.permanentAddress, contact: gRow.contactNo, whatsapp: gRow.whatsAppNo, password: gRow.password } : { name:'', cnic:'', currAdd:'', permAdd:'', contact:'', whatsapp:'', password:'' },
+        slc: slcRow ? { fileName: slcRow.file_name||'', serialNo: (slcRow.file_S_No !== null && slcRow.file_S_No !== undefined) ? String(slcRow.file_S_No) : '', remarks: slcRow.remarks||'' } : { fileName:'', serialNo:'', remarks:'' }
+      };
+      const tabsData = await fetchStudentAllTabsDataDirect(id, searchSession || studentData.session, studentData.guardian.cnic || '');
+      $('#loader').css('display', 'none');
+      populateForm(studentData);
+      g_tabsData = tabsData; g_lastTabsJson = JSON.stringify(tabsData); renderAllTabsData(); resetDocForm();
+      postLogToMainShell('VIEW', id, `Loaded enrollment profile of ${studentData.studentName} (${searchSession})`);
+    } catch (err) { $('#loader').css('display', 'none'); Swal.fire('Error', 'Database Error: ' + (err.message || err), 'error'); }
+  }
+
+  function populateForm(data) {
+    const set = (id, val) => document.getElementById(id).value = val || '';
+    set('studentID', data.studentID); set('studentName', data.studentName); set('fatherName', data.fatherName);
+    set('session', data.session); set('class', data.class); loadSections(); setTimeout(() => set('section', data.section), 100);
+    set('status', data.status); set('feeStatus', data.feeStatus);
+    let dLimit = data.discountLimit ? String(data.discountLimit).replace('%', '') : ''; if (dLimit && dLimit < 1 && dLimit > 0) dLimit = dLimit * 100;
+    set('discountLimit', dLimit ? Math.round(dLimit) : '');
+    set('admissionDate', data.admissionDate); set('admissionClass', data.admissionClass); set('bloodGroup', data.bloodGroup); set('awrNo', data.awrNo);
+    set('gender', data.gender); set('dateOfBirth', data.dateOfBirth); set('familyID', data.familyID); set('formBNo', data.formBNo); set('religion', data.religion); set('country', data.country);
+    set('cast', data.cast); set('placeOfBirth', data.placeOfBirth); set('scholarshipRemarks', data.scholarshipRemarks); set('fatherCNIC', data.fatherCNIC); set('fatherOccupation', data.fatherOccupation);
+    set('motherName', data.motherName); set('motherCNIC', data.motherCNIC); set('motherOccupation', data.motherOccupation); set('previousSchool', data.previousSchool); set('previousClass', data.previousClass);
+    set('leavingClass', data.leavingClass); set('leavingDate', data.leavingDate); set('leavingYear', data.leavingYear); set('leavingReason', data.leavingReason);
+    if (data.slc) {
+      if (data.slc.fileName) { const slcSel = document.getElementById('slcFileName'); if (!Array.from(slcSel.options).some(o => o.value === data.slc.fileName)) slcSel.add(new Option(data.slc.fileName, data.slc.fileName)); }
+      set('slcFileName', data.slc.fileName); set('slcSerialNo', data.slc.serialNo); set('slcRemarks', data.slc.remarks);
+    } else { set('slcFileName', ''); set('slcSerialNo', ''); set('slcRemarks', ''); }
+    if (data.guardian) { set('gName', data.guardian.name); set('gCnic', data.guardian.cnic); set('gCurrAdd', data.guardian.currAdd); set('gPermAdd', data.guardian.permAdd); set('gContact', data.guardian.contact); set('gWhatsapp', data.guardian.whatsapp); document.getElementById('guardianPassword').value = data.guardian.password || ''; }
+    const pEl = document.getElementById('photoPreview'), iEl = document.getElementById('noPhotoIcon');
+    if (data.photo && String(data.photo).includes('http')) { pEl.src = data.photo + (data.photo.includes('?') ? '&' : '?') + 't=' + Date.now(); pEl.style.display = 'block'; iEl.style.display = 'none'; document.getElementById('currentPhotoUrl').value = data.photo; }
+    else { pEl.style.display = 'none'; iEl.style.display = 'block'; document.getElementById('currentPhotoUrl').value = ""; }
+    newPhotoBase64 = null;
+    if (data.savedBy) { document.getElementById('savedInfoDisplay').style.display = 'block'; document.getElementById('dispSavedBy').innerText = data.savedBy; document.getElementById('dispSavedTime').innerText = data.savedDateTime; }
+    else { document.getElementById('savedInfoDisplay').style.display = 'none'; }
+    document.getElementById('chk_SLC').checked = (data.SLC === "Yes"); document.getElementById('chk_TC').checked = (data.TC === "Yes"); document.getElementById('chk_CNIC').checked = (data.CNIC === "Yes"); document.getElementById('chk_FormB').checked = (data.form_B === "Yes");
+    Swal.fire({ icon: 'success', title: 'Record Loaded', toast: true, position: 'top-end', showConfirmButton: false, timer: 1400 });
+  }
+
+  function renderAllTabsData() { renderConnectedStudents(); renderBalanceFee(); renderFeeHistory(); renderResults(); renderDocuments(); }
+
+  function renderConnectedStudents() {
+    const list = g_tabsData.connectedStudents || []; document.getElementById('connectedCountBadge').innerText = list.length;
+    const tbody = document.getElementById('connectedStudentsBody');
+    if (!list.length) { tbody.innerHTML = '<tr><td colspan="6" class="text-muted py-4 fw-bold">No other students connected to this Guardian CNIC in the selected session.</td></tr>'; return; }
+    tbody.innerHTML = list.map((s, idx) => {
+      const pHtml = s.photo ? `<img src="${escapeHtml(s.photo)}" class="tab-thumb" alt="Photo" onerror="this.outerHTML='<i class=\\'fas fa-user text-muted fs-5\\'></i>'">` : `<i class="fas fa-user text-muted fs-5"></i>`;
+      return `<tr><td class="fw-bold">${idx+1}</td><td>${pHtml}</td><td class="fw-bold">${escapeHtml(s.studentID)}</td><td class="text-start fw-bold" style="color:var(--psa-primary);">${escapeHtml(s.studentName)}</td><td class="text-start">${escapeHtml(s.fatherName)}</td><td class="fw-bold">${escapeHtml(s.classSection)}</td></tr>`;
+    }).join('');
+  }
+
+  function renderBalanceFee() {
+    const list = g_tabsData.balanceFee || [], tbody = document.getElementById('balanceFeeBody'); let totalBal = 0;
+    if (!list.length) { document.getElementById('totalBalanceBadge').innerText = 'Total Balance: Rs. 0'; tbody.innerHTML = '<tr><td colspan="5" class="text-muted py-4 fw-bold">No pending balance fees found.</td></tr>'; return; }
+    tbody.innerHTML = list.map((f, idx) => { const bal = Number(f.balance)||0; totalBal += bal; return `<tr><td class="fw-bold">${idx+1}</td><td class="fw-bold">${escapeHtml(f.bill_no)}</td><td class="text-start fw-bold" style="color:var(--psa-primary);">${escapeHtml(f.fee_type)}</td><td>${escapeHtml([f.month,f.year].filter(Boolean).join('-'))}</td><td class="fw-bold text-danger">Rs. ${bal.toLocaleString()}</td></tr>`; }).join('');
+    document.getElementById('totalBalanceBadge').innerText = 'Total Balance: Rs. ' + totalBal.toLocaleString();
+  }
+
+  function renderFeeHistory() {
+    const list = g_tabsData.feeHistory || [], tbody = document.getElementById('feeHistoryBody'); let totalPaid = 0;
+    if (!list.length) { document.getElementById('totalPaidBadge').innerText = 'Total Paid: Rs. 0'; tbody.innerHTML = '<tr><td colspan="5" class="text-muted py-4 fw-bold">No fee payments recorded yet.</td></tr>'; return; }
+    tbody.innerHTML = list.map((f, idx) => { const amt = Number(f.amount_received)||0; totalPaid += amt; return `<tr><td class="fw-bold">${idx+1}</td><td class="fw-bold">${escapeHtml(f.receipt_no)}</td><td class="text-start fw-bold" style="color:var(--psa-primary);">${escapeHtml(f.fee_type)}</td><td>${escapeHtml([f.month,f.year].filter(Boolean).join('-'))}</td><td class="fw-bold text-primary">Rs. ${amt.toLocaleString()}</td></tr>`; }).join('');
+    document.getElementById('totalPaidBadge').innerText = 'Total Paid: Rs. ' + totalPaid.toLocaleString();
+  }
+
+  function renderResults() {
+    const list = g_tabsData.results || [], tbody = document.getElementById('resultsBody');
+    if (!list.length) { tbody.innerHTML = '<tr><td colspan="10" class="text-muted py-4 fw-bold">No exam results found.</td></tr>'; return; }
+    tbody.innerHTML = list.map((r, idx) => `<tr><td class="fw-bold">${idx+1}</td><td class="fw-bold">${escapeHtml(r.roll_no)}</td><td class="text-start fw-bold" style="color:var(--psa-primary);">${escapeHtml(r.examTerm)}</td><td>${escapeHtml(r.classSection)}</td><td class="fw-bold">${r.totalMarks}</td><td>${r.passingMarks}</td><td class="fw-bold text-primary">${r.obtainedMarks}</td><td class="fw-bold">${escapeHtml(r.percentage)}%</td><td><span class="badge ${r.status==='Pass'?'bg-success':'bg-danger'}">${escapeHtml(r.status)}</span></td><td><button type="button" class="btn btn-sm btn-info text-white fw-bold py-0 px-2" style="border-radius:2px; font-size:11px;" onclick="openResultModal(${idx})"><i class="fas fa-eye me-1"></i> View Result</button></td></tr>`).join('');
+  }
+
+  function openResultModal(idx) {
+    const g = (g_tabsData.results || [])[idx]; if (!g) return; g_activeResultGroup = g;
+    document.getElementById('res_std_photo').src = document.getElementById('currentPhotoUrl').value || 'https://cdn-icons-png.flaticon.com/512/149/149071.png';
+    document.getElementById('res_std_id').innerText = document.getElementById('studentID').value;
+    document.getElementById('res_std_name').innerText = document.getElementById('studentName').value;
+    document.getElementById('res_std_fname').innerText = document.getElementById('fatherName').value;
+    document.getElementById('res_roll_no').innerText = g.roll_no;
+    document.getElementById('res_exam_term').innerText = g.examTerm;
+    document.getElementById('res_class_sec').innerText = g.classSection;
+    document.getElementById('res_status_badge').innerHTML = `<span class="badge ${g.status==='Pass'?'bg-success':'bg-danger'}">${escapeHtml(g.status)} (${escapeHtml(g.percentage)}%)</span>`;
+    let sT=0,sP=0,sTot=0,sPa=0,sTO=0,sPO=0,sTotO=0;
+    document.getElementById('res_subjects_body').innerHTML = g.subjects.map((sub, i) => {
+      const thM=Number(sub.theory_marks)||0, prM=Number(sub.practical_marks)||0, totM=Number(sub.total_marks)||0, passM=Number(sub.passing_marks)||0, thO=Number(sub.theory_obt)||0, prO=Number(sub.practical_obt)||0, totO=Number(sub.total_obt)||0;
+      sT+=thM; sP+=prM; sTot+=totM; sPa+=passM; sTO+=thO; sPO+=prO; sTotO+=totO;
+      return `<tr><td class="fw-bold">${i+1}</td><td class="text-start fw-bold" style="color:var(--psa-primary);">${escapeHtml(sub.subject_name)}</td><td>${thM}</td><td>${prM}</td><td class="fw-bold">${totM}</td><td>${passM}</td><td>${escapeHtml(sub.theory_obt)}</td><td>${escapeHtml(sub.practical_obt)}</td><td class="fw-bold text-primary">${totO}</td></tr>`;
+    }).join('');
+    document.getElementById('res_subjects_footer').innerHTML = `<tr><td colspan="2" class="text-end">GRAND TOTALS:</td><td>${sT}</td><td>${sP}</td><td>${sTot}</td><td>${sPa}</td><td>${sTO}</td><td>${sPO}</td><td class="text-primary">${sTotO}</td></tr><tr class="table-success"><td colspan="5" class="text-end">OVERALL PERCENTAGE:</td><td colspan="2" class="text-success fs-6">${escapeHtml(g.percentage)}%</td><td colspan="2" class="${g.status==='Pass'?'text-success':'text-danger'} fs-6">RESULT: ${escapeHtml(g.status).toUpperCase()}</td></tr>`;
+    new bootstrap.Modal(document.getElementById('resultDetailModal')).show();
+  }
+
+  // ===== TAB 7: STUDENT DOCUMENTS (IMAGES + PDF) =====
+  function onDocFileSelect(input) {
+    const file = input.files && input.files[0]; if (!file) return;
+    if (file.size > 15 * 1024 * 1024) { Swal.fire('Too Large', 'Please choose a file smaller than 15 MB.', 'warning'); input.value = ''; return; }
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+    const isImg = /^image\//i.test(file.type) || /\.(jpg|jpeg|png|bmp|gif|webp)$/i.test(file.name);
+    if (!isPdf && !isImg) { Swal.fire('Invalid File', 'Please select an Image (JPG, PNG, BMP) or PDF file.', 'warning'); input.value = ''; return; }
+
+    g_docFileObj = file;
+    const thumb = document.getElementById('docPreviewThumb'), pdfBadge = document.getElementById('docPdfBadge');
+    document.getElementById('docFileLabel').innerText = file.name;
+
+    if (isPdf) {
+      g_docFileBase64 = "";
+      thumb.style.display = 'none';
+      pdfBadge.style.display = 'inline-block';
+    } else {
+      pdfBadge.style.display = 'none';
+      const reader = new FileReader();
+      reader.onload = function(e) { g_docFileBase64 = e.target.result; thumb.src = g_docFileBase64; thumb.style.display = 'block'; };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  function renderDocuments() {
+    const list = g_tabsData.documents || [], tbody = document.getElementById('documentsBody');
+    if (!list.length) { tbody.innerHTML = '<tr><td colspan="6" class="text-muted py-4 fw-bold">No documents uploaded for this student.</td></tr>'; return; }
+    const aE = userPerms.canEdit === 'Yes', aP = userPerms.canPrint === 'Yes', aD = userPerms.canDelete === 'Yes';
+    tbody.innerHTML = list.map((d, idx) => {
+      const isPdf = isPdfDocument(d.raw_url || d.document_url);
+      const previewCell = isPdf
+        ? `<a href="${escapeHtml(d.document_url)}" target="_blank" title="Open PDF"><span class="badge bg-danger px-2 py-1" style="font-size:11px;"><i class="fas fa-file-pdf me-1"></i>PDF</span></a>`
+        : `<img src="${escapeHtml(d.document_url)}" class="doc-thumb" alt="Doc" onerror="this.style.display='none'">`;
+      return `<tr>
+        <td class="fw-bold">${idx+1}</td>
+        <td>${previewCell}</td>
+        <td class="text-start fw-bold" style="color:var(--psa-primary);">${escapeHtml(d.document_name)}</td>
+        <td>${escapeHtml(d.saved_by)}</td>
+        <td class="small">${escapeHtml(d.time_stamp)}</td>
+        <td>
+          ${aE ? `<button type="button" class="btn btn-sm btn-warning fw-bold py-0 px-2 me-1" style="border-radius:2px; font-size:11px;" onclick="editDocument('${d.id}')" title="Edit"><i class="fas fa-edit"></i></button>` : ''}
+          ${aP ? `<button type="button" class="btn btn-sm btn-info text-white fw-bold py-0 px-2 me-1" style="border-radius:2px; font-size:11px;" onclick="printStudentDocument('${d.id}')" title="Print / Report"><i class="fas fa-print"></i></button>` : ''}
+          ${aD ? `<button type="button" class="btn btn-sm btn-danger fw-bold py-0 px-2" style="border-radius:2px; font-size:11px;" onclick="deleteDocument('${d.id}')" title="Delete"><i class="fas fa-trash"></i></button>` : ''}
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  async function saveDocumentRecord() {
+    const docId = document.getElementById('docEditId').value;
+    if (docId && userPerms.canEdit !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Edit permission.', 'error');
+    if (!docId && userPerms.canAdd !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Add permission.', 'error');
+
+    const sid = (document.getElementById('studentID').value || '').trim(), sname = (document.getElementById('studentName').value || '').trim();
+    const docName = document.getElementById('docNameInput').value.trim(), oldUrl = document.getElementById('docOldUrl').value, savedBy = document.getElementById('savedBy').value || 'Unknown';
+    if (!sid) return Swal.fire('Wait', 'Please search and load a student first.', 'warning');
+    if (!docName) return Swal.fire('Required', 'Please enter Document Name.', 'warning');
+    if (!docId && !g_docFileObj && !g_docFileBase64) return Swal.fire('Required', 'Please browse and select an Image or PDF file.', 'warning');
+
+    $('#loader').css('display', 'block');
+    try {
+      let docUrl = oldUrl || "";
+      if (g_docFileObj || (g_docFileBase64 && g_docFileBase64.indexOf('base64,') !== -1)) {
+        if (oldUrl) { const oldPath = extractStoragePathFromUrl(oldUrl, DOCS_BUCKET_NAME); if (oldPath) await supabaseClient.storage.from(DOCS_BUCKET_NAME).remove([oldPath]); }
+        const safeStd = sname.replace(/[\\/:*?"<>| ]/g, "_").trim(), safeDoc = docName.replace(/[\\/:*?"<>| ]/g, "_").trim();
+        let uploadBlob = g_docFileObj, mimeType = g_docFileObj?.type || 'image/jpeg', ext = '.jpg';
+
+        if (g_docFileObj && (g_docFileObj.type === 'application/pdf' || /\.pdf$/i.test(g_docFileObj.name))) {
+          ext = '.pdf'; mimeType = 'application/pdf';
+        } else {
+          if (g_docFileObj?.name) { const m = g_docFileObj.name.match(/\.(png|webp|bmp|jpg|jpeg)$/i); if (m) ext = '.' + m[1].toLowerCase(); }
+          if (mimeType.indexOf('png') !== -1) ext = '.png';
+          else if (mimeType.indexOf('webp') !== -1) ext = '.webp';
+          else if (mimeType.indexOf('bmp') !== -1) ext = '.bmp';
+          if (!uploadBlob && g_docFileBase64) uploadBlob = await (await fetch(g_docFileBase64)).blob();
+        }
+
+        const fileName = `${sid}_${safeStd}_${safeDoc}_${Date.now()}${ext}`;
+        const { error: upErr } = await supabaseClient.storage.from(DOCS_BUCKET_NAME).upload(fileName, uploadBlob, { contentType: mimeType, upsert: true });
+        if (upErr) throw upErr;
+        const { data: pubData } = supabaseClient.storage.from(DOCS_BUCKET_NAME).getPublicUrl(fileName);
+        docUrl = pubData.publicUrl;
+      }
+
+      if (!docUrl) { $('#loader').css('display', 'none'); return Swal.fire('Error', 'Please browse and select a file.', 'error'); }
+
+      const timestamp = getTimestampPK('doc'); let savedRow = null, msg = '';
+      if (docId) {
+        const payload = { document_name: docName, document_url: docUrl, saved_by: savedBy, time_stamp: timestamp };
+        const { data, error } = await supabaseClient.from('Students_Documents').update(payload).eq('id', Number(docId)).select();
+        if (error) throw error; savedRow = data?.[0] || { id: Number(docId), student_id: Number(sid), ...payload }; msg = 'Document Updated Successfully!';
+      } else {
+        const payload = { student_id: Number(sid), document_name: docName, document_url: docUrl, saved_by: savedBy, time_stamp: timestamp };
+        const { data, error } = await supabaseClient.from('Students_Documents').insert(payload).select();
+        if (error) throw error; savedRow = data?.[0] || payload; msg = 'Document Saved Successfully!';
+      }
+
+      postLogToMainShell(docId ? 'UPDATE' : 'INSERT', sid, `${docId ? 'Updated' : 'Uploaded'} document "${docName}" for Student ID ${sid}`);
+      const item = { id: savedRow.id, student_id: savedRow.student_id, document_name: savedRow.document_name, document_url: resolveDocumentUrl(savedRow.document_url), raw_url: savedRow.document_url, saved_by: savedRow.saved_by, time_stamp: savedRow.time_stamp };
+      let docs = g_tabsData.documents || [], idx = docs.findIndex(x => String(x.id) === String(item.id));
+      if (idx !== -1) docs[idx] = item; else docs.unshift(item);
+      g_tabsData.documents = docs; g_lastTabsJson = JSON.stringify(g_tabsData); renderDocuments();
+      $('#loader').css('display', 'none'); resetDocForm(); Swal.fire({ title: 'Success', text: msg, icon: 'success' });
+    } catch (err) { $('#loader').css('display', 'none'); Swal.fire('Error', err.message || 'Failed to save document', 'error'); }
+  }
+
+  function editDocument(docId) {
+    if (userPerms.canEdit !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Edit permission.', 'error');
+    const doc = (g_tabsData.documents || []).find(d => String(d.id) === String(docId)); if (!doc) return;
+    document.getElementById('docEditId').value = doc.id;
+    document.getElementById('docOldUrl').value = doc.raw_url || doc.document_url;
+    document.getElementById('docNameInput').value = doc.document_name;
+    g_docFileBase64 = ""; g_docFileObj = null; document.getElementById('docFileInput').value = "";
+    const thumb = document.getElementById('docPreviewThumb'), pdfBadge = document.getElementById('docPdfBadge');
+    if (isPdfDocument(doc.raw_url || doc.document_url)) {
+      thumb.style.display = 'none'; pdfBadge.style.display = 'inline-block';
+      document.getElementById('docFileLabel').innerText = "Existing PDF (Replace if new file selected)";
+    } else {
+      pdfBadge.style.display = 'none'; thumb.src = doc.document_url; thumb.style.display = 'block';
+      document.getElementById('docFileLabel').innerText = "Existing Image (Replace if new file selected)";
+    }
+    document.getElementById('btnSaveDocText').innerText = "Update Document";
+    document.getElementById('btnCancelDocEdit').style.display = 'inline-block';
+    const b = document.getElementById('btnSaveDoc'); if (b) b.style.display = '';
+  }
+
+  function resetDocForm() {
+    document.getElementById('docEditId').value = ""; document.getElementById('docOldUrl').value = ""; document.getElementById('docNameInput').value = ""; document.getElementById('docFileInput').value = "";
+    document.getElementById('docPreviewThumb').src = ""; document.getElementById('docPreviewThumb').style.display = 'none';
+    document.getElementById('docPdfBadge').style.display = 'none';
+    document.getElementById('docFileLabel').innerText = "No file selected";
+    document.getElementById('btnSaveDocText').innerText = "Save Document"; document.getElementById('btnCancelDocEdit').style.display = 'none';
+    g_docFileBase64 = ""; g_docFileObj = null;
+    const b = document.getElementById('btnSaveDoc'); if (b) b.style.display = (userPerms.canAdd === 'Yes') ? '' : 'none';
+  }
+
+  function deleteDocument(docId) {
+    if (userPerms.canDelete !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Delete permission.', 'error');
+    const doc = (g_tabsData.documents || []).find(d => String(d.id) === String(docId)); if (!doc) return;
+    Swal.fire({ title: 'Delete Document?', text: `Permanently delete "${doc.document_name}" from Database?`, icon: 'warning', showCancelButton: true, confirmButtonColor: '#d33', confirmButtonText: 'Yes, Delete' }).then(async r => {
+      if (r.isConfirmed) {
+        $('#loader').css('display', 'block');
+        try {
+          const fp = extractStoragePathFromUrl(doc.raw_url || doc.document_url, DOCS_BUCKET_NAME);
+          if (fp) await supabaseClient.storage.from(DOCS_BUCKET_NAME).remove([fp]);
+          const { error } = await supabaseClient.from('Students_Documents').delete().eq('id', Number(docId)); if (error) throw error;
+          postLogToMainShell('DELETE', doc.student_id, `Deleted document "${doc.document_name}"`);
+          $('#loader').css('display', 'none');
+          g_tabsData.documents = (g_tabsData.documents || []).filter(x => String(x.id) !== String(docId));
+          g_lastTabsJson = JSON.stringify(g_tabsData); renderDocuments();
+          if (String(document.getElementById('docEditId').value) === String(docId)) resetDocForm();
+          Swal.fire('Deleted!', 'Document deleted Successfully!', 'success');
+        } catch (err) { $('#loader').css('display', 'none'); Swal.fire('Error', err.message || 'Delete failed', 'error'); }
+      }
+    });
+  }
+
+  function buildSchoolHeaderHtml(compact) {
+    const inst = instituteInfo || {}, logo = inst.logo ? `<img src="${inst.logo}" style="height:${compact ? '38px' : '65px'}; width:auto; object-fit:contain;">` : '';
+    return `<table class="header-tbl" style="width:100%; border-bottom:2px solid #000; margin-bottom:${compact ? '6px' : '10px'};"><tr><td width="15%" align="left" style="vertical-align:middle;">${logo}</td><td width="85%" align="center" style="vertical-align:middle;"><div class="school-name" style="font-size:${compact ? '11.5px' : '18px'}; font-weight:900; text-transform:uppercase; line-height:1.15;">${escapeHtml(inst.name || 'SCHOOL NAME')}</div><div class="school-info" style="font-size:${compact ? '8px' : '10.5px'}; line-height:1.3; margin-top:2px;">${escapeHtml(inst.address || '')}${inst.phone ? ' | Ph: ' + escapeHtml(inst.phone) : ''}${inst.whatsapp ? ' | WA: ' + escapeHtml(inst.whatsapp) : ''}<br>${inst.email ? 'Email: ' + escapeHtml(inst.email) : ''}${inst.boardReg ? ' | Reg#: ' + escapeHtml(inst.boardReg) : ''}${inst.psraReg ? ' | PSRA#: ' + escapeHtml(inst.psraReg) : ''}</div></td></tr></table>`;
+  }
+
+  function printBalanceFeeVoucher() {
+    if (userPerms.canPrint !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Print permission.', 'error');
+    const sid = document.getElementById('studentID').value; if (!sid) return Swal.fire('Wait', 'Please search and load a student first.', 'warning');
+    const list = g_tabsData.balanceFee || []; if (!list.length) return Swal.fire('Info', 'No balance fee to print.', 'info');
+    const sName = document.getElementById('studentName').value, fName = document.getElementById('fatherName').value, clsSec = document.getElementById('class').value + '-' + document.getElementById('section').value, ses = document.getElementById('session').value, famId = document.getElementById('familyID').value;
+    const now = new Date(), printDate = String(now.getDate()).padStart(2,'0')+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+now.getFullYear();
+    let tD=0,tDi=0,tR=0,tB=0;
+    const rows = list.map((f,i) => { const d=Number(f.amount_due)||0,di=Number(f.discount)||0,r=Number(f.received)||0,b=Number(f.balance)||0; tD+=d;tDi+=di;tR+=r;tB+=b; return `<tr><td style="text-align:center;">${i+1}</td><td style="text-align:center;">${escapeHtml(f.bill_no)}</td><td>${escapeHtml(f.fee_type)}<br><small>${escapeHtml([f.month,f.year].filter(Boolean).join('-'))}</small></td><td style="text-align:right;">${d.toLocaleString()}</td><td style="text-align:right;">${di.toLocaleString()}</td><td style="text-align:right;">${r.toLocaleString()}</td><td style="text-align:right;font-weight:bold;">${b.toLocaleString()}</td></tr>`; }).join('');
+    const html = `<!DOCTYPE html><html><head><title>FEE VOUCHER - STUDENT COPY</title><style>@page{size:A4 landscape;margin:6mm;}*{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;}body{margin:0;padding:0;}.voucher-box{width:92mm;min-height:185mm;border:1.5px solid #000;padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;}.v-title-bar{display:flex;justify-content:space-between;align-items:center;background:#000;color:#fff;padding:3px 7px;font-size:9.5px;font-weight:800;margin-bottom:6px;-webkit-print-color-adjust:exact;}.info-tbl{width:100%;border-collapse:collapse;font-size:8.5px;margin-bottom:6px;}.info-tbl td{padding:2px 3px;border-bottom:1px dotted #ccc;}.fee-tbl{width:100%;border-collapse:collapse;font-size:8px;}.fee-tbl th,.fee-tbl td{border:1px solid #333;padding:3px;}.fee-tbl th{background:#eee;font-weight:800;-webkit-print-color-adjust:exact;}.tot-row td{background:#f3f4f6;font-weight:900;font-size:8.5px;-webkit-print-color-adjust:exact;}.v-footer{border-top:1px dashed #000;padding-top:6px;margin-top:10px;font-size:8px;display:flex;justify-content:space-between;}</style></head><body><div class="voucher-box"><div>${buildSchoolHeaderHtml(true)}<div class="v-title-bar"><span>FEE VOUCHER</span><span>STUDENT COPY</span></div><table class="info-tbl"><tr><td><b>ID:</b> ${escapeHtml(sid)}</td><td><b>Session:</b> ${escapeHtml(ses)}</td></tr><tr><td><b>Name:</b> ${escapeHtml(sName)}</td><td><b>Class:</b> ${escapeHtml(clsSec)}</td></tr><tr><td><b>Father:</b> ${escapeHtml(fName)}</td><td><b>Family ID:</b> ${escapeHtml(famId||'---')}</td></tr><tr><td colspan="2"><b>Print Date:</b> ${printDate}</td></tr></table><table class="fee-tbl"><thead><tr><th>#</th><th>Bill</th><th>Fee / Term</th><th>Due</th><th>Disc</th><th>Paid</th><th>Bal</th></tr></thead><tbody>${rows}<tr class="tot-row"><td colspan="3" style="text-align:right;">GRAND TOTAL:</td><td style="text-align:right;">${tD.toLocaleString()}</td><td style="text-align:right;">${tDi.toLocaleString()}</td><td style="text-align:right;">${tR.toLocaleString()}</td><td style="text-align:right;">Rs. ${tB.toLocaleString()}</td></tr></tbody></table></div><div class="v-footer"><div><b>Note:</b> Keep this receipt safe.</div><div style="text-align:center;width:90px;border-top:1px solid #000;padding-top:2px;margin-top:14px;"><b>Cashier Sign</b></div></div></div><script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script></body></html>`;
+    postLogToMainShell('PRINT', sid, `Printed Balance Fee Voucher for Student ID ${sid}`);
+    const win = window.open('', '_blank'); win.document.write(html); win.document.close();
+  }
+
+  function printExamResult() {
+    if (userPerms.canPrint !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Print permission.', 'error');
+    if (!g_activeResultGroup) return; const g = g_activeResultGroup, sid = document.getElementById('studentID').value, sName = document.getElementById('studentName').value, fName = document.getElementById('fatherName').value, ses = document.getElementById('session').value;
+    let sT=0,sP=0,sTot=0,sPa=0,sTO=0,sPO=0,sTotO=0;
+    const rowsHtml = g.subjects.map((sub, i) => { const thM=Number(sub.theory_marks)||0,prM=Number(sub.practical_marks)||0,totM=Number(sub.total_marks)||0,passM=Number(sub.passing_marks)||0,thO=Number(sub.theory_obt)||0,prO=Number(sub.practical_obt)||0,totO=Number(sub.total_obt)||0; sT+=thM;sP+=prM;sTot+=totM;sPa+=passM;sTO+=thO;sPO+=prO;sTotO+=totO; return `<tr><td>${i+1}</td><td style="text-align:left;font-weight:bold;">${escapeHtml(sub.subject_name)}</td><td>${thM}</td><td>${prM}</td><td><b>${totM}</b></td><td>${passM}</td><td>${escapeHtml(sub.theory_obt)}</td><td>${escapeHtml(sub.practical_obt)}</td><td><b>${totO}</b></td></tr>`; }).join('');
+    const html = `<!DOCTYPE html><html><head><title>DETAILED RESULT CARD</title><style>@page{size:A4 portrait;margin:12mm;}body{font-family:'Segoe UI',Arial,sans-serif;font-size:12px;}.r-title{text-align:center;font-size:16px;font-weight:900;border:1.5px solid #000;background:#eee;padding:5px;margin:10px 0;-webkit-print-color-adjust:exact;}.info-tbl{width:100%;border-collapse:collapse;margin-bottom:12px;font-size:12px;}.info-tbl td{padding:4px 6px;border:1px solid #ccc;}.marks-tbl{width:100%;border-collapse:collapse;font-size:11.5px;text-align:center;}.marks-tbl th,.marks-tbl td{border:1px solid #000;padding:6px;}.marks-tbl th{background:#f2f2f2;-webkit-print-color-adjust:exact;}.sign-row{display:flex;justify-content:space-between;margin-top:60px;font-weight:bold;}.sign-line{border-top:1px solid #000;width:180px;text-align:center;padding-top:4px;}</style></head><body>${buildSchoolHeaderHtml(false)}<div class="r-title">DETAILED RESULT CARD</div><table class="info-tbl"><tr><td><b>Student ID:</b> ${escapeHtml(sid)}</td><td><b>Roll No:</b> ${escapeHtml(g.roll_no)}</td><td><b>Session:</b> ${escapeHtml(ses)}</td></tr><tr><td><b>Student Name:</b> ${escapeHtml(sName)}</td><td><b>Father Name:</b> ${escapeHtml(fName)}</td><td><b>Class-Sec:</b> ${escapeHtml(g.classSection)}</td></tr><tr><td colspan="2"><b>Exam Term:</b> ${escapeHtml(g.examTerm)}</td><td><b>Final Status:</b> <b>${escapeHtml(g.status).toUpperCase()} (${escapeHtml(g.percentage)}%)</b></td></tr></table><table class="marks-tbl"><thead><tr><th>S.No</th><th style="text-align:left;">Subject</th><th>Theory</th><th>Practical</th><th>Total Marks</th><th>Passing</th><th>Theory Obt</th><th>Prac Obt</th><th>Total Obt</th></tr></thead><tbody>${rowsHtml}</tbody><tfoot><tr style="background:#eee;font-weight:bold;-webkit-print-color-adjust:exact;"><td colspan="2" style="text-align:right;">GRAND TOTALS:</td><td>${sT}</td><td>${sP}</td><td>${sTot}</td><td>${sPa}</td><td>${sTO}</td><td>${sPO}</td><td>${sTotO}</td></tr><tr style="background:#e8f5e9;font-weight:bold;font-size:13px;-webkit-print-color-adjust:exact;"><td colspan="5" style="text-align:right;">PERCENTAGE: ${escapeHtml(g.percentage)}%</td><td colspan="4">RESULT: ${escapeHtml(g.status).toUpperCase()}</td></tr></tfoot></table><div class="sign-row"><div class="sign-line">Controller of Examinations</div><div class="sign-line">Principal Signature</div></div><script>window.onload=function(){setTimeout(function(){window.print();},350);};<\/script></body></html>`;
+    postLogToMainShell('PRINT', sid, `Printed Exam Result (${g.examTerm}) for Student ID ${sid}`);
+    const win = window.open('', '_blank'); win.document.write(html); win.document.close();
+  }
+
+  // ===== PRINT DOCUMENT REPORT (IMAGES + FULL-BODY PDF RENDERING VIA PDF.JS) =====
+  function printStudentDocument(docId) {
+    if (userPerms.canPrint !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Print permission.', 'error');
+    const doc = (g_tabsData.documents || []).find(d => String(d.id) === String(docId)); if (!doc) return;
+    const sid = document.getElementById('studentID').value, sName = document.getElementById('studentName').value, fName = document.getElementById('fatherName').value;
+    const clsSec = document.getElementById('class').value + '-' + document.getElementById('section').value, ses = document.getElementById('session').value;
+    const isPdf = isPdfDocument(doc.raw_url || doc.document_url);
+
+    let bodyContent = '';
+    if (isPdf) {
+      const safePdfUrl = JSON.stringify(doc.document_url);
+      bodyContent = `
+        <div id="pdfRenderStatus" style="text-align:center; padding:25px; font-weight:bold; color:#333;">
+          Loading PDF pages across report body... Please wait.
+        </div>
+        <div id="pdfPagesContainer" class="doc-body-wrap"></div>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"><\/script>
+        <script>
+          (async function() {
+            const pdfUrl = ${safePdfUrl};
+            const statusEl = document.getElementById('pdfRenderStatus');
+            const container = document.getElementById('pdfPagesContainer');
+            try {
+              pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+              const pdf = await pdfjsLib.getDocument({ url: pdfUrl, withCredentials: false }).promise;
+              statusEl.style.display = 'none';
+              for (let p = 1; p <= pdf.numPages; p++) {
+                const page = await pdf.getPage(p);
+                const viewport = page.getViewport({ scale: 2.2 });
+                const canvas = document.createElement('canvas');
+                canvas.width = viewport.width;
+                canvas.height = viewport.height;
+                await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+                const img = document.createElement('img');
+                img.src = canvas.toDataURL('image/png');
+                img.className = p === 1 ? 'pdf-page-img first-pdf-page' : 'pdf-page-img next-pdf-page';
+                container.appendChild(img);
+              }
+              setTimeout(() => window.print(), 350);
+            } catch (err) {
+              statusEl.style.display = 'none';
+              container.innerHTML = '<embed src="' + pdfUrl + '" type="application/pdf" style="width:100%; height:232mm; border:1px solid #ccc; display:block;">';
+            }
+          })();
+        <\/script>`;
+    } else {
+      bodyContent = `
+        <div class="doc-body-wrap">
+          <img id="docPrintImg" src="${escapeHtml(doc.document_url)}" class="pdf-page-img first-pdf-page" alt="Document">
+        </div>
+        <script>
+          const img = document.getElementById('docPrintImg');
+          if (img.complete) { setTimeout(() => window.print(), 300); }
+          else { img.onload = () => setTimeout(() => window.print(), 300); img.onerror = () => window.print(); }
+        <\/script>`;
+    }
+
+    const html = `<!DOCTYPE html><html><head><title>${escapeHtml(doc.document_name)}</title>
+      <style>
+        @page { size: A4 portrait; margin: 8mm; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; margin: 0; padding: 0; width: 100%; }
+        .info-bar { width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 11px; }
+        .info-bar td { border: 1px solid #333; padding: 4px 8px; }
+        .doc-body-wrap { width: 100%; margin: 0; padding: 0; }
+        .pdf-page-img { width: 100%; height: auto; display: block; border: 1px solid #ccc; }
+        .first-pdf-page { max-height: 230mm; object-fit: contain; }
+        .next-pdf-page { max-height: 274mm; object-fit: contain; page-break-before: always; margin-top: 8px; }
+        @media print { .next-pdf-page { margin-top: 0; } }
+      </style></head><body>
+      ${buildSchoolHeaderHtml(false)}
+      <table class="info-bar">
+        <tr>
+          <td><b>Student ID:</b> ${escapeHtml(sid)}</td>
+          <td><b>Name:</b> ${escapeHtml(sName)}</td>
+          <td><b>Father:</b> ${escapeHtml(fName)}</td>
+          <td><b>Class:</b> ${escapeHtml(clsSec)} (${escapeHtml(ses)})</td>
+        </tr>
+        <tr style="background:#f3f4f6; -webkit-print-color-adjust:exact;">
+          <td colspan="2"><b>Document Name:</b> <span class="report-caption">${escapeHtml(doc.document_name)}</span></td>
+          <td><b>Saved By:</b> ${escapeHtml(doc.saved_by)}</td>
+          <td><b>Date:</b> ${escapeHtml(doc.time_stamp)}</td>
+        </tr>
+      </table>
+      ${bodyContent}
+    </body></html>`;
+
+    postLogToMainShell('PRINT', sid, `Printed document "${doc.document_name}" for Student ID ${sid}`);
+    const win = window.open('', '_blank');
+    win.document.write(html);
+    win.document.close();
+  }
+
+  function openGuardianModal() { if (userPerms.canEdit !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Edit permission.', 'error'); new bootstrap.Modal(document.getElementById('guardianModal')).show(); renderGuardianTable(g_guardianData); ['search_sid','search_sname','search_gname','search_gcont'].forEach(i => document.getElementById(i).value = ''); }
+  function filterGuardians() {
+    const sid = document.getElementById('search_sid').value.toLowerCase(), sn = document.getElementById('search_sname').value.toLowerCase(), gn = document.getElementById('search_gname').value.toLowerCase(), gc = document.getElementById('search_gcont').value.toLowerCase();
+    renderGuardianTable(g_guardianData.filter(r => (!sid && !sn && !gn && !gc) || (sid && String(r.studentID).toLowerCase().includes(sid)) || (sn && String(r.studentName).toLowerCase().includes(sn)) || (gn && String(r.gName).toLowerCase().includes(gn)) || (gc && String(r.gCont).toLowerCase().includes(gc))));
+  }
+  function renderGuardianTable(data) {
+    const tbody = document.getElementById('guardian_table_body'); tbody.innerHTML = ''; data.sort((a,b) => Number(a.studentID) - Number(b.studentID));
+    data.slice(0,50).forEach(r => { let tr = document.createElement('tr'), rs = encodeURIComponent(JSON.stringify(r)); tr.innerHTML = `<td class="text-center"><button type="button" class="btn btn-sm btn-success py-0 px-2" style="font-size:11px;" onclick="selectGuardian('${rs}')">Select</button></td><td>${escapeHtml(r.studentID)}</td><td>${escapeHtml(r.studentName)}</td><td>${escapeHtml(r.fatherName)}</td><td>${escapeHtml(r.class)} (${escapeHtml(r.section)})</td><td><span class="badge ${r.status==='Active'?'bg-success':'bg-danger'}">${escapeHtml(r.status)}</span></td><td class="text-uppercase text-highlight">${escapeHtml(r.gName)}</td><td>${escapeHtml(r.gCont)}</td>`; tbody.appendChild(tr); });
+    if (!data.length) tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No records found matching criteria.</td></tr>';
+  }
+  function selectGuardian(rStr) {
+    const r = JSON.parse(decodeURIComponent(rStr));
+    document.getElementById('gName').value = r.gName; document.getElementById('gCnic').value = r.gCnic; document.getElementById('gCurrAdd').value = r.gCurr; document.getElementById('gPermAdd').value = r.gPerm; document.getElementById('gContact').value = r.gCont; document.getElementById('gWhatsapp').value = r.gWa; document.getElementById('guardianPassword').value = r.password;
+    bootstrap.Modal.getInstance(document.getElementById('guardianModal')).hide(); refreshConnectedStudents();
+  }
+  async function refreshConnectedStudents() {
+    const sid = document.getElementById('studentID').value, gCnic = document.getElementById('gCnic').value, ses = document.getElementById('searchSession').value || document.getElementById('session').value;
+    if (!sid || !gCnic) return;
+    try { const list = await fetchConnectedStudentsDirect(gCnic, ses, sid); g_tabsData.connectedStudents = Array.isArray(list) ? list : []; renderConnectedStudents(); } catch (e) {}
+  }
+
+  function confirmAndSave() {
+    if (userPerms.canEdit !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Edit permission to update records.', 'error');
+    const sid = document.getElementById('studentID').value; if (!sid) return Swal.fire('Error', 'No Student Loaded or ID Missing', 'error');
+    Swal.fire({ title: 'Are you sure?', text: "Do you want to save this record?", icon: 'question', showCancelButton: true, confirmButtonColor: '#158a3d', cancelButtonColor: '#d33', confirmButtonText: 'Yes, Save it!' }).then(r => { if (r.isConfirmed) saveData(); });
+  }
+
+  async function saveData() {
+    const getVal = id => document.getElementById(id).value, getChk = id => document.getElementById(id).checked ? "Yes" : "No";
+    const id = String(getVal('studentID')).trim(), sidNum = Number(id), sessionToUpdate = String(getVal('session')).trim(), savedBy = getVal('savedBy');
+    $('#loader').css('display', 'block');
+    try {
+      const { data: exRows, error: exErr } = await supabaseClient.from(ENROLL_TABLE).select('id').eq('studentID', sidNum).eq('session', sessionToUpdate).limit(1);
+      if (exErr) throw exErr;
+      if (!exRows || !exRows.length) { $('#loader').css('display', 'none'); return Swal.fire('Error', `Record for ID ${id} in session ${sessionToUpdate} not found.`, 'error'); }
+
+      let photoUrl = getVal('currentPhotoUrl');
+      if (newPhotoBase64) {
+        const fileName = id + ".jpg", blob = await (await fetch(newPhotoBase64)).blob();
+        const { error: upErr } = await supabaseClient.storage.from(BUCKET_NAME).upload(fileName, blob, { contentType: 'image/jpeg', upsert: true });
+        if (upErr) throw new Error("Photo Upload Failed: " + upErr.message);
+        photoUrl = supabaseClient.storage.from(BUCKET_NAME).getPublicUrl(fileName).data.publicUrl;
+      }
+
+      const timestamp = getTimestampPK('iso_space'), discVal = getVal('discountLimit');
+      const studentPayload = {
+        studentName: (getVal('studentName')||"").toUpperCase(), fatherName: (getVal('fatherName')||"").toUpperCase(), session: sessionToUpdate, class: getVal('class'), section: getVal('section'), status: getVal('status'), feeStatus: getVal('feeStatus'), discountLimit: discVal ? String(discVal)+"%" : "", admissionDate: getVal('admissionDate'), amissionClass: getVal('admissionClass'), awrNo: getVal('awrNo'), blood_group: getVal('bloodGroup'), gender: getVal('gender'), dateOfBirth: getVal('dateOfBirth'), familyID: getVal('familyID'), formBNo: getVal('formBNo'), religion: getVal('religion'), country: getVal('country'), cast: getVal('cast'), placeOfBirth: getVal('placeOfBirth'), scholarshipRemarks: getVal('scholarshipRemarks'), fatherCNIC: getVal('fatherCNIC'), fatherOccupation: getVal('fatherOccupation'), motherName: (getVal('motherName')||"").toUpperCase(), motherCNIC: getVal('motherCNIC'), motherOccupation: getVal('motherOccupation'), previousSchool: getVal('previousSchool'), previousClass: getVal('previousClass'), photo: photoUrl, savedBy, savedDateTime: timestamp, SLC: getChk('chk_SLC'), TC: getChk('chk_TC'), CNIC: getChk('chk_CNIC'), form_B: getChk('chk_FormB')
+      };
+      const { error: updErr } = await supabaseClient.from(ENROLL_TABLE).update(studentPayload).eq('studentID', sidNum).eq('session', sessionToUpdate);
+      if (updErr) throw updErr;
+
+      const { data: gCheck, error: gcErr } = await supabaseClient.from(GUARDIAN_TABLE).select('id,password').eq('studentID', sidNum).limit(1);
+      if (gcErr) throw gcErr;
+      let pw = getVal('guardianPassword'); if (!pw && gCheck?.[0]?.password) pw = gCheck[0].password;
+      const gPayload = { guardianName: (getVal('gName')||"").toUpperCase(), cnic: getVal('gCnic'), currentAddres: getVal('gCurrAdd'), permanentAddress: getVal('gPermAdd'), contactNo: getVal('gContact'), whatsAppNo: getVal('gWhatsapp'), password: pw || "", savedBy, savedDateTime: timestamp };
+      if (gCheck && gCheck.length > 0) { const { error: guErr } = await supabaseClient.from(GUARDIAN_TABLE).update(gPayload).eq('studentID', sidNum); if (guErr) throw guErr; }
+      else { gPayload.id = Date.now(); gPayload.studentID = sidNum; const { error: giErr } = await supabaseClient.from(GUARDIAN_TABLE).insert(gPayload); if (giErr) throw giErr; }
+
+      const slcFileName = String(getVal('slcFileName')||'').trim(), slcSerialNo = String(getVal('slcSerialNo')||'').trim(), slcRemarks = String(getVal('slcRemarks')||'').trim();
+      if (slcFileName || slcSerialNo || slcRemarks) {
+        const digits = slcSerialNo.replace(/\D/g,''), fileSNoVal = digits !== '' ? Number(digits) : null;
+        const { data: slcCheck, error: slcCE } = await supabaseClient.from(SLC_TABLE).select('id').eq('student_id', sidNum).order('id',{ascending:false}).limit(1);
+        if (slcCE) throw slcCE;
+        const slcPayload = { file_name: slcFileName || null, file_S_No: fileSNoVal, awr_no: getVal('awrNo') || null, remarks: slcRemarks || null };
+        if (slcCheck && slcCheck.length > 0) { const { error: suE } = await supabaseClient.from(SLC_TABLE).update(slcPayload).eq('id', slcCheck[0].id); if (suE) throw suE; }
+        else {
+          const [mId, mSno] = await Promise.all([supabaseClient.from(SLC_TABLE).select('id').order('id',{ascending:false}).limit(1), supabaseClient.from(SLC_TABLE).select('s_no').order('s_no',{ascending:false}).limit(1)]);
+          slcPayload.id = (mId.data?.[0]?.id) ? Number(mId.data[0].id)+1 : 1; slcPayload.s_no = (mSno.data?.[0]?.s_no) ? Number(mSno.data[0].s_no)+1 : 1; slcPayload.student_id = sidNum;
+          const { error: siE } = await supabaseClient.from(SLC_TABLE).insert(slcPayload); if (siE) throw siE;
+        }
+        if (slcFileName && !allSlcFiles.some(f => f.name === slcFileName)) await refreshSlcFilesList();
+      }
+
+      postLogToMainShell('UPDATE', id, `Updated Student Enrollment for ID ${id} (${studentPayload.studentName}, ${sessionToUpdate})`);
+      $('#loader').css('display', 'none');
+      Swal.fire('Success', `Record for Session ${sessionToUpdate} Updated Successfully!`, 'success');
+      document.getElementById('currentPhotoUrl').value = photoUrl;
+      if (photoUrl) { const pEl = document.getElementById('photoPreview'); pEl.src = photoUrl + (photoUrl.includes('?') ? '&' : '?') + 't=' + Date.now(); pEl.style.display = 'block'; document.getElementById('noPhotoIcon').style.display = 'none'; }
+      const now = new Date(); document.getElementById('savedInfoDisplay').style.display = 'block'; document.getElementById('dispSavedBy').innerText = savedBy;
+      let h = now.getHours(), ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+      document.getElementById('dispSavedTime').innerText = `${String(now.getDate()).padStart(2,'0')}-${String(now.getMonth()+1).padStart(2,'0')}-${now.getFullYear()} ${h}:${String(now.getMinutes()).padStart(2,'0')} ${ap}`;
+      newPhotoBase64 = null;
+    } catch (err) { $('#loader').css('display', 'none'); Swal.fire('Error', err.message || 'Save failed', 'error'); }
+  }
+
+  function openCamera() {
+    if (userPerms.canEdit !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Edit permission.', 'error');
+    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      const m = new bootstrap.Modal(document.getElementById('cameraModal')); m.show();
+      navigator.mediaDevices.getUserMedia({ video: true }).then(s => { videoStream = s; document.getElementById('cameraStream').srcObject = s; }).catch(() => { Swal.fire('Error', 'Camera access denied or not available.', 'error'); m.hide(); });
+    } else Swal.fire('Error', 'Browser does not support camera access.', 'error');
+  }
+  function closeCamera() { if (videoStream) { videoStream.getTracks().forEach(t => t.stop()); videoStream = null; } }
+  function captureFromStream() {
+    const v = document.getElementById('cameraStream'), c = document.getElementById('cameraCanvas');
+    c.width = v.videoWidth; c.height = v.videoHeight; const ctx = c.getContext('2d'); ctx.translate(c.width, 0); ctx.scale(-1, 1); ctx.drawImage(v, 0, 0, c.width, c.height);
+    const dataUrl = c.toDataURL('image/jpeg'); closeCamera(); bootstrap.Modal.getInstance(document.getElementById('cameraModal')).hide(); openCropper(dataUrl);
+  }
+  function previewImage(input) {
+    if (userPerms.canEdit !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Edit permission.', 'error');
+    if (input.files && input.files[0]) { const r = new FileReader(); r.onload = e => openCropper(e.target.result); r.readAsDataURL(input.files[0]); }
+  }
+  function openCropper(src) {
+    document.getElementById('cropper-image').src = src; new bootstrap.Modal(document.getElementById('cropModal')).show();
+    const img = document.getElementById('cropper-image'); if (cropper) cropper.destroy();
+    setTimeout(() => { cropper = new Cropper(img, { aspectRatio: 3.5/4.5, viewMode: 1 }); }, 200);
+  }
+  function cropAndSet() {
+    newPhotoBase64 = cropper.getCroppedCanvas({ maxWidth: 600, maxHeight: 800 }).toDataURL('image/jpeg', 0.85);
+    const pEl = document.getElementById('photoPreview'); pEl.src = newPhotoBase64; pEl.style.display = 'block';
+    document.getElementById('noPhotoIcon').style.display = 'none'; bootstrap.Modal.getInstance(document.getElementById('cropModal')).hide();
+  }
+  function formatCNIC(input) {
+    let val = input.value.replace(/\D/g, ''); if (val.length > 13) val = val.substring(0, 13);
+    if (val.length > 5) val = val.slice(0, 5) + "-" + val.slice(5); if (val.length > 13) val = val.slice(0, 13) + "-" + val.slice(13);
+    input.value = val; if (input.id === 'gCnic' && val.length === 15) checkGuardianExists(val);
+  }
+  async function checkGuardianExists(cnicValue) {
+    const cf = document.getElementById('gCnic'), ob = cf.style.borderColor; cf.style.borderColor = '#ffc107';
+    try {
+      const { data, error } = await supabaseClient.from(GUARDIAN_TABLE).select('*').eq('cnic', cnicValue.trim()).order('id',{ascending:false}).limit(1);
+      cf.style.borderColor = ob;
+      if (!error && data?.length > 0) {
+        const g = data[0];
+        document.getElementById('gName').value = g.guardianName||''; document.getElementById('gCnic').value = g.cnic||''; document.getElementById('gCurrAdd').value = g.currentAddres||''; document.getElementById('gPermAdd').value = g.permanentAddress||''; document.getElementById('gContact').value = g.contactNo||''; document.getElementById('gWhatsapp').value = g.whatsAppNo||''; document.getElementById('guardianPassword').value = g.password||'';
+        refreshConnectedStudents(); Swal.fire({ icon:'success', title:'Guardian Found', text:'Details auto-populated from database.', toast:true, position:'top-end', showConfirmButton:false, timer:2000 });
+      }
+    } catch (e) { cf.style.borderColor = ob; }
+  }
+
+  async function printForm(isFilled) {
+    if (userPerms.canPrint !== 'Yes') return Swal.fire('Permission Denied', 'You do not have Print permission.', 'error');
+    if (isFilled && !document.getElementById('studentID').value) return Swal.fire('Wait', 'Load Data First', 'warning');
+    const d = isFilled ? {
+      id: document.getElementById('studentID').value, name: document.getElementById('studentName').value, fname: document.getElementById('fatherName').value, cls: document.getElementById('class').value, sec: document.getElementById('section').value, ses: document.getElementById('session').value, dob: document.getElementById('dateOfBirth').value, adm: document.getElementById('admissionDate').value, admClass: document.getElementById('admissionClass').value, awr: document.getElementById('awrNo').value, fcnic: document.getElementById('fatherCNIC').value, mcnic: document.getElementById('motherCNIC').value, focc: document.getElementById('fatherOccupation').value, mocc: document.getElementById('motherOccupation').value, mname: document.getElementById('motherName').value, gender: document.getElementById('gender').value, rel: document.getElementById('religion').value, cast: document.getElementById('cast').value, formb: document.getElementById('formBNo').value, prev: document.getElementById('previousSchool').value, prevCls: document.getElementById('previousClass').value, photo: document.getElementById('currentPhotoUrl').value, slc: document.getElementById('chk_SLC').checked, tc: document.getElementById('chk_TC').checked, cnic: document.getElementById('chk_CNIC').checked, fb_doc: document.getElementById('chk_FormB').checked, gName: document.getElementById('gName').value, gCnic: document.getElementById('gCnic').value, gCurr: document.getElementById('gCurrAdd').value, gPerm: document.getElementById('gPermAdd').value, gCont: document.getElementById('gContact').value, gWa: document.getElementById('gWhatsapp').value, slcFile: document.getElementById('slcFileName').value, slcSerial: document.getElementById('slcSerialNo').value, slcRemarks: document.getElementById('slcRemarks').value
+    } : {};
+    if (!instituteInfo || !instituteInfo.name) {
+      $('#loader').css('display', 'block');
+      try { const { data: ir } = await supabaseClient.from('Institute_Data').select('*').order('id',{ascending:true}).limit(1); if (ir?.length > 0) { const r = ir[0]; instituteInfo = { name: r.instituteName, address: r.address, phone: r.phone, whatsapp: r.whatsapp, email: r.email, boardReg: r.boardRegNo, psraReg: r.psraRegNo, logo: resolveLogoUrl(r.schoolLogo) }; } } catch (e) {}
+      $('#loader').css('display', 'none');
+    }
+    postLogToMainShell('PRINT', isFilled ? d.id : 'Blank Form', isFilled ? `Printed Enrollment Record for ID ${d.id}` : 'Printed Blank Admission Form');
+    openEnrollmentReport(d, instituteInfo, isFilled, document.getElementById('savedBy').value);
+    setTimeout(() => { try { if (typeof window.getReportExportTitle === 'function') { const cap = window.getReportExportTitle(document, true); if (cap) document.title = cap; } } catch (e) {} }, 150);
+  }
+</script>
+
+<!-- IK-IMS V2.0 CROSS-ORIGIN THEME, COLORS & PERMISSIONS BRIDGE -->
+<script>
+(function() {
+  const PORTAL_THEMES = { 'marvel-crimson':{primary:'#a80000',hover:'#7c0000',light:'#cb1e1e',sidebarBg:'#222d32',accent:'#16a34a'}, 'bisep-blue':{primary:'#2563eb',hover:'#1d4ed8',light:'#3b82f6',sidebarBg:'#0f172a',accent:'#10b981'}, 'bisep-charcoal':{primary:'#3c8dbc',hover:'#367fa9',light:'#4fa3d1',sidebarBg:'#222d32',accent:'#00a65a'}, 'psa-emerald':{primary:'#059669',hover:'#047857',light:'#10b981',sidebarBg:'#062c22',accent:'#34d399'}, 'royal-navy':{primary:'#4f46e5',hover:'#4338ca',light:'#6366f1',sidebarBg:'#0f102b',accent:'#38bdf8'}, 'slate-gold':{primary:'#d97706',hover:'#b45309',light:'#f59e0b',sidebarBg:'#1c1917',accent:'#fbbf24'}, 'crimson-sport':{primary:'#e11d48',hover:'#be123c',light:'#f43f5e',sidebarBg:'#1f1218',accent:'#fb7185'} };
+  const COLOR_PRESETS = { 'bisep-charcoal':{bg:'#222d32',hover:'#1a2226'}, 'bisep-blue':{bg:'#1d70b8',hover:'#0e5a9c'}, 'emerald':{bg:'#19a94b',hover:'#148a3c'}, 'indigo':{bg:'#4f46e5',hover:'#4338ca'}, 'amber':{bg:'#d97706',hover:'#b45309'}, 'crimson':{bg:'#cb1e1e',hover:'#8f0000'} };
+  function isHexLight(hex){const c=String(hex||'').replace('#','');if(c.length!==6)return false;return((parseInt(c.substr(0,2),16)*299)+(parseInt(c.substr(2,2),16)*587)+(parseInt(c.substr(4,2),16)*114))/1000>=165;}
+  function shadeHex(hex,pct){let c=String(hex||'#a80000').replace('#','');if(c.length!==6)return hex;const num=parseInt(c,16),amt=Math.round(2.55*pct);return '#'+(0x1000000+Math.min(255,Math.max(0,(num>>16)+amt))*0x10000+Math.min(255,Math.max(0,((num>>8)&0xFF)+amt))*0x100+Math.min(255,Math.max(0,(num&0xFF)+amt))).toString(16).slice(1);}
+  let lastAppliedSig = '';
+  function applyImsThemeVars(payload) {
+    const sig = JSON.stringify(payload || {}); if (sig && sig === lastAppliedSig) return; lastAppliedSig = sig;
+    const r = document.documentElement.style, themeKey = payload?.theme; let t = payload?.vars;
+    if (!t || !t.primary) {
+      let lk = themeKey; try { if (!lk) lk = localStorage.getItem('ims_psa_theme'); } catch(_){} lk = lk || 'marvel-crimson';
+      if (lk === 'custom') { let hex = '#a80000'; try { hex = localStorage.getItem('ims_sidebar_custom') || '#a80000'; } catch(_){} t = { primary:hex, hover:shadeHex(hex,-18), light:shadeHex(hex,14), sidebarBg:'#222d32', accent:'#16a34a' }; }
+      else t = PORTAL_THEMES[lk] || PORTAL_THEMES['marvel-crimson'];
+    }
+    r.setProperty('--psa-primary', t.primary); r.setProperty('--psa-primary-hover', t.hover); r.setProperty('--psa-primary-light', t.light || shadeHex(t.primary,14)); r.setProperty('--psa-sidebar-bg', t.sidebarBg || '#222d32'); r.setProperty('--psa-accent', t.accent || '#16a34a');
+    if (payload?.btnVars?.bg) { r.setProperty('--btn-bg', payload.btnVars.bg); r.setProperty('--btn-hover', payload.btnVars.hover || shadeHex(payload.btnVars.bg,-12)); r.setProperty('--btn-text', payload.btnVars.text || (isHexLight(payload.btnVars.bg)?'#0f172a':'#ffffff')); }
+    else { let bm='bisep-blue',bc='#1d70b8'; try{bm=localStorage.getItem('ims_btn_theme')||'bisep-blue';bc=localStorage.getItem('ims_btn_custom')||'#1d70b8';}catch(_){} let bBg=t.primary,bHov=t.hover; if(bm==='custom'){bBg=bc;bHov=shadeHex(bBg,-12);}else if(bm!=='match-portal'&&COLOR_PRESETS[bm]){bBg=COLOR_PRESETS[bm].bg;bHov=COLOR_PRESETS[bm].hover;} r.setProperty('--btn-bg',bBg);r.setProperty('--btn-hover',bHov);r.setProperty('--btn-text',isHexLight(bBg)?'#0f172a':'#ffffff'); }
+    if (payload?.capVars?.bg) { r.setProperty('--cap-bg', payload.capVars.bg); r.setProperty('--cap-hover', payload.capVars.hover || shadeHex(payload.capVars.bg,-14)); r.setProperty('--cap-text', payload.capVars.text || (isHexLight(payload.capVars.bg)?'#0f172a':'#ffffff')); }
+    else { let cm='match-portal',cc='#a80000'; try{cm=localStorage.getItem('ims_cap_theme')||'match-portal';cc=localStorage.getItem('ims_cap_custom')||'#a80000';}catch(_){} let cBg=t.light||shadeHex(t.primary,10),cHov=t.hover; if(cm==='custom'){cBg=cc;cHov=shadeHex(cBg,-14);}else if(cm!=='match-portal'&&COLOR_PRESETS[cm]){cBg=COLOR_PRESETS[cm].bg;cHov=COLOR_PRESETS[cm].hover;} r.setProperty('--cap-bg',cBg);r.setProperty('--cap-hover',cHov);r.setProperty('--cap-text',isHexLight(cBg)?'#0f172a':'#ffffff'); }
+  }
+  function requestContextFromShell() { postToMainShell({ type: 'REQUEST_IMS_CONTEXT' }); }
+  window.addEventListener('message', function(e) {
+    if (!e.data) return;
+    if (e.data.type === 'IMS_THEME_CHANGE') applyImsThemeVars(e.data);
+    else if (e.data.type === 'IMS_CONTEXT_SYNC') {
+      applyImsThemeVars(e.data);
+      if (e.data.user) { if (e.data.user.name) document.getElementById('savedBy').value = e.data.user.name; if (e.data.user.email) document.getElementById('active_user_email_raw').value = e.data.user.email; }
+      if (e.data.permissions && typeof applyImsFormPermissions === 'function') applyImsFormPermissions(e.data.permissions);
+    } else if (e.data.type === 'APP_THEME_CHANGE') {
+      const map = { 'default':'marvel-crimson', 'blue':'bisep-blue', 'red':'crimson-sport', 'purple':'royal-navy', 'orange':'slate-gold', 'dark':'bisep-charcoal' };
+      applyImsThemeVars({ theme: map[e.data.theme] || 'marvel-crimson' });
+    }
+  });
+  applyImsThemeVars(null); requestContextFromShell();
+  window.addEventListener('focus', requestContextFromShell);
+  document.addEventListener('visibilitychange', function() { if (!document.hidden) requestContextFromShell(); });
+  if (window.top && window.top !== window) setInterval(requestContextFromShell, 2000);
+})();
+</script>
+</body>
+</html>
