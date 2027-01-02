@@ -42,7 +42,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* SLIM PAGE HEADER (MAIN CAPTION) */
+    /* SLIM PAGE HEADER */
     .page-header {
       background: linear-gradient(180deg, var(--cap-bg) 0%, var(--cap-hover) 100%);
       color: var(--cap-text);
@@ -135,7 +135,7 @@
       color: var(--cap-text);
       border-bottom: 1px solid var(--cap-hover);
       padding: 4.5px 10px;
-      margin: -16px -16px 12px -16px;
+      margin: -16px -16px 10px -16px;
       border-radius: 2px 2px 0 0;
       font-weight: 700;
       font-size: 12px;
@@ -145,9 +145,7 @@
       gap: 6px;
       text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
     }
-    .card-header-custom i {
-      color: var(--cap-text);
-    }
+    .card-header-custom i { color: var(--cap-text); }
 
     .section-title {
       background: #ffffff;
@@ -164,6 +162,11 @@
       letter-spacing: 0.03em;
     }
 
+    /* COMPACT NON-LIST FORM CONTAINER SO IT DOES NOT STRETCH EXCESSIVELY */
+    .compact-form-wrap {
+      max-width: 1160px;
+    }
+
     /* LABELS & INPUTS */
     .form-label {
       font-size: 11px;
@@ -176,10 +179,7 @@
       align-items: center;
       gap: 4px;
     }
-    .form-label i {
-      color: var(--psa-primary);
-      font-size: 10.5px;
-    }
+    .form-label i { color: var(--psa-primary); font-size: 10.5px; }
 
     .input-group {
       border-radius: 3px;
@@ -242,7 +242,116 @@
       color: #333333;
     }
 
-    /* SLIMMER DUAL BUTTONS */
+    /* SEARCHABLE DROPDOWN CONTROL */
+    .ss-hidden-native {
+      position: absolute !important;
+      opacity: 0 !important;
+      width: 0 !important;
+      height: 0 !important;
+      pointer-events: none !important;
+      overflow: hidden !important;
+    }
+    .ss-trigger {
+      flex: 1 1 0%;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4.5px 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #111111;
+      background: transparent;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      user-select: none;
+      width: 100%;
+    }
+    .ss-trigger-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+    }
+    .ss-trigger-arrow {
+      font-size: 10px;
+      color: #555555;
+      flex-shrink: 0;
+    }
+    .ss-panel {
+      position: fixed;
+      z-index: 10050;
+      background: #ffffff;
+      border: 1px solid #999999;
+      border-radius: 3px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      min-width: 180px;
+    }
+    .ss-panel.open { display: flex; }
+    .ss-search-wrap {
+      padding: 5px;
+      background: #f3f4f6;
+      border-bottom: 1px solid #d4d4d4;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .ss-search-wrap i {
+      font-size: 11px;
+      color: var(--psa-primary);
+      margin-left: 3px;
+    }
+    .ss-search-input {
+      width: 100%;
+      border: 1px solid #b5b5b5 !important;
+      border-radius: 2px !important;
+      background: #ffffff !important;
+      padding: 3.5px 7px !important;
+      font-size: 11.5px !important;
+      color: #111111 !important;
+      outline: none !important;
+    }
+    .ss-search-input:focus {
+      border-color: var(--psa-primary) !important;
+    }
+    .ss-list {
+      max-height: 210px;
+      overflow-y: auto;
+      background: #ffffff;
+    }
+    .ss-item {
+      padding: 5px 9px;
+      font-size: 12px;
+      color: #111111;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ss-item:last-child { border-bottom: 0; }
+    .ss-item:hover, .ss-item.ss-highlighted {
+      background: #fff1f2;
+      color: var(--psa-primary);
+    }
+    .ss-item.ss-selected {
+      background: var(--psa-primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+    .ss-empty {
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #777777;
+      text-align: center;
+    }
+
+    /* COMPACT SLIM DUAL BUTTONS (NOT STRETCHED) */
     .btn-dual {
       display: inline-flex;
       align-items: center;
@@ -257,6 +366,7 @@
       transition: filter 0.14s ease;
       text-decoration: none;
       width: auto;
+      min-width: 105px;
       justify-content: start;
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 2px rgba(0, 0, 0, 0.1);
       overflow: hidden;
@@ -276,14 +386,14 @@
     }
 
     .btn-dual-text {
-      padding: 0 8px;
+      padding: 0 10px;
       font-weight: 700;
       text-align: center;
       flex: 1;
     }
     .btn-dual-icon {
-      width: 24px;
-      min-width: 24px;
+      width: 25px;
+      min-width: 25px;
       background: rgba(0, 0, 0, 0.16);
       height: 100%;
       display: flex;
@@ -301,7 +411,7 @@
     .bg-print { background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%); }
     .bg-amber { background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%); color: #111111; }
 
-    /* SLIMMER LIST CAPTIONS & TABLE ROWS (OVERRIDING BOOTSTRAP 5 TABLE BG) */
+    /* SLIMMER LIST CAPTIONS & TABLE ROWS */
     .table-header-theme {
       background: linear-gradient(180deg, var(--cap-bg) 0%, var(--cap-hover) 100%) !important;
       color: var(--cap-text) !important;
@@ -378,44 +488,66 @@
     }
     .page-info-text { font-weight: 700; font-size: 11.5px; color: #333333; margin: 0 8px; }
 
-    /* LOADER */
+    /* MAIN-MENU MATCHING LOADER (FULL OVERLAY + IMS CENTER BADGE) */
     #loader {
       display: none;
       position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 9999;
-      background: #ffffff;
-      border: 1px solid #999999;
-      padding: 18px 26px;
-      border-radius: 4px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      inset: 0;
+      z-index: 99999;
+      background: rgba(0, 0, 0, 0.45);
     }
-    .loader-wrapper {
-      position: relative;
+    .ims-loader-center {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .ims-loader-card {
+      background: #ffffff;
+      border: 1px solid #9ca3af;
+      border-radius: 4px;
+      padding: 20px;
+      min-width: 180px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 12px;
     }
-    .loader-orbit {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 3px solid #e2e8f0;
-      border-top-color: var(--psa-primary);
-      animation: spin-orbit 0.9s linear infinite;
+    .ims-loader-ring-wrap {
       position: relative;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .loader-orbit::before { display: none; }
-    .loader-text {
-      color: #222222;
-      font-size: 11.5px;
+    .ims-loader-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid #e5e7eb;
+      border-top-color: var(--psa-primary);
+      animation: spin-orbit 0.85s linear infinite;
+    }
+    .ims-loader-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--psa-primary);
+      color: #ffffff;
       font-weight: 700;
-      letter-spacing: 0.3px;
-      text-transform: uppercase;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .loader-text {
+      color: #1f2937;
+      font-size: 12px;
+      font-weight: 700;
     }
     @keyframes spin-orbit { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
@@ -483,11 +615,16 @@
 </head>
 <body>
 
-<!-- LOADER -->
+<!-- MAIN-MENU STYLE LOADER -->
 <div id="loader">
-  <div class="loader-wrapper">
-    <div class="loader-orbit"></div>
-    <div class="loader-text">Please Wait...</div>
+  <div class="ims-loader-center">
+    <div class="ims-loader-card">
+      <div class="ims-loader-ring-wrap">
+        <div class="ims-loader-ring"></div>
+        <div class="ims-loader-badge">IMS</div>
+      </div>
+      <div class="loader-text">Please wait...</div>
+    </div>
   </div>
 </div>
 
@@ -516,22 +653,22 @@
 </ul>
 
 <div class="tab-content">
-  <!-- TAB 1: ENTRY -->
+  <!-- TAB 1: ENTRY (COMPACT NON-STRETCHED FORM) -->
   <div class="tab-pane fade show active" id="entry">
-    <div class="container-fluid px-3 mt-2">
+    <div class="container-fluid px-3 mt-2 compact-form-wrap">
 
        <!-- SEARCH CARD -->
        <div class="card card-custom p-3 no-print" id="searchPanel">
           <div class="row align-items-end g-2">
-             <div class="col-md-4">
+             <div class="col-md-4 col-sm-6">
                  <label class="form-label"><i class="fas fa-search"></i> Search Student ID</label>
                  <div class="input-group">
                      <span class="input-group-text"><i class="fas fa-search"></i></span>
                      <input type="number" id="searchID" class="form-control" placeholder="Enter ID..." onkeydown="if(event.key==='Enter') { event.preventDefault(); searchData(); }">
                  </div>
              </div>
-             <div class="col-md-2">
-                 <button id="btnSearchStudent" class="btn-dual bg-blue w-100 justify-content-center" onclick="searchData()">
+             <div class="col-auto">
+                 <button id="btnSearchStudent" class="btn-dual bg-blue" onclick="searchData()">
                      <span class="btn-dual-icon"><i class="fas fa-search"></i></span>
                      <span class="btn-dual-text">Search</span>
                  </button>
@@ -573,64 +710,60 @@
              <div class="section-title">Withdrawal Details</div>
              <div class="row g-2">
                 <div class="col-md-3"><label class="form-label"><i class="fas fa-calendar-check"></i> Leaving Date</label><div class="input-group"><span class="input-group-text"><i class="fas fa-calendar-check"></i></span><input type="date" id="leaveDate" class="form-control" required></div></div>
-                <div class="col-md-3"><label class="form-label"><i class="fas fa-star"></i> Conduct</label><div class="input-group"><span class="input-group-text"><i class="fas fa-star"></i></span><select id="conduct" class="form-select"><option>Good</option><option selected>Very Good</option><option>Excellent</option><option>Poor</option></select></div></div>
-                <div class="col-md-3"><label class="form-label"><i class="fas fa-list-ul"></i> Reason Type</label><div class="input-group"><span class="input-group-text"><i class="fas fa-list-ul"></i></span><select id="reasonType" class="form-select" onchange="document.getElementById('reasonText').value=this.value" required><option value="">Select...</option><option>Student has been migrated</option><option>Shifted to another school</option><option>Domestic Problem</option></select></div></div>
+                <div class="col-md-3"><label class="form-label"><i class="fas fa-star"></i> Conduct</label><div class="input-group"><span class="input-group-text"><i class="fas fa-star"></i></span><select id="conduct" class="form-select searchable-select"><option>Good</option><option selected>Very Good</option><option>Excellent</option><option>Poor</option></select></div></div>
+                <div class="col-md-3"><label class="form-label"><i class="fas fa-list-ul"></i> Reason Type</label><div class="input-group"><span class="input-group-text"><i class="fas fa-list-ul"></i></span><select id="reasonType" class="form-select searchable-select" onchange="document.getElementById('reasonText').value=this.value" required><option value="">Select...</option><option>Student has been migrated</option><option>Shifted to another school</option><option>Domestic Problem</option></select></div></div>
                 <div class="col-md-3"><label class="form-label"><i class="fas fa-comment-dots"></i> Leaving Reason (Text)</label><div class="input-group"><span class="input-group-text"><i class="fas fa-comment-dots"></i></span><input type="text" id="reasonText" class="form-control" required></div></div>
              </div>
 
-             <div class="row mt-3 pt-2 border-top no-print g-2">
-                <div class="col-md-3 ms-auto">
-                    <button type="submit" id="btnSubmitForm" class="btn-dual bg-theme w-100 justify-content-center">
-                        <span class="btn-dual-icon"><i class="fas fa-save"></i></span>
-                        <span class="btn-dual-text" id="btnSaveText">Save</span>
-                    </button>
-                </div>
-                <div class="col-md-3">
-                    <button type="button" id="btnPrint" data-perm="print" class="btn-dual bg-print w-100 justify-content-center d-none" onclick="generateCertificate()">
-                        <span class="btn-dual-icon"><i class="fas fa-print"></i></span>
-                        <span class="btn-dual-text">Print SLC</span>
-                    </button>
-                </div>
+             <div class="d-flex justify-content-end align-items-center gap-2 mt-3 pt-2 border-top no-print">
+                <button type="submit" id="btnSubmitForm" class="btn-dual bg-theme">
+                    <span class="btn-dual-icon"><i class="fas fa-save"></i></span>
+                    <span class="btn-dual-text" id="btnSaveText">Save</span>
+                </button>
+                <button type="button" id="btnPrint" data-perm="print" class="btn-dual bg-print d-none" onclick="generateCertificate()">
+                    <span class="btn-dual-icon"><i class="fas fa-print"></i></span>
+                    <span class="btn-dual-text">Print SLC</span>
+                </button>
              </div>
           </form>
        </div>
     </div>
   </div>
 
-  <!-- TAB 2: LIST -->
+  <!-- TAB 2: LIST (FULL WIDTH LIST) -->
   <div class="tab-pane fade" id="list">
     <div class="container-fluid px-3 mt-2">
 
         <!-- FILTERS -->
-        <div class="card card-custom p-3 no-print">
+        <div class="card card-custom p-3 no-print compact-form-wrap">
             <div class="card-header-custom"><i class="fas fa-filter"></i>Filter List</div>
             <div class="row g-2 align-items-end">
                 <div class="col-md-2">
                     <label class="form-label"><i class="fas fa-calendar-alt"></i> Session</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
-                        <select id="fSession" class="form-select" onchange="applyListFilters()"><option value="" selected disabled>--Select--</option><option value="">All</option></select>
+                        <select id="fSession" class="form-select searchable-select" onchange="applyListFilters()"><option value="" selected disabled>--Select--</option><option value="">All</option></select>
                     </div>
                 </div>
                 <div class="col-md-2">
                     <label class="form-label"><i class="fas fa-chalkboard"></i> Class</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-chalkboard"></i></span>
-                        <select id="fClass" class="form-select" onchange="loadListSections(); applyListFilters()"><option value="" selected disabled>--Select--</option><option value="">All</option></select>
+                        <select id="fClass" class="form-select searchable-select" onchange="loadListSections(); applyListFilters()"><option value="" selected disabled>--Select--</option><option value="">All</option></select>
                     </div>
                 </div>
                 <div class="col-md-2">
                     <label class="form-label"><i class="fas fa-layer-group"></i> Section</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-layer-group"></i></span>
-                        <select id="fSection" class="form-select" onchange="applyListFilters()"><option value="" selected disabled>--Select--</option><option value="">All</option></select>
+                        <select id="fSection" class="form-select searchable-select" onchange="applyListFilters()"><option value="" selected disabled>--Select--</option><option value="">All</option></select>
                     </div>
                 </div>
                 <div class="col-md-2">
                     <label class="form-label"><i class="fas fa-venus-mars"></i> Gender</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-venus-mars"></i></span>
-                        <select id="fGender" class="form-select" onchange="applyListFilters()">
+                        <select id="fGender" class="form-select searchable-select" onchange="applyListFilters()">
                              <option value="" selected>All</option>
                              <option value="Male">Male</option>
                              <option value="Female">Female</option>
@@ -644,8 +777,8 @@
                         <input type="number" id="fID" class="form-control" onkeyup="applyListFilters()">
                     </div>
                 </div>
-                <div class="col-md-2">
-                    <button id="btnPrintListTop" data-perm="print" class="btn-dual bg-print w-100 justify-content-center" onclick="printFilteredList()">
+                <div class="col-auto">
+                    <button id="btnPrintListTop" data-perm="print" class="btn-dual bg-print" onclick="printFilteredList()">
                         <span class="btn-dual-icon"><i class="fas fa-print"></i></span>
                         <span class="btn-dual-text">Print List</span>
                     </button>
@@ -653,7 +786,7 @@
             </div>
             <!-- DATE RANGE -->
             <div class="row g-2 mt-1 align-items-end">
-                 <div class="col-md-4">
+                 <div class="col-md-5 col-lg-4">
                     <label class="form-label"><i class="fas fa-calendar"></i> OR Issue Date Range</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-calendar"></i></span>
@@ -723,35 +856,35 @@
   <!-- TAB 3: BULK -->
   <div class="tab-pane fade" id="bulk">
     <div class="container-fluid px-3 mt-2">
-        <div class="card card-custom p-3 no-print">
+        <div class="card card-custom p-3 no-print compact-form-wrap">
             <div class="card-header-custom"><i class="fas fa-users-slash"></i>Bulk Withdrawal</div>
             <div class="row g-2 align-items-end">
                 <div class="col-md-3">
                     <label class="form-label"><i class="fas fa-calendar-alt"></i> Session</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
-                        <select id="bSession" class="form-select"><option value="" selected disabled>Select Session</option></select>
+                        <select id="bSession" class="form-select searchable-select"><option value="" selected disabled>Select Session</option></select>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label"><i class="fas fa-chalkboard"></i> Class</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-chalkboard"></i></span>
-                        <select id="bClass" class="form-select" onchange="loadBulkSections()"><option value="" selected disabled>Select Class</option></select>
+                        <select id="bClass" class="form-select searchable-select" onchange="loadBulkSections()"><option value="" selected disabled>Select Class</option></select>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label"><i class="fas fa-layer-group"></i> Section</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-layer-group"></i></span>
-                        <select id="bSection" class="form-select"><option value="" selected disabled>Select Section</option></select>
+                        <select id="bSection" class="form-select searchable-select"><option value="" selected disabled>Select Section</option></select>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <label class="form-label"><i class="fas fa-venus-mars"></i> Gender</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-venus-mars"></i></span>
-                        <select id="bGender" class="form-select" onchange="loadBulkData()">
+                        <select id="bGender" class="form-select searchable-select" onchange="loadBulkData()">
                              <option value="" selected disabled>-- Select to Load --</option>
                              <option value="All">All</option>
                              <option value="Male">Male</option>
@@ -765,7 +898,7 @@
                     <label class="form-label"><i class="fas fa-comment-alt"></i> Withdraw Reason</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-comment-alt"></i></span>
-                        <select id="bReason" class="form-select">
+                        <select id="bReason" class="form-select searchable-select">
                             <option value="">Select Reason...</option>
                             <option>Student Migrated to another school</option>
                             <option>Student has been cleared SSC</option>
@@ -773,8 +906,8 @@
                         </select>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <button id="btnBulkSave" data-perm="add" class="btn-dual bg-theme w-100 justify-content-center" onclick="saveBulk()">
+                <div class="col-auto">
+                    <button id="btnBulkSave" data-perm="add" class="btn-dual bg-theme" onclick="saveBulk()">
                         <span class="btn-dual-icon"><i class="fas fa-save"></i></span>
                         <span class="btn-dual-text">Withdraw Selected</span>
                     </button>
@@ -861,6 +994,164 @@
   let g_imsPermsLocked = false;
   let sortOrder = { key:'', dir:1 };
 
+  // SEARCHABLE DROPDOWN ENHANCER (WITH BUILT-IN SEARCH BOX)
+  const SearchableSelectManager = (function() {
+    let activePanel = null;
+    let activeSelect = null;
+    let activeTrigger = null;
+
+    function createFloatingPanel() {
+      const panel = document.createElement('div');
+      panel.className = 'ss-panel';
+      panel.innerHTML = `
+        <div class="ss-search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" class="ss-search-input" placeholder="Search option..." autocomplete="off" />
+        </div>
+        <div class="ss-list"></div>
+      `;
+      document.body.appendChild(panel);
+      return panel;
+    }
+
+    function getPanel() {
+      if (!activePanel) activePanel = createFloatingPanel();
+      return activePanel;
+    }
+
+    function closePanel() {
+      if (activePanel) activePanel.classList.remove('open');
+      activeSelect = null;
+      activeTrigger = null;
+    }
+
+    function updateTriggerLabel(sel, trigger) {
+      if (!sel || !trigger) return;
+      const opt = sel.options[sel.selectedIndex] || sel.options[0];
+      const lbl = trigger.querySelector('.ss-trigger-label');
+      if (lbl) lbl.textContent = opt ? opt.textContent : '--Select--';
+    }
+
+    function renderPanelItems(sel, filterText = '') {
+      const panel = getPanel();
+      const listEl = panel.querySelector('.ss-list');
+      const q = String(filterText || '').toLowerCase().trim();
+      listEl.innerHTML = '';
+
+      let count = 0;
+      Array.from(sel.options).forEach(opt => {
+        if (opt.disabled && opt.value === '' && q) return;
+        const txt = opt.textContent || '';
+        if (q && !txt.toLowerCase().includes(q)) return;
+
+        const item = document.createElement('div');
+        item.className = 'ss-item' + (opt.selected ? ' ss-selected' : '');
+        item.textContent = txt;
+        if (opt.disabled) {
+          item.style.color = '#888888';
+          item.style.cursor = 'default';
+        }
+        item.addEventListener('mousedown', function(ev) {
+          ev.preventDefault();
+          if (opt.disabled) return;
+          sel.value = opt.value;
+          updateTriggerLabel(sel, activeTrigger);
+          closePanel();
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        listEl.appendChild(item);
+        count++;
+      });
+
+      if (count === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'ss-empty';
+        empty.textContent = 'No matching options';
+        listEl.appendChild(empty);
+      }
+    }
+
+    function openForSelect(sel, trigger) {
+      const panel = getPanel();
+      if (activeSelect === sel && panel.classList.contains('open')) {
+        closePanel();
+        return;
+      }
+      activeSelect = sel;
+      activeTrigger = trigger;
+
+      const ig = trigger.closest('.input-group') || trigger;
+      const rect = ig.getBoundingClientRect();
+      panel.style.left = rect.left + 'px';
+      panel.style.width = Math.max(rect.width, 190) + 'px';
+      const spaceBelow = window.innerHeight - rect.bottom;
+      if (spaceBelow < 220 && rect.top > 220) {
+        panel.style.top = 'auto';
+        panel.style.bottom = (window.innerHeight - rect.top + 2) + 'px';
+      } else {
+        panel.style.bottom = 'auto';
+        panel.style.top = (rect.bottom + 2) + 'px';
+      }
+
+      const searchInput = panel.querySelector('.ss-search-input');
+      searchInput.value = '';
+      renderPanelItems(sel, '');
+      panel.classList.add('open');
+
+      searchInput.oninput = () => renderPanelItems(sel, searchInput.value);
+      searchInput.onkeydown = (ev) => {
+        if (ev.key === 'Escape') { closePanel(); }
+        else if (ev.key === 'Enter') {
+          ev.preventDefault();
+          const firstValid = Array.from(panel.querySelectorAll('.ss-item')).find(el => el.style.cursor !== 'default');
+          if (firstValid) firstValid.dispatchEvent(new MouseEvent('mousedown'));
+        }
+      };
+
+      setTimeout(() => searchInput.focus(), 20);
+    }
+
+    function enhanceAll() {
+      document.querySelectorAll('select.searchable-select').forEach(sel => {
+        if (sel.dataset.ssEnhanced === '1') return;
+        sel.dataset.ssEnhanced = '1';
+        sel.classList.add('ss-hidden-native');
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'ss-trigger';
+        trigger.innerHTML = `<span class="ss-trigger-label"></span><i class="fas fa-chevron-down ss-trigger-arrow"></i>`;
+        sel.parentNode.insertBefore(trigger, sel.nextSibling);
+
+        updateTriggerLabel(sel, trigger);
+        trigger.addEventListener('click', () => openForSelect(sel, trigger));
+
+        sel.addEventListener('change', () => updateTriggerLabel(sel, trigger));
+        const obs = new MutationObserver(() => updateTriggerLabel(sel, trigger));
+        obs.observe(sel, { childList: true, subtree: true, attributes: true });
+      });
+    }
+
+    document.addEventListener('mousedown', (e) => {
+      if (!activePanel || !activePanel.classList.contains('open')) return;
+      if (activePanel.contains(e.target)) return;
+      if (activeTrigger && activeTrigger.contains(e.target)) return;
+      closePanel();
+    });
+    window.addEventListener('scroll', closePanel, true);
+    window.addEventListener('resize', closePanel);
+
+    return {
+      enhanceAll,
+      refreshLabels: () => {
+        document.querySelectorAll('select.searchable-select').forEach(sel => {
+          const trg = sel.nextElementSibling;
+          if (trg && trg.classList.contains('ss-trigger')) updateTriggerLabel(sel, trg);
+        });
+      }
+    };
+  })();
+
   // READ PERMISSIONS FROM URL OR SAME-ORIGIN SESSION ON START
   (function initPermsFromUrlOrSession() {
     try {
@@ -939,7 +1230,6 @@
       if (denied) denied.style.display = 'none';
     }
 
-    // Add / Bulk restriction
     const allowAdd = userPerms.canAdd === 'Yes';
     const allowEdit = userPerms.canEdit === 'Yes';
     const allowPrint = userPerms.canPrint === 'Yes';
@@ -963,7 +1253,6 @@
       submitBtn.disabled = !canSubmitNow;
     }
 
-    // Print restriction
     document.querySelectorAll('[data-perm="print"]').forEach(el => {
       if (el.id === 'btnPrint') {
         if (!allowPrint) el.classList.add('d-none');
@@ -972,7 +1261,6 @@
       }
     });
 
-    // If neither Add nor Edit, auto-switch to List tab if currently on Entry
     if (!allowAdd && !allowEdit && document.getElementById('entry')?.classList.contains('active')) {
       document.getElementById('tabList')?.click();
     }
@@ -1168,6 +1456,8 @@
     });
     if (prevFCls) cls.value = prevFCls;
     if (prevBCls) bCls.value = prevBCls;
+
+    SearchableSelectManager.refreshLabels();
   }
 
   async function loadInitialDataDirect() {
@@ -1257,6 +1547,7 @@
   }
 
   window.onload = function() {
+    SearchableSelectManager.enhanceAll();
     try {
       let cached = localStorage.getItem(SCL_INIT_CACHE_KEY);
       if (cached) {
@@ -1271,6 +1562,7 @@
       const s = document.getElementById('fSection');
       s.innerHTML = '<option value="" selected disabled>--Select--</option><option value="">All</option>';
       if(c && listClassData[c]) listClassData[c].forEach(x => s.add(new Option(x, x)));
+      SearchableSelectManager.refreshLabels();
   }
 
   function loadBulkSections() {
@@ -1278,6 +1570,7 @@
       const s = document.getElementById('bSection');
       s.innerHTML = '<option value="" selected disabled>Select Section</option>';
       if(c && listClassData[c]) listClassData[c].forEach(x => s.add(new Option(x, x)));
+      SearchableSelectManager.refreshLabels();
   }
 
   async function loadBulkData() {
@@ -1594,7 +1887,6 @@
      });
   }
 
-  // --- WHATSAPP HELPERS ---
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -1964,6 +2256,7 @@
     document.getElementById('h_whatsapp').value = "";
     document.getElementById('attend').value = "0%";
     document.getElementById('arrears').value = "0";
+    SearchableSelectManager.refreshLabels();
     const submitBtn = document.getElementById('btnSubmitForm');
     if (submitBtn) {
       const allowAdd = userPerms.canAdd === 'Yes';
@@ -2050,15 +2343,15 @@
           tr.innerHTML = `<td>${start + i + 1}</td><td class="text-center fw-bold">${r.slc}</td><td>${r.id}</td><td class="text-start fw-bold text-uppercase">${r.name}</td><td class="text-start text-uppercase">${r.fname}</td><td class="text-center">${r.admDate}</td><td class="text-center">${r.leaveDate}</td><td class="text-center">${r.issueDate}</td><td><span class="badge" style="font-size:10px; padding:3px 7px; border-radius:2px; color:#fff; background:${r.status==='Active'?'#19a94b':'#dc2626'}">${r.status}</span></td>
           <td class="text-center no-print">
             <div class="d-flex justify-content-center gap-1">
-                ${allowEdit ? `<button class="btn-dual bg-blue p-0" style="width:66px; height:24px; font-size:11px;" ${disEdit} onclick="checkEdit('${r.id}', '${r.slc}')">
+                ${allowEdit ? `<button class="btn-dual bg-blue p-0" style="min-width:64px; width:64px; height:24px; font-size:11px;" ${disEdit} onclick="checkEdit('${r.id}', '${r.slc}')">
                     <span class="btn-dual-icon" style="width:20px; min-width:20px;"><i class="fas fa-edit"></i></span>
                     <span class="btn-dual-text" style="padding:0 4px;">Edit</span>
                 </button>` : ''}
-                ${allowPrint ? `<button class="btn-dual bg-print p-0" style="width:66px; height:24px; font-size:11px;" ${disPrint} onclick="checkPrint('${r.id}', '${r.slc}')">
+                ${allowPrint ? `<button class="btn-dual bg-print p-0" style="min-width:64px; width:64px; height:24px; font-size:11px;" ${disPrint} onclick="checkPrint('${r.id}', '${r.slc}')">
                     <span class="btn-dual-icon" style="width:20px; min-width:20px;"><i class="fas fa-print"></i></span>
                     <span class="btn-dual-text" style="padding:0 4px;">Print</span>
                 </button>` : ''}
-                ${allowDelete ? `<button class="btn-dual bg-red p-0" style="width:74px; height:24px; font-size:11px;" ${disDelete} onclick="checkRestore('${r.id}')">
+                ${allowDelete ? `<button class="btn-dual bg-red p-0" style="min-width:74px; width:74px; height:24px; font-size:11px;" ${disDelete} onclick="checkRestore('${r.id}')">
                     <span class="btn-dual-icon" style="width:20px; min-width:20px;"><i class="fas fa-trash-restore"></i></span>
                     <span class="btn-dual-text" style="padding:0 4px;">Restore</span>
                 </button>` : ''}
@@ -2150,6 +2443,7 @@
         }
         document.getElementById('attend').value = "0%";
         document.getElementById('arrears').value = 0;
+        SearchableSelectManager.refreshLabels();
         if (userPerms.canPrint === 'Yes') document.getElementById('btnPrint').classList.remove('d-none');
 
       } catch(err) {
@@ -2199,6 +2493,7 @@
         document.getElementById('conduct').value = "Very Good";
         document.getElementById('isEditMode').value = "true";
         currentSLC = slc;
+        SearchableSelectManager.refreshLabels();
         postLogToMainShell('PRINT', id, `Printed duplicate SLC #${slc} for Student ID ${id}`);
         generateCertificate();
 
@@ -2440,7 +2735,7 @@
 
   function numToW(n) {
     const units = ['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'];
-    const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seven','Eighty','Ninety'];
+    const tens = ['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
     tens[7] = 'Seventy';
     if (n < 20) return units[n];
     if (n < 100) return tens[Math.floor(n/10)] + (n%10 ? "-" + units[n%10] : "");
@@ -2466,7 +2761,6 @@
 
 <!-- ============================================================
      IK-IMS V2.0 CROSS-ORIGIN THEME, COLORS & PERMISSIONS BRIDGE
-     (WORKS INSIDE GOOGLE APPS SCRIPT DOUBLE-IFRAME VIA window.top)
      ============================================================ -->
 <script>
 (function() {
@@ -2525,7 +2819,6 @@
     r.setProperty('--psa-sidebar-bg', t.sidebarBg || '#222d32');
     r.setProperty('--psa-accent', t.accent || '#16a34a');
 
-    // Sync Buttons Color (Use live btnVars from Main Menu if present)
     if (payload?.btnVars?.bg) {
       r.setProperty('--btn-bg', payload.btnVars.bg);
       r.setProperty('--btn-hover', payload.btnVars.hover || shadeHex(payload.btnVars.bg, -12));
@@ -2540,7 +2833,6 @@
       r.setProperty('--btn-text', isHexLight(bBg) ? '#0f172a' : '#ffffff');
     }
 
-    // Sync Card & List Captions Color (Use live capVars from Main Menu if present)
     if (payload?.capVars?.bg) {
       r.setProperty('--cap-bg', payload.capVars.bg);
       r.setProperty('--cap-hover', payload.capVars.hover || shadeHex(payload.capVars.bg, -14));
@@ -2586,7 +2878,6 @@
   requestContextFromShell();
   window.addEventListener('focus', requestContextFromShell);
   document.addEventListener('visibilitychange', function() { if (!document.hidden) requestContextFromShell(); });
-  // Periodic lightweight sync so live color/permission changes inside Google Apps Script iframes apply immediately
   if (window.top && window.top !== window) {
     setInterval(requestContextFromShell, 2000);
   }
