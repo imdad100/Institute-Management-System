@@ -119,23 +119,15 @@
     }
     .nav-link i { margin-right: 5px; }
 
-    /* NON-LIST ENTRY FORM COMPACT CONTAINER (DOES NOT STRETCH OVER WIDE SCREENS) */
-    .entry-compact-wrap {
-      max-width: 980px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    /* CARDS & SLIM MAIN CAPTIONS */
+    /* CARDS & SLIM MAIN CAPTIONS (FULL WIDTH CONTAINERS) */
     .card-custom {
       border: 1px solid #bdbdbd !important;
       border-radius: 3px !important;
       background: #f5f5f5 !important;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06) !important;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       position: relative;
       z-index: 1;
-      padding: 10px 12px !important;
     }
 
     .card-header-custom {
@@ -143,7 +135,7 @@
       color: var(--cap-text);
       border-bottom: 1px solid var(--cap-hover);
       padding: 4.5px 10px;
-      margin: -10px -12px 10px -12px;
+      margin: -16px -16px 12px -16px;
       border-radius: 2px 2px 0 0;
       font-weight: 700;
       font-size: 12px;
@@ -162,8 +154,8 @@
       padding: 3.5px 9px;
       font-weight: 700;
       font-size: 11px;
-      margin-top: 8px;
-      margin-bottom: 8px;
+      margin-top: 10px;
+      margin-bottom: 10px;
       color: var(--psa-primary);
       border-radius: 2px;
       text-transform: uppercase;
@@ -275,9 +267,10 @@
       background: #ffffff;
       border: 1px solid #888888;
       border-radius: 3px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
       display: none;
       flex-direction: column;
+      max-height: 265px;
       overflow: hidden;
     }
     .ss-search-wrap {
@@ -287,6 +280,7 @@
       display: flex;
       align-items: center;
       gap: 5px;
+      flex-shrink: 0;
     }
     .ss-search-input {
       width: 100%;
@@ -303,10 +297,19 @@
       box-shadow: 0 0 0 2px color-mix(in srgb, var(--psa-primary) 18%, transparent);
     }
     .ss-options-list {
-      max-height: 210px;
+      flex: 1 1 auto;
+      max-height: 215px;
       overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 2px 0;
+      scrollbar-width: thin;
+      scrollbar-color: #9ca3af #f1f5f9;
     }
+    .ss-options-list::-webkit-scrollbar { width: 7px; }
+    .ss-options-list::-webkit-scrollbar-track { background: #f1f5f9; }
+    .ss-options-list::-webkit-scrollbar-thumb { background: #9ca3af; border-radius: 3px; }
+    .ss-options-list::-webkit-scrollbar-thumb:hover { background: #6b7280; }
+
     .ss-option-item {
       padding: 5px 9px;
       font-size: 12px;
@@ -599,14 +602,14 @@
 </ul>
 
 <div class="tab-content">
-  <!-- TAB 1: ENTRY (COMPACT NON-STRETCHED WIDTH) -->
+  <!-- TAB 1: ENTRY (FULL WIDTH CONTAINER RESTORED) -->
   <div class="tab-pane fade show active" id="entry">
-    <div class="container-fluid px-3 mt-2 entry-compact-wrap">
+    <div class="container-fluid px-3 mt-2">
 
        <!-- SEARCH CARD -->
-       <div class="card card-custom no-print" id="searchPanel">
+       <div class="card card-custom p-3 no-print" id="searchPanel">
           <div class="row align-items-end g-2">
-             <div class="col-md-5">
+             <div class="col-md-4">
                  <label class="form-label"><i class="fas fa-search"></i> Search Student ID</label>
                  <div class="input-group">
                      <span class="input-group-text"><i class="fas fa-search"></i></span>
@@ -627,7 +630,7 @@
        </div>
 
        <!-- FORM CARD -->
-       <div class="card card-custom">
+       <div class="card card-custom p-3">
           <div class="card-header-custom"><i class="fas fa-user-edit"></i>Withdrawal Form</div>
 
           <form id="slcForm" onsubmit="event.preventDefault(); confirmSave();">
@@ -680,12 +683,12 @@
     </div>
   </div>
 
-  <!-- TAB 2: LIST (FULL WIDTH FOR LIST TABLE) -->
+  <!-- TAB 2: LIST -->
   <div class="tab-pane fade" id="list">
     <div class="container-fluid px-3 mt-2">
 
-        <!-- FILTERS (COMPACT WIDTH) -->
-        <div class="card card-custom no-print entry-compact-wrap">
+        <!-- FILTERS -->
+        <div class="card card-custom p-3 no-print">
             <div class="card-header-custom"><i class="fas fa-filter"></i>Filter List</div>
             <div class="row g-2 align-items-end">
                 <div class="col-md-2">
@@ -736,7 +739,7 @@
             </div>
             <!-- DATE RANGE -->
             <div class="row g-2 mt-1 align-items-end">
-                 <div class="col-md-5">
+                 <div class="col-md-4">
                     <label class="form-label"><i class="fas fa-calendar"></i> OR Issue Date Range</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-calendar"></i></span>
@@ -748,8 +751,8 @@
             </div>
         </div>
 
-        <!-- FULL WIDTH TABLE CARD -->
-        <div class="card card-custom">
+        <!-- TABLE -->
+        <div class="card card-custom p-3">
             <div class="card-body p-0">
                 <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2 no-print">
                     <div class="input-group" style="width: 205px;">
@@ -806,8 +809,7 @@
   <!-- TAB 3: BULK -->
   <div class="tab-pane fade" id="bulk">
     <div class="container-fluid px-3 mt-2">
-        <!-- BULK FILTER CARD (COMPACT WIDTH) -->
-        <div class="card card-custom no-print entry-compact-wrap">
+        <div class="card card-custom p-3 no-print">
             <div class="card-header-custom"><i class="fas fa-users-slash"></i>Bulk Withdrawal</div>
             <div class="row g-2 align-items-end">
                 <div class="col-md-3">
@@ -845,7 +847,7 @@
                 </div>
             </div>
             <div class="row g-2 mt-1 align-items-end border-top pt-2">
-                <div class="col-md-5">
+                <div class="col-md-4">
                     <label class="form-label"><i class="fas fa-comment-alt"></i> Withdraw Reason</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="fas fa-comment-alt"></i></span>
@@ -866,8 +868,7 @@
             </div>
         </div>
 
-        <!-- FULL WIDTH BULK LIST TABLE -->
-        <div class="card card-custom">
+        <div class="card card-custom p-3">
             <div class="card-body p-0">
                 <div class="table-responsive">
                     <table class="table table-hover custom-table mb-0 align-middle text-center">
@@ -946,7 +947,7 @@
   let g_imsPermsLocked = false;
   let sortOrder = { key:'', dir:1 };
 
-  // SEARCHABLE DROPDOWN ENHANCER (WITH LIVE SEARCH BOX INSIDE EVERY DROPDOWN)
+  // SEARCHABLE DROPDOWN ENHANCER (SCROLLABLE + SEARCH BOX + SCROLLBAR CLICK SAFE)
   (function initSearchableSelects() {
     let activeSelect = null;
     let activeTrigger = null;
@@ -980,15 +981,19 @@
         return;
       }
 
+      let selectedEl = null;
       filtered.forEach(o => {
         const div = document.createElement('div');
+        const isSel = !o.disabled && o.value === activeSelect.value && o.selected;
         div.className = 'ss-option-item' +
           (o.disabled ? ' is-disabled' : '') +
-          (!o.disabled && o.value === activeSelect.value && o.selected ? ' is-selected' : '');
+          (isSel ? ' is-selected' : '');
         div.textContent = o.text;
+        if (isSel) selectedEl = div;
         if (!o.disabled) {
-          div.addEventListener('mousedown', function(ev) {
+          div.addEventListener('click', function(ev) {
             ev.preventDefault();
+            ev.stopPropagation();
             activeSelect.value = o.value;
             syncTriggerLabel(activeSelect);
             const target = activeSelect;
@@ -998,6 +1003,10 @@
         }
         optionsList.appendChild(div);
       });
+
+      if (selectedEl && !q) {
+        setTimeout(() => { try { selectedEl.scrollIntoView({ block: 'nearest' }); } catch(_) {} }, 0);
+      }
     }
 
     function openDropdown(sel, trigger) {
@@ -1008,24 +1017,32 @@
       activeSelect = sel;
       activeTrigger = trigger;
       const rect = trigger.getBoundingClientRect();
-      const dropW = Math.max(rect.width, 190);
+      const dropW = Math.max(rect.width, 195);
       panel.style.width = dropW + 'px';
       panel.style.left = Math.min(rect.left, window.innerWidth - dropW - 8) + 'px';
       panel.style.display = 'flex';
       searchInput.value = '';
       renderDropdownOptions('');
 
-      const panelH = Math.min(panel.offsetHeight || 240, 260);
+      const panelH = Math.min(panel.offsetHeight || 250, 265);
       const spaceBelow = window.innerHeight - rect.bottom;
       if (spaceBelow < panelH && rect.top > panelH) {
         panel.style.top = (rect.top - panelH - 2) + 'px';
       } else {
         panel.style.top = (rect.bottom + 2) + 'px';
       }
-      setTimeout(() => searchInput.focus(), 10);
+      setTimeout(() => { try { searchInput.focus({ preventScroll: true }); } catch(_) { searchInput.focus(); } }, 15);
+    }
+
+    // Stop clicks & mousedown inside floating panel (including scrollbar & search box) from closing it
+    if (panel) {
+      panel.addEventListener('mousedown', function(e) { e.stopPropagation(); });
+      panel.addEventListener('click', function(e) { e.stopPropagation(); });
     }
 
     if (searchInput) {
+      searchInput.addEventListener('mousedown', function(e) { e.stopPropagation(); });
+      searchInput.addEventListener('click', function(e) { e.stopPropagation(); });
       searchInput.addEventListener('input', function() {
         renderDropdownOptions(this.value);
       });
@@ -1034,13 +1051,16 @@
         else if (e.key === 'Enter') {
           e.preventDefault();
           const firstValid = optionsList.querySelector('.ss-option-item:not(.is-disabled)');
-          if (firstValid) firstValid.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+          if (firstValid) firstValid.click();
         }
       });
     }
 
     document.addEventListener('mousedown', function(e) {
       if (!panel || panel.style.display !== 'flex') return;
+      // Geometric bounds check ensures clicking native scrollbar thumb/track inside panel never closes it
+      const r = panel.getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return;
       if (panel.contains(e.target) || (activeTrigger && activeTrigger.contains(e.target))) return;
       closeDropdown();
     });
@@ -1059,6 +1079,9 @@
       sel.style.display = 'none';
       sel.parentNode.insertBefore(trigger, sel.nextSibling);
 
+      trigger.addEventListener('mousedown', function(e) {
+        e.stopPropagation();
+      });
       trigger.addEventListener('click', function(e) {
         e.preventDefault();
         e.stopPropagation();
@@ -1070,7 +1093,6 @@
       const obs = new MutationObserver(() => syncTriggerLabel(sel));
       obs.observe(sel, { childList: true, subtree: true, attributes: true });
 
-      // Hook value setter so programmatic assignments update label immediately
       const desc = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
       if (desc && desc.set) {
         Object.defineProperty(sel, 'value', {
@@ -1082,9 +1104,11 @@
       syncTriggerLabel(sel);
     }
 
-    window.addEventListener('DOMContentLoaded', function() {
+    function enhanceAll() {
       document.querySelectorAll('select.searchable-select').forEach(enhanceSelect);
-    });
+    }
+    enhanceAll();
+    window.addEventListener('DOMContentLoaded', enhanceAll);
   })();
 
   // READ PERMISSIONS FROM URL OR SAME-ORIGIN SESSION ON START
@@ -1226,14 +1250,43 @@
   function resolveStudentPhoto(val) { return resolveBucketUrl(val, BUCKET_NAME); }
   function resolveLogoUrl(val) { return resolveBucketUrl(val, INST_BUCKET_NAME); }
 
+  // SMART CLASS SORTING (SMALLEST CLASS TO LARGEST CLASS)
+  function getClassSortRank(clsName) {
+    const raw = String(clsName || '').trim().toLowerCase();
+    const s = raw.replace(/^(class|grade|std)\.?\s+/i, '').replace(/[_-]+/g, ' ').replace(/\s+/g, ' ').trim();
+    const exactMap = {
+      'mont': -6, 'montessori': -6, 'junior montessori': -5.5, 'senior montessori': -5.2,
+      'pg': -5, 'p.g': -5, 'play': -5, 'playgroup': -5, 'play group': -5,
+      'nur': -4, 'nursery': -4,
+      'lkg': -3, 'l.k.g': -3, 'lower kg': -3, 'kg 1': -3, 'kg1': -3,
+      'prep': -2, 'ukg': -2, 'u.k.g': -2, 'upper kg': -2, 'kg': -2, 'k.g': -2, 'kg 2': -2, 'kg2': -2,
+      'one': 1, '1': 1, '1st': 1, 'first': 1, 'i': 1,
+      'two': 2, '2': 2, '2nd': 2, 'second': 2, 'ii': 2,
+      'three': 3, '3': 3, '3rd': 3, 'third': 3, 'iii': 3,
+      'four': 4, '4': 4, '4th': 4, 'fourth': 4, 'iv': 4,
+      'five': 5, '5': 5, '5th': 5, 'fifth': 5, 'v': 5,
+      'six': 6, '6': 6, '6th': 6, 'sixth': 6, 'vi': 6,
+      'seven': 7, '7': 7, '7th': 7, 'seventh': 7, 'vii': 7,
+      'eight': 8, '8': 8, '8th': 8, 'eighth': 8, 'viii': 8,
+      'pre 9': 8.5, 'pre 9th': 8.5, 'pre nine': 8.5,
+      'nine': 9, '9': 9, '9th': 9, 'ninth': 9, 'ix': 9, 'ssc i': 9.1, 'ssc 1': 9.1,
+      'ten': 10, '10': 10, '10th': 10, 'tenth': 10, 'x': 10, 'ssc ii': 10.1, 'ssc 2': 10.1, 'matric': 10.2,
+      '1st year': 11, 'first year': 11, '11': 11, '11th': 11, 'xi': 11, 'hssc i': 11.1, 'hssc 1': 11.1,
+      '2nd year': 12, 'second year': 12, '12': 12, '12th': 12, 'xii': 12, 'hssc ii': 12.1, 'hssc 2': 12.1
+    };
+    if (Object.prototype.hasOwnProperty.call(exactMap, s)) return exactMap[s];
+    const mNum = s.match(/^(\d+)/);
+    if (mNum) return parseFloat(mNum[1]);
+    return 999;
+  }
+
   function sortClasses(arr) {
-      const order = ["Play Group", "Nursery", "Prep", "KG", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "1st Year", "2nd Year"];
-      return arr.sort((a, b) => {
-          let ia = order.indexOf(a); let ib = order.indexOf(b);
-          if (ia !== -1 && ib !== -1) return ia - ib;
-          if (ia !== -1) return -1; if (ib !== -1) return 1;
-          return a.localeCompare(b);
-      });
+    return arr.sort((a, b) => {
+      const ra = getClassSortRank(a);
+      const rb = getClassSortRank(b);
+      if (ra !== rb) return ra - rb;
+      return String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' });
+    });
   }
 
   function formatDisplayDate(d) {
@@ -1434,8 +1487,9 @@
       let csRows = (rCS.status === 'fulfilled' && rCS.value && rCS.value.data) ? rCS.value.data : [];
       csRows.forEach(r => {
         if(r.class) {
-          if(!classSections[r.class]) classSections[r.class] = [];
-          if(r.section && !classSections[r.class].includes(r.section)) classSections[r.class].push(r.section);
+          const clsKey = String(r.class).trim();
+          if(!classSections[clsKey]) classSections[clsKey] = [];
+          if(r.section && !classSections[clsKey].includes(r.section)) classSections[clsKey].push(r.section);
         }
       });
 
@@ -1493,14 +1547,14 @@
       const c = document.getElementById('fClass').value;
       const s = document.getElementById('fSection');
       s.innerHTML = '<option value="" selected disabled>--Select--</option><option value="">All</option>';
-      if(c && listClassData[c]) listClassData[c].forEach(x => s.add(new Option(x, x)));
+      if(c && listClassData[c]) listClassData[c].slice().sort().forEach(x => s.add(new Option(x, x)));
   }
 
   function loadBulkSections() {
       const c = document.getElementById('bClass').value;
       const s = document.getElementById('bSection');
       s.innerHTML = '<option value="" selected disabled>Select Section</option>';
-      if(c && listClassData[c]) listClassData[c].forEach(x => s.add(new Option(x, x)));
+      if(c && listClassData[c]) listClassData[c].slice().sort().forEach(x => s.add(new Option(x, x)));
   }
 
   async function loadBulkData() {
